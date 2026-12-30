@@ -1,0 +1,8 @@
+* From KiCad XML plus external test fixture
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 DC 15
+VSS VSS 0 DC -15
+R1 IN INM 10K
+R2 INM OUT 100K
+X_U1 0 INM VCC VSS OUT LM2904
+.end

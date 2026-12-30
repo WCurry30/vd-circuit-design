@@ -1,0 +1,635 @@
+{
+  "1": {
+    "tasks": [
+      "eda_005",
+      "eda_006",
+      "eda_007",
+      "eda_008",
+      "eda_009",
+      "eda_010",
+      "eda_016",
+      "eda_024",
+      "eda_027",
+      "eda_037",
+      "eda_201",
+      "eda_202",
+      "eda_203",
+      "eda_204",
+      "eda_205",
+      "eda_206",
+      "eda_207",
+      "eda_208",
+      "eda_209",
+      "eda_210"
+    ],
+    "orders": {
+      "eda_005": [
+        "reuse",
+        "feedback",
+        "pure",
+        "full",
+        "equal_call"
+      ],
+      "eda_006": [
+        "feedback",
+        "pure",
+        "reuse",
+        "full",
+        "equal_call"
+      ],
+      "eda_007": [
+        "feedback",
+        "equal_call",
+        "pure",
+        "reuse",
+        "full"
+      ],
+      "eda_008": [
+        "equal_call",
+        "pure",
+        "full",
+        "feedback",
+        "reuse"
+      ],
+      "eda_009": [
+        "equal_call",
+        "pure",
+        "feedback",
+        "full",
+        "reuse"
+      ],
+      "eda_010": [
+        "feedback",
+        "equal_call",
+        "pure",
+        "full",
+        "reuse"
+      ],
+      "eda_016": [
+        "feedback",
+        "equal_call",
+        "full",
+        "pure",
+        "reuse"
+      ],
+      "eda_024": [
+        "feedback",
+        "equal_call",
+        "full",
+        "reuse",
+        "pure"
+      ],
+      "eda_027": [
+        "feedback",
+        "full",
+        "pure",
+        "equal_call",
+        "reuse"
+      ],
+      "eda_037": [
+        "equal_call",
+        "feedback",
+        "reuse",
+        "full",
+        "pure"
+      ],
+      "eda_201": [
+        "pure",
+        "feedback",
+        "full",
+        "reuse",
+        "equal_call"
+      ],
+      "eda_202": [
+        "pure",
+        "equal_call",
+        "feedback",
+        "full",
+        "reuse"
+      ],
+      "eda_203": [
+        "pure",
+        "full",
+        "equal_call",
+        "reuse",
+        "feedback"
+      ],
+      "eda_204": [
+        "pure",
+        "full",
+        "feedback",
+        "equal_call",
+        "reuse"
+      ],
+      "eda_205": [
+        "feedback",
+        "pure",
+        "reuse",
+        "equal_call",
+        "full"
+      ],
+      "eda_206": [
+        "feedback",
+        "pure",
+        "reuse",
+        "full",
+        "equal_call"
+      ],
+      "eda_207": [
+        "full",
+        "feedback",
+        "equal_call",
+        "reuse",
+        "pure"
+      ],
+      "eda_208": [
+        "reuse",
+        "pure",
+        "feedback",
+        "equal_call",
+        "full"
+      ],
+      "eda_209": [
+        "feedback",
+        "reuse",
+        "equal_call",
+        "full",
+        "pure"
+      ],
+      "eda_210": [
+        "pure",
+        "feedback",
+        "equal_call",
+        "full",
+        "reuse"
+      ]
+    },
+    "seeds": {
+      "eda_005": 260910051,
+      "eda_006": 261220001,
+      "eda_007": 260910071,
+      "eda_008": 28111030,
+      "eda_009": 260910091,
+      "eda_010": 261220011,
+      "eda_016": 261220021,
+      "eda_024": 261220031,
+      "eda_027": 28111080,
+      "eda_037": 28111090,
+      "eda_201": 28111100,
+      "eda_202": 261220041,
+      "eda_203": 261220051,
+      "eda_204": 28111130,
+      "eda_205": 261220061,
+      "eda_206": 28111150,
+      "eda_207": 260912071,
+      "eda_208": 28111170,
+      "eda_209": 28111180,
+      "eda_210": 261220071
+    },
+    "control_offset": {
+      "eda_005": 5,
+      "eda_006": 0,
+      "eda_007": 5,
+      "eda_008": 5,
+      "eda_009": 5,
+      "eda_010": 0,
+      "eda_016": 0,
+      "eda_024": 0,
+      "eda_027": 5,
+      "eda_037": 5,
+      "eda_201": 5,
+      "eda_202": 0,
+      "eda_203": 0,
+      "eda_204": 5,
+      "eda_205": 0,
+      "eda_206": 5,
+      "eda_207": 5,
+      "eda_208": 5,
+      "eda_209": 5,
+      "eda_210": 0
+    },
+    "cap": 460
+  },
+  "2": {
+    "tasks": [
+      "eda_005",
+      "eda_006",
+      "eda_007",
+      "eda_008",
+      "eda_009",
+      "eda_010",
+      "eda_016",
+      "eda_024",
+      "eda_027",
+      "eda_037",
+      "eda_201",
+      "eda_202",
+      "eda_203",
+      "eda_204",
+      "eda_205",
+      "eda_206",
+      "eda_207",
+      "eda_208",
+      "eda_209",
+      "eda_210"
+    ],
+    "orders": {
+      "eda_005": [
+        "full",
+        "pure",
+        "feedback",
+        "equal_call",
+        "reuse"
+      ],
+      "eda_006": [
+        "feedback",
+        "full",
+        "pure",
+        "equal_call",
+        "reuse"
+      ],
+      "eda_007": [
+        "reuse",
+        "full",
+        "pure",
+        "equal_call",
+        "feedback"
+      ],
+      "eda_008": [
+        "equal_call",
+        "pure",
+        "feedback",
+        "reuse",
+        "full"
+      ],
+      "eda_009": [
+        "feedback",
+        "equal_call",
+        "full",
+        "reuse",
+        "pure"
+      ],
+      "eda_010": [
+        "equal_call",
+        "reuse",
+        "pure",
+        "full",
+        "feedback"
+      ],
+      "eda_016": [
+        "feedback",
+        "full",
+        "equal_call",
+        "pure",
+        "reuse"
+      ],
+      "eda_024": [
+        "pure",
+        "equal_call",
+        "feedback",
+        "reuse",
+        "full"
+      ],
+      "eda_027": [
+        "feedback",
+        "full",
+        "equal_call",
+        "reuse",
+        "pure"
+      ],
+      "eda_037": [
+        "full",
+        "pure",
+        "equal_call",
+        "feedback",
+        "reuse"
+      ],
+      "eda_201": [
+        "equal_call",
+        "reuse",
+        "full",
+        "pure",
+        "feedback"
+      ],
+      "eda_202": [
+        "feedback",
+        "pure",
+        "equal_call",
+        "reuse",
+        "full"
+      ],
+      "eda_203": [
+        "equal_call",
+        "feedback",
+        "full",
+        "reuse",
+        "pure"
+      ],
+      "eda_204": [
+        "reuse",
+        "pure",
+        "equal_call",
+        "feedback",
+        "full"
+      ],
+      "eda_205": [
+        "reuse",
+        "full",
+        "feedback",
+        "equal_call",
+        "pure"
+      ],
+      "eda_206": [
+        "feedback",
+        "reuse",
+        "pure",
+        "equal_call",
+        "full"
+      ],
+      "eda_207": [
+        "feedback",
+        "reuse",
+        "full",
+        "pure",
+        "equal_call"
+      ],
+      "eda_208": [
+        "feedback",
+        "pure",
+        "reuse",
+        "full",
+        "equal_call"
+      ],
+      "eda_209": [
+        "feedback",
+        "reuse",
+        "equal_call",
+        "full",
+        "pure"
+      ],
+      "eda_210": [
+        "pure",
+        "full",
+        "feedback",
+        "reuse",
+        "equal_call"
+      ]
+    },
+    "seeds": {
+      "eda_005": 28112000,
+      "eda_006": 27104001,
+      "eda_007": 28112020,
+      "eda_008": 28112030,
+      "eda_009": 28112040,
+      "eda_010": 27104011,
+      "eda_016": 27104021,
+      "eda_024": 27104031,
+      "eda_027": 28112080,
+      "eda_037": 28112090,
+      "eda_201": 28112100,
+      "eda_202": 27104041,
+      "eda_203": 27104051,
+      "eda_204": 28112130,
+      "eda_205": 27104061,
+      "eda_206": 28112150,
+      "eda_207": 28112160,
+      "eda_208": 28112170,
+      "eda_209": 28112180,
+      "eda_210": 27104071
+    },
+    "control_offset": {
+      "eda_005": 5,
+      "eda_006": 5,
+      "eda_007": 5,
+      "eda_008": 5,
+      "eda_009": 5,
+      "eda_010": 5,
+      "eda_016": 5,
+      "eda_024": 5,
+      "eda_027": 5,
+      "eda_037": 5,
+      "eda_201": 5,
+      "eda_202": 5,
+      "eda_203": 5,
+      "eda_204": 5,
+      "eda_205": 5,
+      "eda_206": 5,
+      "eda_207": 5,
+      "eda_208": 5,
+      "eda_209": 5,
+      "eda_210": 5
+    },
+    "cap": 460
+  },
+  "3": {
+    "tasks": [
+      "eda_005",
+      "eda_006",
+      "eda_007",
+      "eda_008",
+      "eda_009",
+      "eda_010",
+      "eda_016",
+      "eda_024",
+      "eda_027",
+      "eda_037",
+      "eda_201",
+      "eda_202",
+      "eda_203",
+      "eda_204",
+      "eda_205",
+      "eda_206",
+      "eda_207",
+      "eda_208",
+      "eda_209",
+      "eda_210"
+    ],
+    "orders": {
+      "eda_005": [
+        "pure",
+        "equal_call",
+        "reuse",
+        "full",
+        "feedback"
+      ],
+      "eda_006": [
+        "pure",
+        "reuse",
+        "feedback",
+        "full",
+        "equal_call"
+      ],
+      "eda_007": [
+        "equal_call",
+        "feedback",
+        "reuse",
+        "full",
+        "pure"
+      ],
+      "eda_008": [
+        "equal_call",
+        "pure",
+        "full",
+        "reuse",
+        "feedback"
+      ],
+      "eda_009": [
+        "reuse",
+        "feedback",
+        "pure",
+        "full",
+        "equal_call"
+      ],
+      "eda_010": [
+        "feedback",
+        "equal_call",
+        "reuse",
+        "full",
+        "pure"
+      ],
+      "eda_016": [
+        "pure",
+        "feedback",
+        "full",
+        "reuse",
+        "equal_call"
+      ],
+      "eda_024": [
+        "full",
+        "pure",
+        "reuse",
+        "equal_call",
+        "feedback"
+      ],
+      "eda_027": [
+        "reuse",
+        "equal_call",
+        "pure",
+        "full",
+        "feedback"
+      ],
+      "eda_037": [
+        "feedback",
+        "full",
+        "reuse",
+        "equal_call",
+        "pure"
+      ],
+      "eda_201": [
+        "reuse",
+        "pure",
+        "feedback",
+        "full",
+        "equal_call"
+      ],
+      "eda_202": [
+        "reuse",
+        "feedback",
+        "equal_call",
+        "full",
+        "pure"
+      ],
+      "eda_203": [
+        "pure",
+        "equal_call",
+        "full",
+        "reuse",
+        "feedback"
+      ],
+      "eda_204": [
+        "full",
+        "pure",
+        "equal_call",
+        "reuse",
+        "feedback"
+      ],
+      "eda_205": [
+        "reuse",
+        "full",
+        "feedback",
+        "equal_call",
+        "pure"
+      ],
+      "eda_206": [
+        "full",
+        "equal_call",
+        "pure",
+        "feedback",
+        "reuse"
+      ],
+      "eda_207": [
+        "pure",
+        "full",
+        "reuse",
+        "feedback",
+        "equal_call"
+      ],
+      "eda_208": [
+        "feedback",
+        "full",
+        "reuse",
+        "equal_call",
+        "pure"
+      ],
+      "eda_209": [
+        "feedback",
+        "pure",
+        "reuse",
+        "full",
+        "equal_call"
+      ],
+      "eda_210": [
+        "equal_call",
+        "pure",
+        "feedback",
+        "reuse",
+        "full"
+      ]
+    },
+    "seeds": {
+      "eda_005": 28113000,
+      "eda_006": 27105001,
+      "eda_007": 28113020,
+      "eda_008": 28113030,
+      "eda_009": 28113040,
+      "eda_010": 27105011,
+      "eda_016": 27105021,
+      "eda_024": 27105031,
+      "eda_027": 28113080,
+      "eda_037": 28113090,
+      "eda_201": 28113100,
+      "eda_202": 27105041,
+      "eda_203": 27105051,
+      "eda_204": 28113130,
+      "eda_205": 27105061,
+      "eda_206": 28113150,
+      "eda_207": 28113160,
+      "eda_208": 28113170,
+      "eda_209": 28113180,
+      "eda_210": 27105071
+    },
+    "control_offset": {
+      "eda_005": 5,
+      "eda_006": 5,
+      "eda_007": 5,
+      "eda_008": 5,
+      "eda_009": 5,
+      "eda_010": 5,
+      "eda_016": 5,
+      "eda_024": 5,
+      "eda_027": 5,
+      "eda_037": 5,
+      "eda_201": 5,
+      "eda_202": 5,
+      "eda_203": 5,
+      "eda_204": 5,
+      "eda_205": 5,
+      "eda_206": 5,
+      "eda_207": 5,
+      "eda_208": 5,
+      "eda_209": 5,
+      "eda_210": 5
+    },
+    "cap": 460
+  }
+}

@@ -1,0 +1,631 @@
+trial_id,arm,model,n,stage,passed,raw,effective,filtered,measured,deck
+dev/gpt4o/1/eda_201/pure,pure,gpt4o,1,simulation,0,1,1,0,,"* Inverting Op-Amp Amplifier with Gain -5 at 1kHz
+* Dual 5V Supplies, 2k Ohm Load
+* Components: X_U1(LM2904), R1(R), R2(R)
+
+* Voltage Sources
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors for Gain
+R1 IN X_U1_IN- 1k
+R2 X_U1_OUT X_U1_IN- 5k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE X_U1_OUT LM2904
+
+* Output Load
+RLOAD X_U1_OUT 0 2k
+
+* Simulation Commands
+.ac dec 10 1k 10k
+.end"
+dev/gpt4o/1/eda_201/pure,pure,gpt4o,2,specification,0,1,1,0,-13.2623815,"* Inverting Op-Amp Amplifier with Gain -5 at 1kHz
+* Dual 5V Supplies, 2k Ohm Load
+* Components: X_U1(LM2904), R1(R), R2(R)
+
+* Voltage Sources
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors for Gain
+R1 IN X_U1_IN- 1k
+R2 X_U1_OUT X_U1_IN- 5k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Load
+RLOAD OUT 0 2k
+
+* Simulation Commands
+.ac dec 10 1k 10k
+.end"
+dev/gpt4o/1/eda_201/pure,pure,gpt4o,3,,1,1,1,0,-4.9992342,"* Inverting Op-Amp Amplifier with Gain -5 at 1kHz
+* Dual 5V Supplies, 2k Ohm Load
+* Components: X_U1(LM2904), R1(R), R2(R)
+
+* Voltage Sources
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors for Gain
+R1 IN X_U1_IN- 1k
+R2 OUT X_U1_IN- 5k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Load
+RLOAD OUT 0 2k
+
+* Simulation Commands
+.ac dec 10 1k 10k
+.end"
+dev/gpt4o/2/eda_005/pure,pure,gpt4o,1,simulation,0,1,1,0,,"* Inverting Op-Amp Amplifier with Gain of -10
+* Nodes: IN, OUT, 0 (Ground), VCC, VEE
+* Components: X_U1 (LM2904), R1 (Input Resistor), R2 (Feedback Resistor)
+
+* Power Supplies
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors
+R1 IN X_U1_IN- 1k
+R2 X_U1_OUT X_U1_IN- 10k
+
+* Op-Amp
+X_U1 0 X_U1_IN- VCC VEE X_U1_OUT LM2904
+
+* Output Connector
+RLOAD X_U1_OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 100k
+.end"
+dev/gpt4o/2/eda_005/pure,pure,gpt4o,2,specification,0,1,1,0,-13.9137096,"* Inverting Op-Amp Amplifier with Gain of -10
+* Nodes: IN, OUT, 0 (Ground), VCC, VEE
+* Components: X_U1 (LM2904), R1 (Input Resistor), R2 (Feedback Resistor)
+
+* Power Supplies
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors
+R1 IN X_U1_IN- 1k
+R2 X_U1_OUT X_U1_IN- 10k
+
+* Op-Amp
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Connector
+RLOAD OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 100k
+.end"
+dev/gpt4o/2/eda_005/pure,pure,gpt4o,3,,1,1,1,0,-9.99694178,"* Inverting Op-Amp Amplifier with Gain of -10
+* Nodes: IN, OUT, 0 (Ground), VCC, VEE
+* Components: X_U1 (LM2904), R1 (Input Resistor), R2 (Feedback Resistor)
+
+* Power Supplies
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Input Signal
+VIN IN 0 DC 0 AC 1
+
+* Resistors
+R1 IN X_U1_IN- 1k
+R2 OUT X_U1_IN- 10k
+
+* Op-Amp
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Connector
+RLOAD OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 100k
+.end"
+dev/gpt4o/2/eda_201/pure,pure,gpt4o,1,simulation,0,1,1,0,,"* Inverting Op-Amp Amplifier with Gain of -5
+* Dual 5V Supplies, 2k Ohm Load
+* SPICE Deck
+
+* Signal Input
+VIN IN 0 DC 0 AC 1
+
+* Power Supplies
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Resistors
+R_PART1 IN X_PART3_N 1k
+R_PART2 X_PART3_OUT X_PART3_N 5k
+RLOAD X_PART3_OUT 0 2k
+
+* Op-Amp
+X_PART3 0 X_PART3_N VCC VEE X_PART3_OUT LM2904
+
+* End of Deck"
+dev/gpt4o/2/eda_201/pure,pure,gpt4o,2,specification,0,1,1,0,-13.2623815,"* Inverting Op-Amp Amplifier with Gain of -5
+* Dual 5V Supplies, 2k Ohm Load
+
+* Signal Input
+VIN IN 0 DC 0 AC 1
+
+* Power Supplies
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Resistors
+R_PART1 IN X_PART3_N 1k
+R_PART2 X_PART3_OUT X_PART3_N 5k
+RLOAD OUT 0 2k
+
+* Op-Amp
+X_PART3 0 X_PART3_N VCC VEE OUT LM2904
+
+* End of Deck"
+dev/gpt4o/2/eda_201/pure,pure,gpt4o,3,,1,1,1,0,-4.9992342,"* Inverting Op-Amp Amplifier with Gain of -5
+* Dual 5V Supplies, 2k Ohm Load
+
+* Signal Input
+VIN IN 0 DC 0 AC 1
+
+* Power Supplies
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+
+* Resistors
+R_PART1 IN X_PART3_N 1k
+R_PART2 OUT X_PART3_N 5k
+RLOAD OUT 0 2k
+
+* Op-Amp
+X_PART3 0 X_PART3_N VCC VEE OUT LM2904
+
+* End of Deck"
+dev/gpt4o/3/eda_005/pure,pure,gpt4o,1,simulation,0,1,1,0,,"* Inverting Op-Amp Amplifier with Gain of -10
+* Dual Supply, Grounded Non-Inverting Input, Output Connector
+
+* Components
+* X_U1 - LM2904 Op-Amp
+* R1 - Input Resistor
+* R2 - Feedback Resistor
+* VCC - Positive Supply
+* VEE - Negative Supply
+
+* Node Definitions
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Resistor Values for Gain of -10
+R1 IN X_U1_IN- 10k
+R2 X_U1_OUT X_U1_IN- 100k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE X_U1_OUT LM2904
+
+* Output Connector
+RLOAD X_U1_OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 1Meg
+.end"
+dev/gpt4o/3/eda_005/pure,pure,gpt4o,2,specification,0,1,1,0,-17.0713253,"* Inverting Op-Amp Amplifier with Gain of -10
+* Dual Supply, Grounded Non-Inverting Input, Output Connector
+
+* Components
+* X_U1 - LM2904 Op-Amp
+* R1 - Input Resistor
+* R2 - Feedback Resistor
+* VCC - Positive Supply
+* VEE - Negative Supply
+
+* Node Definitions
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Resistor Values for Gain of -10
+R1 IN X_U1_IN- 10k
+R2 X_U1_OUT X_U1_IN- 100k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Connector
+RLOAD OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 1Meg
+.end"
+dev/gpt4o/3/eda_005/pure,pure,gpt4o,3,,1,1,1,0,-9.99702,"* Inverting Op-Amp Amplifier with Gain of -10
+* Dual Supply, Grounded Non-Inverting Input, Output Connector
+
+* Components
+* X_U1 - LM2904 Op-Amp
+* R1 - Input Resistor
+* R2 - Feedback Resistor
+* VCC - Positive Supply
+* VEE - Negative Supply
+
+* Node Definitions
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 DC 15
+VEE VEE 0 DC -15
+
+* Resistor Values for Gain of -10
+R1 IN X_U1_IN- 10k
+R2 OUT X_U1_IN- 100k
+
+* Op-Amp Configuration
+X_U1 0 X_U1_IN- VCC VEE OUT LM2904
+
+* Output Connector
+RLOAD OUT 0 1Meg
+
+* Simulation Commands
+.ac dec 100 10 1Meg
+.end"
+dev/qwen36/2/eda_024/full,full,qwen36,1,parse,0,1,0,0,,"* Single-supply non-inverting audio preamplifier, Gain ~11
+* Topology: Non-inverting LM2904 with virtual ground bias.
+* Gain Formula: Av = 1 + Rf/Rg. Target Av = 11 => Rf/Rg = 10.
+* Selected Values: Rg (R2) = 10k, Rf (R1) = 100k.
+* Bias Divider: R3 (VCC to Mid), R4 (Mid to GND). Equal values for mid-supply.
+* Input Coupling: C1, series R5 (optional for impedance matching, but C1 provides DC block).
+* Output Coupling: C2.
+* Supply Decoupling: C3.
+
+VCC VCC 0 DC 12
+VIN IN 0 AC 1 DC 0
+
+* Virtual Ground Bias Divider (R3, R4)
+* R3 connects VCC to Bias Node (BIAS)
+* R4 connects Bias Node (BIAS) to Ground
+R3 VCC BIAS 10k
+R4 BIAS 0 10k
+
+* Input Stage
+* C1 AC couples input signal to non-inverting input
+* R5 provides DC return path for op-amp input bias current to the virtual ground
+C1 IN NINV 1uF
+R5 NINV BIAS 10k
+
+* Op-Amp U1
+* Non-inverting input at NINV
+* Inverting input at INV
+* Power supply VCC and Ground (0)
+* Output at OUT
+X_U1 NINV INV VCC 0 OUT LM2904
+
+* Feedback Network
+* R1 Feedback resistor from Output to Inverting Input
+* R2 Gain setting resistor from Inverting Input to Virtual Ground (BIAS)
+* Note: Connecting R2 to BIAS (virtual ground) ensures the gain is set by 1+R1/R2
+* relative to the AC ground at BIAS.
+R1 OUT INV 100k
+R2 INV BIAS 10k
+
+* Output Stage
+* C2 AC couples output to load
+RLOAD OUT 0 10k
+C2 OUT OUTNODE 10uF
+* Connect OUTNODE to the load for measurement if needed, but RLOAD is already at OUT.
+* To strictly follow ""output coupling capacitor"", we place C2 between op-amp output and the load node.
+* Let's define an OUT node after C2 for the load.
+* Redefining: C2 is between OPAMP_OUT and OUT.
+* Let's rename the op-amp output pin in the netlist to OPAMP_OUT to be clear, then C2 connects to OUT.
+
+* Correction for strict topology:
+* Op-amp output is node X_U1_OUT.
+* C2 connects X_U1_OUT to OUT.
+* RLOAD connects OUT to 0.
+
+* Revised Netlist Structure:
+
+VCC VCC 0 DC 12
+VIN IN 0 AC 1 DC 0
+
+* Bias Divider
+R3 VCC BIAS 10k
+R4 BIAS 0 10k
+
+* Input
+C1 IN NINV 1uF
+R5 NINV BIAS 10k
+
+* Op-Amp
+X_U1 NINV INV VCC 0 OPAMP_OUT LM2904
+
+* Feedback
+R1 OPAMP_OUT INV 100k
+R2 INV BIAS 10k
+
+* Output Coupling
+C2 OPAMP_OUT OUT 10uF
+
+* Load
+RLOAD OUT 0 10k
+
+* Supply Decoupling
+C3 VCC 0 100uF
+
+* AC Analysis
+.AC DEC 100 10 100k
+.PRINT AC V(OUT)/V(IN)
+.END"
+dev/qwen36/2/eda_024/full,full,qwen36,2,parse,0,1,0,0,,"* Single-supply non-inverting audio preamplifier, Gain ~11
+* Topology: Non-inverting LM2904 with AC-coupled input/output.
+* Gain Formula: Av = 1 + R1/R2. Target Av = 11 => R1/R2 = 10.
+* Selected Values: R2 (Rg) = 10k, R1 (Rf) = 100k.
+* Bias Divider: R3 (VCC to BIAS), R4 (BIAS to GND). Values chosen to be low enough to be AC-grounded by C3, but high enough to not load supply excessively. R3=R4=10k.
+* AC Bypass: C3 bypasses BIAS to ground to ensure low AC impedance for the feedback network reference.
+* Input Coupling: C1 blocks DC. R5 provides DC bias path to BIAS.
+* Output Coupling: C2 blocks DC from load.
+* Supply: VCC = 12V.
+
+VCC VCC 0 DC 12
+VIN IN 0 AC 1 DC 0
+
+* Virtual Ground Bias Divider
+R3 VCC BIAS 10k
+R4 BIAS 0 10k
+
+* AC Bypass Capacitor for Virtual Ground
+* Ensures BIAS node is AC ground for the feedback network R2.
+C3 BIAS 0 10uF
+
+* Input Stage
+* C1 AC couples input signal.
+* R5 provides DC return path for op-amp input bias current to the virtual ground (BIAS).
+C1 IN NINV 1uF
+R5 NINV BIAS 10k
+
+* Op-Amp U1
+* Non-inverting input at NINV
+* Inverting input at INV
+* Power supply VCC and Ground (0)
+* Output at OPAMP_OUT
+X_U1 NINV INV VCC 0 OPAMP_OUT LM2904
+
+* Feedback Network
+* R1 Feedback resistor from Output to Inverting Input
+* R2 Gain setting resistor from Inverting Input to AC Ground (BIAS)
+* Gain = 1 + R1/R2 = 1 + 100k/10k = 11
+R1 OPAMP_OUT INV 100k
+R2 INV BIAS 10k
+
+* Output Coupling
+* C2 AC couples output to load, blocking DC bias voltage.
+C2 OPAMP_OUT OUT 10uF
+
+* Load
+RLOAD OUT 0 10k
+
+* Supply Decoupling
+C3 VCC 0 100uF
+
+.AC DEC 100 10 100k
+.PRINT AC V(OUT)/V(IN)
+.END"
+dev/qwen36/2/eda_024/full,full,qwen36,3,,1,1,0,0,10.996256,"* Single-supply non-inverting audio preamplifier, Gain ~11
+* Topology: Non-inverting LM2904 with AC-coupled input/output.
+* Gain Formula: Av = 1 + R1/R2. Target Av = 11 => R1/R2 = 10.
+* Selected Values: R2 (Rg) = 10k, R1 (Rf) = 100k.
+* Bias Divider: R3 (VCC to BIAS), R4 (BIAS to GND). Values chosen to be low enough to be AC-grounded by C3, but high enough to not load supply excessively. R3=R4=10k.
+* AC Bypass: C3 bypasses BIAS to ground to ensure low AC impedance for the feedback network R2.
+* Input Coupling: C1 blocks DC. R5 provides DC bias path to BIAS.
+* Output Coupling: C2 blocks DC from load.
+* Supply: VCC = 12V.
+
+VCC VCC 0 DC 12
+VIN IN 0 AC 1 DC 0
+
+* Virtual Ground Bias Divider
+R3 VCC BIAS 10k
+R4 BIAS 0 10k
+
+* AC Bypass Capacitor for Virtual Ground
+* Ensures BIAS node is AC ground for the feedback network R2.
+C3 BIAS 0 10uF
+
+* Input Stage
+* C1 AC couples input signal.
+* R5 provides DC return path for op-amp input bias current to the virtual ground (BIAS).
+C1 IN NINV 1uF
+R5 NINV BIAS 10k
+
+* Op-Amp U1
+* Non-inverting input at NINV
+* Inverting input at INV
+* Power supply VCC and Ground (0)
+* Output at OPAMP_OUT
+X_U1 NINV INV VCC 0 OPAMP_OUT LM2904
+
+* Feedback Network
+* R1 Feedback resistor from Output to Inverting Input
+* R2 Gain setting resistor from Inverting Input to AC Ground (BIAS)
+* Gain = 1 + R1/R2 = 1 + 100k/10k = 11
+R1 OPAMP_OUT INV 100k
+R2 INV BIAS 10k
+
+* Output Coupling
+* C2 AC couples output to load, blocking DC bias voltage.
+C2 OPAMP_OUT OUT 10uF
+
+* Load
+RLOAD OUT 0 10k
+
+* Supply Decoupling
+C4 VCC 0 100uF
+
+.AC DEC 100 10 100k
+.PRINT AC V(OUT)/V(IN)
+.END"
+dev/qwen38/1/eda_024/full,full,qwen38,1,specification,0,1,1,0,10.9975437,"* Single-supply non-inverting op-amp audio preamplifier with gain ~11
+* Topology: AC-coupled input, virtual ground bias divider, feedback gain network, output coupling capacitor
+
+Circuit Preamplifier
+* Supply
+V VCC 0 DC 10
+
+* Virtual Ground Bias Divider (R1, R2)
+R1 VCC VG 10k
+R2 VG 0 10k
+* Bypass capacitor for virtual ground to ensure low AC impedance
+C_VG VG 0 100u
+
+* Input Coupling and Biasing
+* C1 is the input coupling capacitor
+C1 IN IN_BIAS 10u
+* R3 provides DC bias path to virtual ground for the non-inverting input
+R3 IN_BIAS VG 100k
+
+* Feedback Gain Network (R4, R5)
+* Non-inverting gain Av = 1 + Rf/Rg
+* Target Av = 11 => Rf/Rg = 10
+* Let Rg = 1k, Rf = 10k
+R5 OUT_FB VG 1k
+R4 OUT_FB OUT 10k
+
+* Output Coupling
+* C2 is the output coupling capacitor
+C2 OUT OUT_C 10u
+
+* Load
+RLOAD OUT_C 0 10k
+
+* Op-Amp
+X_U1 IN_BIAS OUT_FB VCC 0 OUT LM2904
+
+* AC Source
+VIN IN 0 DC 0 AC 1
+
+* Analysis
+.AC DEC 10 1 100k
+.END"
+dev/qwen38/1/eda_024/full,full,qwen38,2,,1,1,1,0,10.9977498,"* Single-supply non-inverting op-amp audio preamplifier with gain ~11
+* Topology: AC-coupled input, virtual ground bias divider, feedback gain network, output coupling capacitor
+
+Circuit Preamplifier
+
+* Supply
+V VCC 0 DC 10
+
+* Virtual Ground Bias Divider (R1, R2)
+R1 VCC VG 10k
+R2 VG 0 10k
+* Bypass capacitor for virtual ground to ensure low AC impedance
+C_VG VG 0 100u
+
+* Input Coupling and Biasing
+* C1 is the input coupling capacitor
+C1 IN IN_BIAS 10u
+* R3 provides DC bias path to virtual ground for the non-inverting input
+R3 IN_BIAS VG 100k
+
+* Feedback Gain Network (R4, R5)
+* Non-inverting gain Av = 1 + Rf/Rg
+* Target Av = 11 => Rf/Rg = 10
+* Let Rg = 1k, Rf = 10k
+R5 OUT_FB VG 1k
+R4 OUT_FB AMP_OUT 10k
+
+* Output Coupling
+* C2 is the output coupling capacitor
+C2 AMP_OUT OUT 10u
+
+* Load
+RLOAD OUT 0 10k
+
+* Op-Amp
+X_U1 IN_BIAS OUT_FB VCC 0 AMP_OUT LM2904
+
+* AC Source
+VIN IN 0 DC 0 AC 1
+
+* Analysis
+.AC DEC 10 1 100k
+.END"
+dev/v32/1/eda_005/full,full,v32,1,simulation,0,1,1,0,,"* Inverting op-amp amplifier with gain -10
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 15
+VEE VEE 0 -15
+R1 IN X_U1_in 1k
+R2 X_U1_out X_U1_in 10k
+X_U1 0 X_U1_in VCC VEE X_U1_out LM2904
+RLOAD X_U1_out 0 1Meg
+.AC DEC 10 100 100k
+.END"
+dev/v32/1/eda_005/full,full,v32,2,specification,0,1,1,0,-13.9137096,"* Inverting op-amp amplifier with gain -10
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 15
+VEE VEE 0 -15
+R1 IN X_U1_in 1k
+R2 X_U1_out X_U1_in 10k
+X_U1 0 X_U1_in VCC VEE OUT LM2904
+RLOAD OUT 0 1Meg
+.AC DEC 10 100 100k
+.END"
+dev/v32/1/eda_005/full,full,v32,3,,1,1,1,0,-9.99694178,"* Inverting op-amp amplifier with gain -10
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 15
+VEE VEE 0 -15
+R1 IN X_U1_in 1k
+R2 OUT X_U1_in 10k
+X_U1 0 X_U1_in VCC VEE OUT LM2904
+RLOAD OUT 0 1Meg
+.AC DEC 10 100 100k
+.END"
+dev/v4/1/eda_024/pure,pure,v4,1,specification,0,1,1,0,10.8903086,"* Single-supply non-inverting audio preamplifier, gain ~11
+* AC-coupled input/output, virtual ground bias divider
+VCC VCC 0 DC 12
+VIN IN 0 DC 0 AC 1
+R_PART2 VCC VG 100k
+R_PART2_2 VG 0 100k
+R_PART2_3 IN VIN_N 1k
+C_PART3 VIN_N VPOS 10u
+R_PART2_4 VPOS VG 100k
+R_PART2_5 VNEG OUT 10k
+R_PART2_6 VNEG VG 1k
+C_PART3_2 OUT VOUT 10u
+RLOAD VOUT 0 10k
+C_PART3_3 VG 0 10u
+X_PART1 VPOS VNEG VCC 0 OUT LM2904
+.AC DEC 10 100 10k
+.END"
+dev/v4/1/eda_024/pure,pure,v4,2,,1,1,1,0,10.8902881,"* Single-supply non-inverting audio preamplifier, gain ~11
+* AC-coupled input/output, virtual ground bias divider
+VCC VCC 0 DC 12
+VIN IN 0 DC 0 AC 1
+R_PART2 VCC VG 100k
+R_PART2_2 VG 0 100k
+R_PART2_3 IN VIN_N 1k
+C_PART3 VIN_N VPOS 10u
+R_PART2_4 VPOS VG 100k
+R_PART2_5 VNEG AMP_OUT 10k
+R_PART2_6 VNEG VG 1k
+C_PART3_2 AMP_OUT OUT 10u
+RLOAD OUT 0 10k
+C_PART3_3 VG 0 10u
+X_PART1 VPOS VNEG VCC 0 AMP_OUT LM2904
+.AC DEC 10 100 10k
+.END"

@@ -1,0 +1,123 @@
+{
+  "nets": {
+    "R1:1": "VCC",
+    "R1:2": "BIAS",
+    "D1:2": "0",
+    "D1:1": "BIAS",
+    "Q1:2": "VCC",
+    "Q1:1": "BIAS",
+    "Q1:3": "OUT",
+    "RLOAD_2:1": "OUT",
+    "RLOAD_2:2": "0"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "220"
+    ],
+    [
+      "D1",
+      [
+        "D1:2",
+        "D1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:2",
+        "Q1:1",
+        "Q1:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "RLOAD_2",
+      [
+        "RLOAD_2:1",
+        "RLOAD_2:2"
+      ],
+      "1E9"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "VCC",
+        "R1:2": "BIAS"
+      }
+    },
+    {
+      "ref": "D1",
+      "uid": "D1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D1:2": "0",
+        "D1:1": "BIAS"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:2": "VCC",
+        "Q1:1": "BIAS",
+        "Q1:3": "OUT"
+      }
+    },
+    {
+      "ref": "RLOAD_2",
+      "uid": "RLOAD_2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RLOAD_2:1": "OUT",
+        "RLOAD_2:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PWR2"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

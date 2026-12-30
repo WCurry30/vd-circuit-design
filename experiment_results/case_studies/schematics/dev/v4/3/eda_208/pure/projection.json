@@ -1,0 +1,144 @@
+{
+  "nets": {
+    "PART3:1": "VCC",
+    "PART3:2": "D_PART1_C",
+    "PART1:2": "0",
+    "PART1:1": "D_PART1_C",
+    "PART2:3": "VCC",
+    "PART2:2": "D_PART1_C",
+    "PART2:1": "OUT",
+    "PART3_2:1": "OUT",
+    "PART3_2:2": "0",
+    "PART4:1": "OUT",
+    "PART4:2": "0"
+  },
+  "devices": [
+    [
+      "R_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "470"
+    ],
+    [
+      "D_PART1",
+      [
+        "PART1:2",
+        "PART1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q_PART2",
+      [
+        "PART2:3",
+        "PART2:2",
+        "PART2:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_PART3_2",
+      [
+        "PART3_2:1",
+        "PART3_2:2"
+      ],
+      "1000"
+    ],
+    [
+      "C_PART4",
+      [
+        "PART4:1",
+        "PART4:2"
+      ],
+      "10U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_PART3",
+      "uid": "PART3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "VCC",
+        "PART3:2": "D_PART1_C"
+      }
+    },
+    {
+      "ref": "D_PART1",
+      "uid": "PART1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART1:2": "0",
+        "PART1:1": "D_PART1_C"
+      }
+    },
+    {
+      "ref": "Q_PART2",
+      "uid": "PART2",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "PART2:3": "VCC",
+        "PART2:2": "D_PART1_C",
+        "PART2:1": "OUT"
+      }
+    },
+    {
+      "ref": "R_PART3_2",
+      "uid": "PART3_2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3_2:1": "OUT",
+        "PART3_2:2": "0"
+      }
+    },
+    {
+      "ref": "C_PART4",
+      "uid": "PART4",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART4:1": "OUT",
+        "PART4:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

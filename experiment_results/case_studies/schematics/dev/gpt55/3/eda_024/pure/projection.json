@@ -1,0 +1,264 @@
+{
+  "nets": {
+    "R_BIAS_TOP:1": "VCC",
+    "R_BIAS_TOP:2": "VREF",
+    "R_BIAS_BOT:1": "VREF",
+    "R_BIAS_BOT:2": "0",
+    "C_VREF:1": "VREF",
+    "C_VREF:2": "0",
+    "C_SUPPLY:1": "VCC",
+    "C_SUPPLY:2": "0",
+    "C_IN:1": "IN",
+    "C_IN:2": "IN_AC",
+    "R_IN_BIAS:1": "IN_AC",
+    "R_IN_BIAS:2": "VREF",
+    "U1:3": "IN_AC",
+    "U1:2": "NINV",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OP_INT",
+    "R_FB:1": "OP_INT",
+    "R_FB:2": "NINV",
+    "R_GND:1": "NINV",
+    "R_GND:2": "VREF",
+    "C_OUT:1": "OP_INT",
+    "C_OUT:2": "OUT"
+  },
+  "devices": [
+    [
+      "R_BIAS_TOP",
+      [
+        "R_BIAS_TOP:1",
+        "R_BIAS_TOP:2"
+      ],
+      "10K"
+    ],
+    [
+      "R_BIAS_BOT",
+      [
+        "R_BIAS_BOT:1",
+        "R_BIAS_BOT:2"
+      ],
+      "10K"
+    ],
+    [
+      "C_VREF",
+      [
+        "C_VREF:1",
+        "C_VREF:2"
+      ],
+      "100U"
+    ],
+    [
+      "C_SUPPLY",
+      [
+        "C_SUPPLY:1",
+        "C_SUPPLY:2"
+      ],
+      "100N"
+    ],
+    [
+      "C_IN",
+      [
+        "C_IN:1",
+        "C_IN:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_IN_BIAS",
+      [
+        "R_IN_BIAS:1",
+        "R_IN_BIAS:2"
+      ],
+      "100K"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "R_FB",
+      [
+        "R_FB:1",
+        "R_FB:2"
+      ],
+      "100K"
+    ],
+    [
+      "R_GND",
+      [
+        "R_GND:1",
+        "R_GND:2"
+      ],
+      "10K"
+    ],
+    [
+      "C_OUT",
+      [
+        "C_OUT:1",
+        "C_OUT:2"
+      ],
+      "100U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "5"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "100K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_BIAS_TOP",
+      "uid": "R_BIAS_TOP",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BIAS_TOP:1": "VCC",
+        "R_BIAS_TOP:2": "VREF"
+      }
+    },
+    {
+      "ref": "R_BIAS_BOT",
+      "uid": "R_BIAS_BOT",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BIAS_BOT:1": "VREF",
+        "R_BIAS_BOT:2": "0"
+      }
+    },
+    {
+      "ref": "C_VREF",
+      "uid": "C_VREF",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_VREF:1": "VREF",
+        "C_VREF:2": "0"
+      }
+    },
+    {
+      "ref": "C_SUPPLY",
+      "uid": "C_SUPPLY",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_SUPPLY:1": "VCC",
+        "C_SUPPLY:2": "0"
+      }
+    },
+    {
+      "ref": "C_IN",
+      "uid": "C_IN",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_IN:1": "IN",
+        "C_IN:2": "IN_AC"
+      }
+    },
+    {
+      "ref": "R_IN_BIAS",
+      "uid": "R_IN_BIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_IN_BIAS:1": "IN_AC",
+        "R_IN_BIAS:2": "VREF"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "IN_AC",
+        "U1:2": "NINV",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OP_INT"
+      }
+    },
+    {
+      "ref": "R_FB",
+      "uid": "R_FB",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_FB:1": "OP_INT",
+        "R_FB:2": "NINV"
+      }
+    },
+    {
+      "ref": "R_GND",
+      "uid": "R_GND",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_GND:1": "NINV",
+        "R_GND:2": "VREF"
+      }
+    },
+    {
+      "ref": "C_OUT",
+      "uid": "C_OUT",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_OUT:1": "OP_INT",
+        "C_OUT:2": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PWR_GND"
+    ],
+    "VCC": [
+      "PWR_VCC"
+    ]
+  }
+}

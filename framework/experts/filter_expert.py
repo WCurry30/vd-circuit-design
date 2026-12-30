@@ -1,8 +1,8 @@
 """
-\u6ee4\u6ce2\u5668\u7535\u8def\u4e13\u5bb6
+滤波器电路专家
 
-\u4e13\u95e8\u5904\u7406 Sallen-Key \u4f4e\u901a\u6ee4\u6ce2\u5668\u7b49\u6ee4\u6ce2\u7535\u8def\u7684\u7f51\u8868\u751f\u6210、\u4eff\u771f\u914d\u7f6e\u548c\u8bc4\u4f30。
-\u6240\u6709\u6ee4\u6ce2\u5668\u76f8\u5173\u7684\u786c\u7f16\u7801\u903b\u8f91\u90fd\u4ece ngspice_critic.py \u548c netlist_generator.py \u8fc1\u79fb\u81f3\u6b64。
+专门处理 Sallen-Key 低通滤波器等滤波电路的网表生成、仿真配置和评估。
+所有滤波器相关的硬编码逻辑都从 ngspice_critic.py 和 netlist_generator.py 迁移至此。
 """
 
 import re
@@ -27,7 +27,7 @@ class FilterExpert(CircuitExpert):
             self._target_cutoff_hz = targets.get("value")
 
     def get_circuit_description(self) -> str:
-        return "\u6ee4\u6ce2\u7535\u8def"
+        return "滤波电路"
 
     @staticmethod
     def _topology(requirement: str) -> str:
@@ -107,15 +107,15 @@ Rules:
 
     def clean_spice_code(self, spice_code: str) -> str:
         """
-        \u6e05\u6d17 SPICE \u4ee3\u7801，\u79fb\u9664 LLM \u9519\u8bef\u6dfb\u52a0\u7684\u591a\u4f59\u5143\u4ef6
+        清洗 SPICE 代码，移除 LLM 错误添加的多余元件
 
-        \u4ece netlist_generator.py \u7b2c94-143\u884c\u8fc1\u79fb
+        从 netlist_generator.py 第94-143行迁移
         """
-        # \u8fd9\u4e9b\u5143\u4ef6\u4f1a\u7834\u574f Sallen-Key \u5355\u4f4d\u589e\u76ca\u914d\u7f6e
+        # 这些元件会破坏 Sallen-Key 单位增益配置
         forbidden_patterns = [
-            r'^R3\s+.*$',           # \u79fb\u9664 R3
-            r'^R4\s+.*$',           # \u79fb\u9664 R4
-            r'^R_feedback\s+.*$',   # \u79fb\u9664 R_feedback
+            r'^R3\s+.*$',           # 移除 R3
+            r'^R4\s+.*$',           # 移除 R4
+            r'^R_feedback\s+.*$',   # 移除 R_feedback
         ]
 
         lines = spice_code.split('\n')
@@ -130,43 +130,43 @@ Rules:
             for pattern in forbidden_patterns:
                 if re.match(pattern, line_stripped, re.IGNORECASE):
                     should_remove = True
-                    skip_message = f"[\u7981\u6b62\u5143\u4ef6] {line_stripped}"
+                    skip_message = f"[禁止元件] {line_stripped}"
                     break
 
-            # \u68c0\u6d4b\u4e24\u7aef\u90fd\u63a5\u5730\u7684\u5143\u4ef6（\u7535\u6c14\u77ed\u8def，\u65e0\u610f\u4e49）
+            # 检测两端都接地的元件（电气短路，无意义）
             if not should_remove:
-                # \u5339\u914d Cxxx 0 0 value \u6216 Rxxx 0 0 value
+                # 匹配 Cxxx 0 0 value 或 Rxxx 0 0 value
                 short_circuit_match = re.match(r'^([RC]\w+)\s+0\s+0\s+', line_stripped, re.IGNORECASE)
                 if short_circuit_match:
                     should_remove = True
-                    skip_message = f"[\u77ed\u8def\u9519\u8bef] {line_stripped} - \u4e24\u7aef\u90fd\u63a5\u5730，\u65e0\u610f\u4e49"
+                    skip_message = f"[短路错误] {line_stripped} - 两端都接地，无意义"
 
-            # \u68c0\u6d4b\u91cd\u590d\u7684\u53bb\u8026\u7535\u5bb9（\u53ea\u4fdd\u7559\u4e00\u4e2a）
+            # 检测重复的去耦电容（只保留一个）
             if not should_remove:
-                # \u5339\u914d\u53bb\u8026\u7535\u5bb9 C_decxxx VCC 0 \u6216 C_decxxx 0 VCC
+                # 匹配去耦电容 C_decxxx VCC 0 或 C_decxxx 0 VCC
                 decap_match = re.match(r'^(C_dec\d*)\s+(VCC|0)\s+(0|VCC)\s+', line_stripped, re.IGNORECASE)
                 if decap_match:
-                    # \u68c0\u67e5\u662f\u5426\u5df2\u7ecf\u6709\u53bb\u8026\u7535\u5bb9\u4e86
+                    # 检查是否已经有去耦电容了
                     if any('C_dec' in l and ('VCC' in l.upper() or '0' in l.split()) for l in cleaned_lines):
                         should_remove = True
-                        skip_message = f"[\u91cd\u590d\u53bb\u8026] {line_stripped} - \u5df2\u6709\u53bb\u8026\u7535\u5bb9，\u79fb\u9664\u91cd\u590d"
+                        skip_message = f"[重复去耦] {line_stripped} - 已有去耦电容，移除重复"
 
             if should_remove:
                 removed_count += 1
-                print(f"   [\u81ea\u52a8\u6e05\u6d17] {skip_message}")
+                print(f"   [自动清洗] {skip_message}")
             else:
                 cleaned_lines.append(line)
 
         if removed_count > 0:
-            print(f"   \u8b66\u544a：LLM \u751f\u6210\u4e86 {removed_count} \u4e2a\u9519\u8bef\u5143\u4ef6，\u5df2\u81ea\u52a8\u79fb\u9664")
+            print(f"   警告：LLM 生成了 {removed_count} 个错误元件，已自动移除")
 
         return '\n'.join(cleaned_lines)
 
     def get_simulation_config(self) -> Dict[str, Any]:
         """
-        \u8fd4\u56de\u6ee4\u6ce2\u5668\u4eff\u771f\u914d\u7f6e
+        返回滤波器仿真配置
 
-        \u4ece ngspice_critic.py SimulationConfig['filter'] \u8fc1\u79fb
+        从 ngspice_critic.py SimulationConfig['filter'] 迁移
         """
         return {
             'analysis_type': 'ac',
@@ -174,7 +174,7 @@ Rules:
             'frequency_range': (1, 1e6),
             'output_node': 'OUT',
             'points_per_decade': 50,
-            'description': '\u6ee4\u6ce2\u7535\u8def'
+            'description': '滤波电路'
         }
 
     def parse_simulation_data(
@@ -184,27 +184,27 @@ Rules:
         config: Dict[str, Any]
     ) -> Dict[str, Any]:
         """
-        \u89e3\u6790\u6ee4\u6ce2\u5668\u4eff\u771f\u6570\u636e，\u8ba1\u7b97\u5173\u952e\u6307\u6807
+        解析滤波器仿真数据，计算关键指标
 
-        \u4ece ngspice_critic.py \u7b2c297-436\u884c\u8fc1\u79fb
-        \u91cd\u70b9：\u8ba1\u7b97\u622a\u6b62\u9891\u7387（-3dB \u70b9）、\u901a\u5e26\u589e\u76ca\u7b49
+        从 ngspice_critic.py 第297-436行迁移
+        重点：计算截止频率（-3dB 点）、通带增益等
         """
         if not x_data:
             return None
 
         results = {}
 
-        # AC \u5206\u6790\u6307\u6807
-        # \u627e\u5230\u771f\u6b63\u7684\u901a\u5e26\u533a\u57df（\u589e\u76ca\u6700\u5927\u7684\u533a\u57df）
-        # \u4f7f\u7528\u6ed1\u52a8\u7a97\u53e3\u627e\u5230\u589e\u76ca\u6700\u5e73\u7a33\u7684\u533a\u57df\u4f5c\u4e3a\u901a\u5e26\u53c2\u8003
+        # AC 分析指标
+        # 找到真正的通带区域（增益最大的区域）
+        # 使用滑动窗口找到增益最平稳的区域作为通带参考
 
-        # \u5148\u627e\u5230\u6700\u5927\u589e\u76ca\u70b9\u53ca\u5176\u9644\u8fd1\u4f5c\u4e3a\u901a\u5e26\u53c2\u8003
+        # 先找到最大增益点及其附近作为通带参考
         max_gain = max(y_data)
         max_idx = y_data.index(max_gain)
         results['max_gain_db'] = max_gain
 
-        # \u4ee5\u6700\u5927\u589e\u76ca\u9644\u8fd1（±1\u4e2a decade）\u7684\u589e\u76ca\u4f5c\u4e3a\u901a\u5e26\u589e\u76ca
-        # \u8fd9\u6837\u53ef\u4ee5\u907f\u514d\u9ad8\u9891\u8870\u51cf\u533a\u62c9\u4f4e\u5e73\u5747\u503c
+        # 以最大增益附近（±1个 decade）的增益作为通带增益
+        # 这样可以避免高频衰减区拉低平均值
         freq_at_max = x_data[max_idx]
         passband_low = max(1, freq_at_max / 10)
         passband_high = min(freq_at_max * 10, x_data[-1])
@@ -218,16 +218,16 @@ Rules:
             passband_gain = max_gain
         results['passband_gain_db'] = passband_gain
 
-        # \u622a\u6b62\u9891\u7387\u68c0\u6d4b - \u5bf9\u4e8e\u4f4e\u901a\u6ee4\u6ce2\u5668，\u4ece\u4f4e\u9891\u5f80\u9ad8\u9891\u641c\u7d22
-        # \u622a\u6b62\u9891\u7387：\u589e\u76ca\u4e0b\u964d\u5230\u901a\u5e26\u589e\u76ca -3dB \u7684\u9891\u7387\u70b9
+        # 截止频率检测 - 对于低通滤波器，从低频往高频搜索
+        # 截止频率：增益下降到通带增益 -3dB 的频率点
         threshold = passband_gain - 3.0
 
-        # \u4ece\u4f4e\u9891\u5f80\u9ad8\u9891\u641c\u7d22，\u627e\u5230\u589e\u76ca\u7b2c\u4e00\u6b21\u4f4e\u4e8e threshold \u7684\u70b9
-        # \u8fd9\u662f\u4f4e\u901a\u6ee4\u6ce2\u5668\u7684\u6b63\u786e\u68c0\u6d4b\u65b9\u5f0f
+        # 从低频往高频搜索，找到增益第一次低于 threshold 的点
+        # 这是低通滤波器的正确检测方式
         cutoff_freq = None
         for i in range(len(x_data)):
             if y_data[i] <= threshold:
-                # \u627e\u5230\u7cbe\u786e\u7684\u622a\u6b62\u9891\u7387\u70b9（\u7ebf\u6027\u63d2\u503c）
+                # 找到精确的截止频率点（线性插值）
                 if i > 0:
                     x1, x2 = x_data[i-1], x_data[i]
                     y1, y2 = y_data[i-1], y_data[i]
@@ -243,16 +243,16 @@ Rules:
         if cutoff_freq:
             results['cutoff_freq_hz'] = cutoff_freq
         else:
-            # \u5982\u679c\u6574\u4e2a\u9891\u6bb5\u90fd\u6ca1\u6709\u4f4e\u4e8e threshold，\u8bf4\u660e\u622a\u6b62\u9891\u7387\u8d85\u51fa\u4e86\u4eff\u771f\u8303\u56f4
-            # \u6b64\u65f6\u53d6\u6700\u9ad8\u9891\u7387\u70b9\u4f5c\u4e3a\u53c2\u8003
+            # 如果整个频段都没有低于 threshold，说明截止频率超出了仿真范围
+            # 此时取最高频率点作为参考
             results['cutoff_freq_hz'] = x_data[-1]
-            print(f"   ⚠️ \u622a\u6b62\u9891\u7387\u8d85\u51fa\u4eff\u771f\u8303\u56f4，\u4e0a\u9650 {x_data[-1]:.0f} Hz")
+            print(f"   ⚠️ 截止频率超出仿真范围，上限 {x_data[-1]:.0f} Hz")
 
-        # \u5e26\u5bbd（\u5982\u679c\u6709\u622a\u6b62\u9891\u7387）
+        # 带宽（如果有截止频率）
         if 'cutoff_freq_hz' in results:
             results['bandwidth_hz'] = results['cutoff_freq_hz']
 
-        # \u622a\u6b62\u9891\u7387\u504f\u79bb\u5ea6\u767e\u5206\u6bd4
+        # 截止频率偏离度百分比
         if self._target_cutoff_hz and results.get('cutoff_freq_hz'):
             results['cutoff_deviation_pct'] = abs(results['cutoff_freq_hz'] - self._target_cutoff_hz) / self._target_cutoff_hz * 100
 
@@ -264,57 +264,57 @@ Rules:
         metrics_str: str
     ) -> Tuple[str, str]:
         """
-        \u751f\u6210\u6ee4\u6ce2\u5668\u5224\u51b3\u6240\u9700\u7684 Prompt
+        生成滤波器判决所需的 Prompt
 
-        \u4ece ngspice_critic.py \u7b2c457-520\u884c\u8fc1\u79fb
+        从 ngspice_critic.py 第457-520行迁移
         """
-        # \u4f18\u5148\u4f7f\u7528 set_targets() \u6ce8\u5165\u7684\u76ee\u6807\u503c
+        # 优先使用 set_targets() 注入的目标值
         target_freq = self._target_cutoff_hz
         if target_freq is None:
-            # fallback: \u4ece\u9700\u6c42\u4e2d\u63d0\u53d6\u76ee\u6807\u622a\u6b62\u9891\u7387（\u5355\u4f4d：Hz）
+            # fallback: 从需求中提取目标截止频率（单位：Hz）
             match = re.search(r'(\d+(?:\.\d+)?)\s*([kK]?)Hz', requirement, re.IGNORECASE)
             if match:
                 target_freq = float(match.group(1))
                 if match.group(2).lower() == 'k':
                     target_freq *= 1000
             if not target_freq:
-                match = re.search(r'\u622a\u6b62\u9891\u7387.*?(\d+(?:\.\d+)?)', requirement)
+                match = re.search(r'截止频率.*?(\d+(?:\.\d+)?)', requirement)
                 if match:
                     target_freq = float(match.group(1))
 
-        # \u8ba1\u7b97\u5bb9\u5dee\u8303\u56f4 (±20%)
+        # 计算容差范围 (±20%)
         if target_freq:
             min_freq = target_freq * 0.8
             max_freq = target_freq * 1.2
             range_str = f"{min_freq:.0f}Hz ~ {max_freq:.0f}Hz"
         else:
-            range_str = "\u672a\u77e5\u76ee\u6807\u503c，\u8bf7\u6839\u636e\u9700\u6c42\u81ea\u884c\u5224\u65ad\u5408\u7406\u8303\u56f4"
+            range_str = "未知目标值，请根据需求自行判断合理范围"
 
-        system_prompt = f"""\u4f60\u662f\u4e00\u4e2a\u4e13\u4e1a\u7684 SPICE \u4eff\u771f\u88c1\u5224\u5b98\u548c\u7535\u8def\u4f18\u5316\u987e\u95ee。
+        system_prompt = f"""你是一个专业的 SPICE 仿真裁判官和电路优化顾问。
 
-【\u7535\u8def\u7c7b\u578b】: \u6ee4\u6ce2\u7535\u8def
+【电路类型】: 滤波电路
 
-【\u5224\u51b3\u51c6\u5219】\u622a\u6b62\u9891\u7387\u5224\u65ad\u89c4\u5219
-\u5982\u679c\u9700\u6c42\u4e2d\u660e\u786e\u4e86\u76ee\u6807\u622a\u6b62\u9891\u7387 fx，\u5219\u5224\u65ad\u89c4\u5219\u5982\u4e0b：
-- \u76ee\u6807\u622a\u6b62\u9891\u7387: {target_freq}Hz（\u5982\u9700\u6c42\u4e2d\u672a\u660e\u786e，\u8bf7\u5ffd\u7565\u6b64\u884c）
-- \u5408\u683c\u8303\u56f4: \u76ee\u6807\u503c\u7684 80% ~ 120%（\u5373 {range_str}）
-- \u5224\u5b9a\u903b\u8f91: \u5b9e\u6d4b\u503c\u5728 {range_str} \u8303\u56f4\u5185 → \u901a\u8fc7；\u4e0d\u5728\u8303\u56f4\u5185 → \u4e0d\u901a\u8fc7
-- \u6ce8\u610f：\u53ea\u8981\u5728\u8303\u56f4\u5185\u5c31\u901a\u8fc7，\u65e0\u8bba\u9ad8\u4e8e\u8fd8\u662f\u4f4e\u4e8e\u76ee\u6807\u503c！
+【判决准则】截止频率判断规则
+如果需求中明确了目标截止频率 fx，则判断规则如下：
+- 目标截止频率: {target_freq}Hz（如需求中未明确，请忽略此行）
+- 合格范围: 目标值的 80% ~ 120%（即 {range_str}）
+- 判定逻辑: 实测值在 {range_str} 范围内 → 通过；不在范围内 → 不通过
+- 注意：只要在范围内就通过，无论高于还是低于目标值！
 
-【\u4f4e\u901a\u6ee4\u6ce2\u5668\u4f18\u5316\u89c4\u5219】
-- \u622a\u6b62\u9891\u7387\u516c\u5f0f：fc = 1 / (2π × √(R1×R2×C1×C2))
-- \u5982\u679c fc \u592a\u4f4e → \u51cf\u5c0f R \u6216 C \u503c
-- \u5982\u679c fc \u592a\u9ad8 → \u589e\u5927 R \u6216 C \u503c
-- \u5efa\u8bae：\u6bcf\u6b21\u8c03\u6574\u5e45\u5ea6\u4e3a 20%-50%
+【低通滤波器优化规则】
+- 截止频率公式：fc = 1 / (2π × √(R1×R2×C1×C2))
+- 如果 fc 太低 → 减小 R 或 C 值
+- 如果 fc 太高 → 增大 R 或 C 值
+- 建议：每次调整幅度为 20%-50%
 
-【\u8f93\u51fa\u683c\u5f0f】
+【输出格式】
 {{
-  "passed": true\u6216false,
-  "reason": "\u5224\u51b3\u539f\u56e0（\u4e00\u53e5\u8bdd）",
-  "feedback": "\u5177\u4f53\u8c03\u6574\u5efa\u8bae，\u4f8b\u5982：'\u622a\u6b62\u9891\u7387100Hz\u592a\u4f4e，\u76ee\u68071kHz。\u8bf7\u5c06R1\u548cR2\u4ece10k\u51cf\u5c0f\u52305k，\u6216\u5c06C1\u548cC2\u4ece100nF\u51cf\u5c0f\u523020nF'"
+  "passed": true或false,
+  "reason": "判决原因（一句话）",
+  "feedback": "具体调整建议，例如：'截止频率100Hz太低，目标1kHz。请将R1和R2从10k减小到5k，或将C1和C2从100nF减小到20nF'"
 }}"""
 
-        user_prompt = f"【\u539f\u59cb\u8bbe\u8ba1\u9700\u6c42】:\n{requirement}\n\n【\u5b9e\u6d4b\u4eff\u771f\u6570\u636e】:\n{metrics_str}\n\n\u8bf7\u5224\u51b3\u5e76\u7ed9\u51fa\u4f18\u5316\u5efa\u8bae："
+        user_prompt = f"【原始设计需求】:\n{requirement}\n\n【实测仿真数据】:\n{metrics_str}\n\n请判决并给出优化建议："
 
         return system_prompt, user_prompt
 
@@ -324,12 +324,12 @@ Rules:
         metrics: Dict[str, Any]
     ) -> Tuple[bool, str]:
         """
-        \u786c\u9608\u503c\u5224\u51b3（\u4e0d\u4f7f\u7528 LLM）
+        硬阈值判决（不使用 LLM）
 
-        \u7528\u4e8e G3 (No_Metric) \u6d88\u878d\u5b9e\u9a8c。
-        \u622a\u6b62\u9891\u7387\u5224\u65ad\u89c4\u5219：\u76ee\u6807\u503c\u7684 80% ~ 120% \u4e3a\u901a\u8fc7
+        用于 G3 (No_Metric) 消融实验。
+        截止频率判断规则：目标值的 80% ~ 120% 为通过
         """
-        # \u4f18\u5148\u4f7f\u7528 set_targets() \u6ce8\u5165\u7684\u76ee\u6807\u503c
+        # 优先使用 set_targets() 注入的目标值
         target_freq = self._target_cutoff_hz
         if target_freq is None:
             match = re.search(r'(\d+(?:\.\d+)?)\s*([kK]?)Hz', requirement, re.IGNORECASE)
@@ -338,28 +338,28 @@ Rules:
                 if match.group(2).lower() == 'k':
                     target_freq *= 1000
             if not target_freq:
-                match = re.search(r'\u622a\u6b62\u9891\u7387.*?(\d+(?:\.\d+)?)', requirement)
+                match = re.search(r'截止频率.*?(\d+(?:\.\d+)?)', requirement)
                 if match:
                     target_freq = float(match.group(1))
 
-        # \u4ece metrics \u4e2d\u63d0\u53d6\u5b9e\u9645\u622a\u6b62\u9891\u7387
+        # 从 metrics 中提取实际截止频率
         actual_cutoff = metrics.get('cutoff_freq_hz')
         if not actual_cutoff:
-            return False, "\u65e0\u6cd5\u4ece\u4eff\u771f\u6570\u636e\u4e2d\u63d0\u53d6\u622a\u6b62\u9891\u7387"
+            return False, "无法从仿真数据中提取截止频率"
 
-        # \u5982\u679c\u6ca1\u6709\u76ee\u6807\u9891\u7387，\u5219\u65e0\u6cd5\u5224\u65ad
+        # 如果没有目标频率，则无法判断
         if not target_freq:
-            return True, "\u9700\u6c42\u4e2d\u672a\u6307\u5b9a\u76ee\u6807\u622a\u6b62\u9891\u7387，\u9ed8\u8ba4\u901a\u8fc7"
+            return True, "需求中未指定目标截止频率，默认通过"
 
-        # \u786c\u9608\u503c\u5224\u65ad：90% ~ 110% (G3: \u6bd4 LLM judge \u66f4\u4e25\u683c)
+        # 硬阈值判断：90% ~ 110% (G3: 比 LLM judge 更严格)
         min_freq = target_freq * 0.9
         max_freq = target_freq * 1.1
 
         if min_freq <= actual_cutoff <= max_freq:
-            return True, f"\u622a\u6b62\u9891\u7387 {actual_cutoff:.0f}Hz \u5728\u76ee\u6807\u8303\u56f4 {min_freq:.0f}-{max_freq:.0f}Hz \u5185"
+            return True, f"截止频率 {actual_cutoff:.0f}Hz 在目标范围 {min_freq:.0f}-{max_freq:.0f}Hz 内"
         else:
             if actual_cutoff < min_freq:
-                feedback = f"\u622a\u6b62\u9891\u7387 {actual_cutoff:.0f}Hz \u592a\u4f4e（\u76ee\u6807 {target_freq:.0f}Hz），\u9700\u8981\u51cf\u5c0f R \u6216 C \u503c"
+                feedback = f"截止频率 {actual_cutoff:.0f}Hz 太低（目标 {target_freq:.0f}Hz），需要减小 R 或 C 值"
             else:
-                feedback = f"\u622a\u6b62\u9891\u7387 {actual_cutoff:.0f}Hz \u592a\u9ad8（\u76ee\u6807 {target_freq:.0f}Hz），\u9700\u8981\u589e\u5927 R \u6216 C \u503c"
+                feedback = f"截止频率 {actual_cutoff:.0f}Hz 太高（目标 {target_freq:.0f}Hz），需要增大 R 或 C 值"
             return False, feedback

@@ -15,7 +15,7 @@ reports. No parameter is fitted to a method's result.
 | EDA_NMOS | Benchmark-authored generic SPICE Level-1 model | VTO=1 V, KP=0.1 A/V^2, LAMBDA=0.01 V^-1; reference geometry W=10 um, L=1 um. Not a manufacturer device model |
 
 The source `spice_engine.py` was read from
-`/Users/zoe/Desktop/CodeX/EDA_Document/EDA_Last/framework/core/spice_engine.py`;
+`framework/core/spice_engine.py`;
 its SHA-256 at extraction was
 `8cbbda4f80ce4bc5a8278a32aefcda5117176aaf48804ee1f1780588d5f3c22e`.
 

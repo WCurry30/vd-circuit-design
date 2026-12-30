@@ -1,0 +1,264 @@
+{
+  "nets": {
+    "PART2:1": "VCC",
+    "PART2:2": "VG",
+    "PART2_2:1": "VG",
+    "PART2_2:2": "0",
+    "PART2_3:1": "IN",
+    "PART2_3:2": "VIN_N",
+    "PART3:1": "VIN_N",
+    "PART3:2": "VPOS",
+    "PART2_4:1": "VPOS",
+    "PART2_4:2": "VG",
+    "PART2_5:1": "VNEG",
+    "PART2_5:2": "AMP_OUT",
+    "AUX7:1": "VNEG",
+    "AUX7:2": "VG",
+    "PART3_2:1": "AMP_OUT",
+    "PART3_2:2": "OUT",
+    "PART3_3:1": "VG",
+    "PART3_3:2": "0",
+    "PART1:3": "VPOS",
+    "PART1:2": "VNEG",
+    "PART1:8": "VCC",
+    "PART1:4": "0",
+    "PART1:1": "AMP_OUT"
+  },
+  "devices": [
+    [
+      "R_PART2",
+      [
+        "PART2:1",
+        "PART2:2"
+      ],
+      "100K"
+    ],
+    [
+      "R_PART2_2",
+      [
+        "PART2_2:1",
+        "PART2_2:2"
+      ],
+      "100K"
+    ],
+    [
+      "R_PART2_3",
+      [
+        "PART2_3:1",
+        "PART2_3:2"
+      ],
+      "1K"
+    ],
+    [
+      "C_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_PART2_4",
+      [
+        "PART2_4:1",
+        "PART2_4:2"
+      ],
+      "100K"
+    ],
+    [
+      "R_PART2_5",
+      [
+        "PART2_5:1",
+        "PART2_5:2"
+      ],
+      "10K"
+    ],
+    [
+      "R_PART2_6",
+      [
+        "AUX7:1",
+        "AUX7:2"
+      ],
+      "1K"
+    ],
+    [
+      "C_PART3_2",
+      [
+        "PART3_2:1",
+        "PART3_2:2"
+      ],
+      "10U"
+    ],
+    [
+      "C_PART3_3",
+      [
+        "PART3_3:1",
+        "PART3_3:2"
+      ],
+      "10U"
+    ],
+    [
+      "X_PART1",
+      [
+        "PART1:3",
+        "PART1:2",
+        "PART1:8",
+        "PART1:4",
+        "PART1:1"
+      ],
+      "LM2904"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_PART2",
+      "uid": "PART2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2:1": "VCC",
+        "PART2:2": "VG"
+      }
+    },
+    {
+      "ref": "R_PART2_2",
+      "uid": "PART2_2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_2:1": "VG",
+        "PART2_2:2": "0"
+      }
+    },
+    {
+      "ref": "R_PART2_3",
+      "uid": "PART2_3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_3:1": "IN",
+        "PART2_3:2": "VIN_N"
+      }
+    },
+    {
+      "ref": "C_PART3",
+      "uid": "PART3",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "VIN_N",
+        "PART3:2": "VPOS"
+      }
+    },
+    {
+      "ref": "R_PART2_4",
+      "uid": "PART2_4",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_4:1": "VPOS",
+        "PART2_4:2": "VG"
+      }
+    },
+    {
+      "ref": "R_PART2_5",
+      "uid": "PART2_5",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_5:1": "VNEG",
+        "PART2_5:2": "AMP_OUT"
+      }
+    },
+    {
+      "ref": "R_PART2_6",
+      "uid": "AUX7",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX7:1": "VNEG",
+        "AUX7:2": "VG"
+      }
+    },
+    {
+      "ref": "C_PART3_2",
+      "uid": "PART3_2",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3_2:1": "AMP_OUT",
+        "PART3_2:2": "OUT"
+      }
+    },
+    {
+      "ref": "C_PART3_3",
+      "uid": "PART3_3",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3_3:1": "VG",
+        "PART3_3:2": "0"
+      }
+    },
+    {
+      "ref": "X_PART1",
+      "uid": "PART1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART1:3": "VPOS",
+        "PART1:2": "VNEG",
+        "PART1:8": "VCC",
+        "PART1:4": "0",
+        "PART1:1": "AMP_OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

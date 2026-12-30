@@ -130,6 +130,9 @@ def supply_diagnostics(deck):
 
 
 def topology_checks(deck, topology, *, reference_divider=False):
+    from transfer14 import SCOPES, checks as transfer_checks
+    if topology in SCOPES:
+        return transfer_checks(deck, topology)
     rows = statements(deck)
     resistors = [row for row in rows if row[0].startswith('R') and len(row) >= 4]
     capacitors = [row for row in rows if row[0].startswith('C') and len(row) >= 4]

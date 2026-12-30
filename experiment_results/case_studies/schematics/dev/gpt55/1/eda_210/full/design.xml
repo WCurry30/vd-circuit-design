@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>design.kicad_sch</source>
+    <date>2026-12-23T15:21:18+0800</date>
+    <tool>Eeschema 8.0.9-8.0.9-0~ubuntu22.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>design.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="D_LED">
+      <value>LED</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_210/full/attempt_1/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>637ac494-086d-4b6b-93f7-d24110e0243b</tstamps>
+    </comp>
+    <comp ref="Q_FB">
+      <value>2N2222</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="Q_NPN_BCE" description="NPN transistor, base/collector/emitter"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_210/full/attempt_1/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NPN"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>140baa18-854a-4c40-a358-73afb75dcfb2</tstamps>
+    </comp>
+    <comp ref="Q_PASS">
+      <value>2N2222</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="Q_NPN_BCE" description="NPN transistor, base/collector/emitter"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_210/full/attempt_1/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NPN"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d89462cf-c1d7-48a7-b669-e4896ee4556b</tstamps>
+    </comp>
+    <comp ref="R_BIAS">
+      <value>100K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_210/full/attempt_1/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20b29d1d-f6ff-4b21-99d0-6e3dd5b2c0c8</tstamps>
+    </comp>
+    <comp ref="R_SENSE">
+      <value>100</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_210/full/attempt_1/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>219905e0-241a-46de-a22b-4a01cf87030c</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Project_Lib" part="LED">
+      <description>Light emitting diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Light emitting diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Project_Lib" part="Q_NPN_BCE">
+      <description>NPN transistor, base/collector/emitter</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NPN_BCE</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">NPN transistor, base/collector/emitter</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="C" type="passive"/>
+        <pin num="3" name="E" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Project_Lib" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="BASE">
+      <node ref="Q_FB" pin="2" pinfunction="C" pintype="passive"/>
+      <node ref="Q_PASS" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R_BIAS" pin="2" pintype="passive"/>
+    </net>
+    <net code="2" name="EMIT">
+      <node ref="Q_FB" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="Q_PASS" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="R_SENSE" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="GND">
+      <node ref="Q_FB" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="R_SENSE" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="LED_K">
+      <node ref="D_LED" pin="1" pinfunction="K" pintype="passive"/>
+    </net>
+    <net code="5" name="OUT">
+      <node ref="Q_PASS" pin="2" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="6" name="VCC">
+      <node ref="D_LED" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R_BIAS" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

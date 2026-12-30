@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>design.kicad_sch</source>
+    <date>2026-12-23T15:19:15+0800</date>
+    <tool>Eeschema 8.0.9-8.0.9-0~ubuntu22.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>design.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="CCOUPLE">
+      <value>10U</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94fc707b-67a0-4311-8994-9376b4ac5af1</tstamps>
+    </comp>
+    <comp ref="CIN">
+      <value>10U</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a6ceafd-b0e9-4f51-9bf4-c1ccce8b713e</tstamps>
+    </comp>
+    <comp ref="COUT">
+      <value>10U</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b60db39-ecec-4ae0-83b5-8436252fa59e</tstamps>
+    </comp>
+    <comp ref="Q1_STAGE1">
+      <value>2N2222</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="Q_NPN_BCE" description="NPN transistor, base/collector/emitter"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NPN"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66a57f1e-1ac5-434c-91fa-1a3bf622c2e6</tstamps>
+    </comp>
+    <comp ref="Q2_STAGE2">
+      <value>2N2222</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="Q_NPN_BCE" description="NPN transistor, base/collector/emitter"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NPN"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29377d4f-1e8b-4175-9882-e11463ac71c4</tstamps>
+    </comp>
+    <comp ref="RB1_BOT">
+      <value>22K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6aba3b57-4d43-4d9d-828c-2275c31f9920</tstamps>
+    </comp>
+    <comp ref="RB1_TOP">
+      <value>100K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5f4f0ca-4cbc-4683-9df7-03c7ecb058d1</tstamps>
+    </comp>
+    <comp ref="RB2_BOT">
+      <value>22K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70805a47-dba6-4658-8191-918b179987bd</tstamps>
+    </comp>
+    <comp ref="RB2_TOP">
+      <value>100K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03261137-80d3-4f3e-a78b-c05ee0626c94</tstamps>
+    </comp>
+    <comp ref="RC1">
+      <value>3.9K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4cabb0d1-cac6-48c2-b748-aceba6984b0b</tstamps>
+    </comp>
+    <comp ref="RC2">
+      <value>3.9K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfeb6292-7e94-464a-ab4f-df10795e4fcc</tstamps>
+    </comp>
+    <comp ref="RE1">
+      <value>600</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>631dda6c-ce87-48fc-8778-e9980995fbca</tstamps>
+    </comp>
+    <comp ref="RE2">
+      <value>600</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Project_Lib" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="experiment_results/todaes/revised19/gpt55/live/main/1/eda_204/pure/attempt_3/core/design.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>126ddb15-f937-4444-94ee-9f68c8c27c0d</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Project_Lib" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Project_Lib" part="Q_NPN_BCE">
+      <description>NPN transistor, base/collector/emitter</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NPN_BCE</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">NPN transistor, base/collector/emitter</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="C" type="passive"/>
+        <pin num="3" name="E" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Project_Lib" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="B1">
+      <node ref="CIN" pin="2" pintype="passive"/>
+      <node ref="Q1_STAGE1" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="RB1_BOT" pin="1" pintype="passive"/>
+      <node ref="RB1_TOP" pin="2" pintype="passive"/>
+    </net>
+    <net code="2" name="B2">
+      <node ref="CCOUPLE" pin="2" pintype="passive"/>
+      <node ref="Q2_STAGE2" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="RB2_BOT" pin="1" pintype="passive"/>
+      <node ref="RB2_TOP" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="C1">
+      <node ref="CCOUPLE" pin="1" pintype="passive"/>
+      <node ref="Q1_STAGE1" pin="2" pinfunction="C" pintype="passive"/>
+      <node ref="RC1" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="C2">
+      <node ref="COUT" pin="1" pintype="passive"/>
+      <node ref="Q2_STAGE2" pin="2" pinfunction="C" pintype="passive"/>
+      <node ref="RC2" pin="2" pintype="passive"/>
+    </net>
+    <net code="5" name="E1">
+      <node ref="Q1_STAGE1" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="RE1" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="E2">
+      <node ref="Q2_STAGE2" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="RE2" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="GND">
+      <node ref="RB1_BOT" pin="2" pintype="passive"/>
+      <node ref="RB2_BOT" pin="2" pintype="passive"/>
+      <node ref="RE1" pin="2" pintype="passive"/>
+      <node ref="RE2" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="IN">
+      <node ref="CIN" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="OUT">
+      <node ref="COUT" pin="2" pintype="passive"/>
+    </net>
+    <net code="10" name="VCC">
+      <node ref="RB1_TOP" pin="1" pintype="passive"/>
+      <node ref="RB2_TOP" pin="1" pintype="passive"/>
+      <node ref="RC1" pin="1" pintype="passive"/>
+      <node ref="RC2" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

@@ -126,10 +126,11 @@ def _sanitize_deck(deck: str) -> str:
 
     forbidden_directives = {
         ".ac", ".dc", ".end", ".endc", ".four", ".meas", ".measure",
-        ".op", ".plot", ".print", ".save", ".sens", ".tf", ".tran",
+        ".op", ".plot", ".print", ".probe", ".save", ".sens", ".tf", ".tran",
     }
     lines: list[str] = []
     in_control = False
+    skip_continuation = False
     first_content = True
     for line in deck.splitlines():
         stripped = line.strip()
@@ -141,6 +142,10 @@ def _sanitize_deck(deck: str) -> str:
                 line = '* ' + line
                 stripped = line.strip()
         directive = stripped.split(maxsplit=1)[0].lower() if stripped else ""
+        if skip_continuation and stripped.startswith("+"):
+            continue
+        if stripped and not stripped.startswith("*"):
+            skip_continuation = directive in forbidden_directives
         if directive == ".control":
             in_control = True
             continue

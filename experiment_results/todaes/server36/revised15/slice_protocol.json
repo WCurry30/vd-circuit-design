@@ -1,0 +1,263 @@
+{
+  "models": {
+    "v32": "Pro/deepseek-ai/DeepSeek-V3.2",
+    "qwen38": "Qwen/Qwen3.8-27B"
+  },
+  "provider": "https://api.siliconflow.cn/v1",
+  "reference": "deepseek-ai/DeepSeek-V4-Flash",
+  "price_source": "https://www.siliconflow.cn/pricing",
+  "prices": [
+    {
+      "playgroundName": "Pro/deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.004000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Pro/deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.006000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Pro/deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "cached-input-tokens",
+      "componentZhCnName": "缓存命中 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.000400",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Qwen/Qwen3.6-35B-A3B",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.001800",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Qwen/Qwen3.6-35B-A3B",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.010800",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Qwen/Qwen3.8-27B",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.003000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "Qwen/Qwen3.8-27B",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.012000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "cached-input-tokens",
+      "componentZhCnName": "缓存命中 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.000400",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.004000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V3.2",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "",
+      "realTimePriceCnyUnit": "0.006000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "费用发生时段: 2点～8点",
+      "realTimePriceCnyUnit": "0.001500",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "input-tokens",
+      "componentZhCnName": "输入 tokens",
+      "coordinateDesc": "费用发生时段: 0点～2点/8点～24点",
+      "realTimePriceCnyUnit": "0.003000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "费用发生时段: 2点～8点",
+      "realTimePriceCnyUnit": "0.004500",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "output-tokens",
+      "componentZhCnName": "输出 tokens",
+      "coordinateDesc": "费用发生时段: 0点～2点/8点～24点",
+      "realTimePriceCnyUnit": "0.009000",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "cached-input-tokens",
+      "componentZhCnName": "缓存命中 tokens",
+      "coordinateDesc": "费用发生时段: 2点～8点",
+      "realTimePriceCnyUnit": "0.000150",
+      "unitZhCnName": "K tokens"
+    },
+    {
+      "playgroundName": "deepseek-ai/DeepSeek-V4-Flash",
+      "componentCode": "cached-input-tokens",
+      "componentZhCnName": "缓存命中 tokens",
+      "coordinateDesc": "费用发生时段: 0点～2点/8点～24点",
+      "realTimePriceCnyUnit": "0.000300",
+      "unitZhCnName": "K tokens"
+    }
+  ],
+  "tasks": [
+    "eda_005",
+    "eda_007",
+    "eda_009",
+    "eda_016",
+    "eda_027",
+    "eda_201",
+    "eda_203",
+    "eda_205",
+    "eda_207",
+    "eda_209"
+  ],
+  "cap": 190,
+  "arms": [
+    "full",
+    "pure",
+    "feedback",
+    "equal_call"
+  ],
+  "orders": {
+    "eda_005": [
+      "full",
+      "pure",
+      "feedback",
+      "equal_call"
+    ],
+    "eda_007": [
+      "full",
+      "pure",
+      "equal_call",
+      "feedback"
+    ],
+    "eda_009": [
+      "feedback",
+      "equal_call",
+      "full",
+      "pure"
+    ],
+    "eda_016": [
+      "feedback",
+      "full",
+      "equal_call",
+      "pure"
+    ],
+    "eda_027": [
+      "feedback",
+      "full",
+      "equal_call",
+      "pure"
+    ],
+    "eda_201": [
+      "equal_call",
+      "full",
+      "pure",
+      "feedback"
+    ],
+    "eda_203": [
+      "equal_call",
+      "feedback",
+      "full",
+      "pure"
+    ],
+    "eda_205": [
+      "full",
+      "feedback",
+      "equal_call",
+      "pure"
+    ],
+    "eda_207": [
+      "feedback",
+      "full",
+      "pure",
+      "equal_call"
+    ],
+    "eda_209": [
+      "feedback",
+      "equal_call",
+      "full",
+      "pure"
+    ]
+  },
+  "control_offset": {
+    "eda_005": 5,
+    "eda_007": 5,
+    "eda_009": 5,
+    "eda_016": 5,
+    "eda_027": 5,
+    "eda_201": 5,
+    "eda_203": 5,
+    "eda_205": 5,
+    "eda_207": 5,
+    "eda_209": 5
+  },
+  "seeds": {
+    "eda_005": 28112000,
+    "eda_007": 28112020,
+    "eda_009": 28112040,
+    "eda_016": 27104021,
+    "eda_027": 28112080,
+    "eda_201": 28112100,
+    "eda_203": 27104051,
+    "eda_205": 27104061,
+    "eda_207": 28112160,
+    "eda_209": 28112180
+  },
+  "design": "Development only, sorted positions 1,3,...,19. Block 2 has offset 5 throughout. Same generation temperature 0.3, same two candidates and bounded feedback as R14, no thinking. Descriptive contrasts only. No switching or additional tasks.",
+  "limits": {
+    "full": [
+      3,
+      3
+    ],
+    "pure": [
+      4,
+      3
+    ],
+    "feedback": [
+      0,
+      3
+    ],
+    "equal_call": [
+      0,
+      3
+    ]
+  }
+}

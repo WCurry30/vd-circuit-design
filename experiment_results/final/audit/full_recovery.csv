@@ -1,0 +1,7 @@
+model,electrical_or_model,generation,isomorphic_interface,rename_only,wiring_or_mixed
+gpt4o,9,0,0,0,7
+gpt55,8,0,0,0,4
+qwen36,4,1,0,1,13
+qwen38,8,0,1,0,11
+v32,11,0,1,0,19
+v4,6,0,0,0,23

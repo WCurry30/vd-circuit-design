@@ -1,0 +1,648 @@
+{
+  "blind13_01": {
+    "id": "blind13_01",
+    "user_requirement": "Scale a sensor signal with an inverting op-amp stage. Ground the positive input and use resistive feedback. Supply the stage from dual 6 V rails. At 1 kHz the gain into 4.7 kohm should be -6.2.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": -6.2,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 6,\n        \"VEE\": -6\n      },\n      \"resistances\": {\n        \"RLOAD\": 4700\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": -6.2,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 6,
+            "VEE": -6
+          },
+          "resistances": {
+            "RLOAD": 4700
+          }
+        }
+      }
+    ],
+    "topology": "loaded_inverter",
+    "targets": {
+      "metric": "gain_real_v_per_v",
+      "value": -6.2,
+      "tolerance": 0.1
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_02": {
+    "id": "blind13_02",
+    "user_requirement": "An AC-coupled non-inverting op-amp input needs a DC return to ground. Provide a gain of +4.7 at 1 kHz into 18 kohm using dual 10 V rails and resistive feedback.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": 4.7,\n      \"tolerance\": 0.2\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 10,\n        \"VEE\": -10\n      },\n      \"resistances\": {\n        \"RLOAD\": 18000\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": 4.7,
+          "tolerance": 0.2
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 10,
+            "VEE": -10
+          },
+          "resistances": {
+            "RLOAD": 18000
+          }
+        }
+      }
+    ],
+    "topology": "noninverting_ac",
+    "targets": {
+      "metric": "gain_real_v_per_v",
+      "value": 4.7,
+      "tolerance": 0.2
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_03": {
+    "id": "blind13_03",
+    "user_requirement": "A data acquisition input requires an RC low-pass section followed by an op-amp buffer at unity gain. Set the cutoff to 2.4 kHz while driving 27 kohm from dual 6 V rails.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"cutoff_freq_hz\",\n      \"value\": 2400,\n      \"tolerance\": 0.2\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 6,\n        \"VEE\": -6\n      },\n      \"resistances\": {\n        \"RLOAD\": 27000\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "cutoff_freq_hz",
+          "value": 2400,
+          "tolerance": 0.2
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 6,
+            "VEE": -6
+          },
+          "resistances": {
+            "RLOAD": 27000
+          }
+        }
+      }
+    ],
+    "topology": "buffered_rc",
+    "targets": {
+      "metric": "cutoff_freq_hz",
+      "value": 2400,
+      "tolerance": 0.2
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_04": {
+    "id": "blind13_04",
+    "user_requirement": "Use an inverting active low-pass stage with a resistor at the input and a parallel RC feedback path. Decouple both supply rails. Target a 400 Hz cutoff at a load of 22 kohm on dual 7 V supplies.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"cutoff_freq_hz\",\n      \"value\": 400,\n      \"tolerance\": 0.2\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 7,\n        \"VEE\": -7\n      },\n      \"resistances\": {\n        \"RLOAD\": 22000\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "cutoff_freq_hz",
+          "value": 400,
+          "tolerance": 0.2
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 7,
+            "VEE": -7
+          },
+          "resistances": {
+            "RLOAD": 22000
+          }
+        }
+      }
+    ],
+    "topology": "active_rc",
+    "targets": {
+      "metric": "cutoff_freq_hz",
+      "value": 400,
+      "tolerance": 0.2
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_05": {
+    "id": "blind13_05",
+    "user_requirement": "Cascade two RC low-pass sections, each with its own op-amp voltage follower. The complete filter should have a cutoff of 1.1 kHz and a gain within 5% of unity at 40 Hz. Use dual 8 V supplies and a 33 kohm output load.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"cutoff_freq_hz\",\n      \"value\": 1100,\n      \"tolerance\": 0.15\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_at_frequency_v_per_v\",\n      \"value\": 1,\n      \"tolerance\": 0.05\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      },\n      \"frequency_hz\": 40\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "cutoff_freq_hz",
+          "value": 1100,
+          "tolerance": 0.15
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 33000
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_at_frequency_v_per_v",
+          "value": 1,
+          "tolerance": 0.05
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 33000
+          },
+          "frequency_hz": 40
+        }
+      }
+    ],
+    "topology": "two_buffered_rc",
+    "targets": {
+      "metric": "cutoff_freq_hz",
+      "value": 1100,
+      "tolerance": 0.15
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_06": {
+    "id": "blind13_06",
+    "user_requirement": "An AC-coupled common-emitter NPN stage drives a 15 kohm load. Use a divider to bias the base, an unbypassed emitter resistor and capacitors at both ports. Target gain -6 at 1 kHz on a 12 V supply.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": -6,\n      \"tolerance\": 0.2\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VDD\": 12\n      },\n      \"resistances\": {\n        \"RLOAD\": 15000\n      }\n    }\n  }\n]\nOperating-point acceptance: every top-level NPN transistor must have Vc > Vb > Ve under each declared condition, with a reliably converged DC operating point. Numerical gain alone is insufficient.",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": -6,
+          "tolerance": 0.2
+        },
+        "condition": {
+          "dc_sources": {
+            "VDD": 12
+          },
+          "resistances": {
+            "RLOAD": 15000
+          }
+        }
+      }
+    ],
+    "topology": "degenerated_ce",
+    "targets": {
+      "metric": "gain_real_v_per_v",
+      "value": -6,
+      "tolerance": 0.2
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null,
+    "operating_point_requirement": "npn_forward_active_v1"
+  },
+  "blind13_07": {
+    "id": "blind13_07",
+    "user_requirement": "Build a single-supply non-inverting audio preamplifier. Use a bypassed midrail divider for bias and couple both ports through capacitors. Deliver gain +6 at 1 kHz into 12 kohm with a single 9 V supply.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": 6,\n      \"tolerance\": 0.3\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 9\n      },\n      \"resistances\": {\n        \"RLOAD\": 12000\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": 6,
+          "tolerance": 0.3
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 9
+          },
+          "resistances": {
+            "RLOAD": 12000
+          }
+        }
+      }
+    ],
+    "topology": "single_supply_audio",
+    "targets": {
+      "metric": "gain_real_v_per_v",
+      "value": 6,
+      "tolerance": 0.3
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_08": {
+    "id": "blind13_08",
+    "user_requirement": "A differential sensor requires a four-resistor difference amplifier on dual 7 V rails driving 33 kohm. At both 200 Hz and 2 kHz, provide differential gain +3.6 and keep the output at or below 10 mV for a common-mode 1 V AC excitation.",
+    "interface": "Use INP and INN as the differential input nodes, OUT for output and 0 for ground. Use VIP from INP to 0 and VIN from INN to 0 as the input sources. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"INP\",\n      \"input_negative\": \"INN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": 3.6,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 7,\n        \"VEE\": -7\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      },\n      \"frequency_hz\": 200,\n      \"ac_sources\": {\n        \"VIP\": [\n          0.5,\n          0\n        ],\n        \"VIN\": [\n          0.5,\n          180\n        ]\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"INP\",\n      \"input_negative\": \"INN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"output_ac_magnitude_v\",\n      \"value\": 0,\n      \"tolerance\": 0.1,\n      \"minimum\": 0,\n      \"maximum\": 0.01\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 7,\n        \"VEE\": -7\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      },\n      \"frequency_hz\": 200,\n      \"ac_sources\": {\n        \"VIP\": [\n          1,\n          0\n        ],\n        \"VIN\": [\n          1,\n          0\n        ]\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"INP\",\n      \"input_negative\": \"INN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_real_v_per_v\",\n      \"value\": 3.6,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 7,\n        \"VEE\": -7\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      },\n      \"frequency_hz\": 2000,\n      \"ac_sources\": {\n        \"VIP\": [\n          0.5,\n          0\n        ],\n        \"VIN\": [\n          0.5,\n          180\n        ]\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"INP\",\n      \"input_negative\": \"INN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"output_ac_magnitude_v\",\n      \"value\": 0,\n      \"tolerance\": 0.1,\n      \"minimum\": 0,\n      \"maximum\": 0.01\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 7,\n        \"VEE\": -7\n      },\n      \"resistances\": {\n        \"RLOAD\": 33000\n      },\n      \"frequency_hz\": 2000,\n      \"ac_sources\": {\n        \"VIP\": [\n          1,\n          0\n        ],\n        \"VIN\": [\n          1,\n          0\n        ]\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "INP",
+          "input_negative": "INN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": 3.6,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 7,
+            "VEE": -7
+          },
+          "resistances": {
+            "RLOAD": 33000
+          },
+          "frequency_hz": 200,
+          "ac_sources": {
+            "VIP": [
+              0.5,
+              0
+            ],
+            "VIN": [
+              0.5,
+              180
+            ]
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "INP",
+          "input_negative": "INN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "output_ac_magnitude_v",
+          "value": 0,
+          "tolerance": 0.1,
+          "minimum": 0,
+          "maximum": 0.01
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 7,
+            "VEE": -7
+          },
+          "resistances": {
+            "RLOAD": 33000
+          },
+          "frequency_hz": 200,
+          "ac_sources": {
+            "VIP": [
+              1,
+              0
+            ],
+            "VIN": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "INP",
+          "input_negative": "INN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_real_v_per_v",
+          "value": 3.6,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 7,
+            "VEE": -7
+          },
+          "resistances": {
+            "RLOAD": 33000
+          },
+          "frequency_hz": 2000,
+          "ac_sources": {
+            "VIP": [
+              0.5,
+              0
+            ],
+            "VIN": [
+              0.5,
+              180
+            ]
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "INP",
+          "input_negative": "INN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "output_ac_magnitude_v",
+          "value": 0,
+          "tolerance": 0.1,
+          "minimum": 0,
+          "maximum": 0.01
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 7,
+            "VEE": -7
+          },
+          "resistances": {
+            "RLOAD": 33000
+          },
+          "frequency_hz": 2000,
+          "ac_sources": {
+            "VIP": [
+              1,
+              0
+            ],
+            "VIN": [
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "topology": "difference_amplifier",
+    "targets": {
+      "metric": "gain_real_v_per_v",
+      "value": 3.6,
+      "tolerance": 0.1
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_09": {
+    "id": "blind13_09",
+    "user_requirement": "A unity-gain Sallen-Key Butterworth low-pass stage must meet the same response with either a 10 kohm or a 39 kohm load. Use dual 8 V supplies. Set cutoff to 3 kHz and keep gain within 5% of unity at 60 Hz and within 6% at 900 Hz.",
+    "interface": "Use IN for a signal input, OUT for output and 0 for ground. For AC analysis, use VIN from IN to 0 with DC 0 and AC 1. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"cutoff_freq_hz\",\n      \"value\": 3000,\n      \"tolerance\": 0.15\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 10000\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_at_frequency_v_per_v\",\n      \"value\": 1,\n      \"tolerance\": 0.05\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 10000\n      },\n      \"frequency_hz\": 60\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_at_frequency_v_per_v\",\n      \"value\": 1,\n      \"tolerance\": 0.1,\n      \"minimum\": 0.94,\n      \"maximum\": 1.06\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 10000\n      },\n      \"frequency_hz\": 900\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"cutoff_freq_hz\",\n      \"value\": 3000,\n      \"tolerance\": 0.15\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 39000\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_at_frequency_v_per_v\",\n      \"value\": 1,\n      \"tolerance\": 0.05\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 39000\n      },\n      \"frequency_hz\": 60\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"IN\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"gain_at_frequency_v_per_v\",\n      \"value\": 1,\n      \"tolerance\": 0.1,\n      \"minimum\": 0.94,\n      \"maximum\": 1.06\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VCC\": 8,\n        \"VEE\": -8\n      },\n      \"resistances\": {\n        \"RLOAD\": 39000\n      },\n      \"frequency_hz\": 900\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "cutoff_freq_hz",
+          "value": 3000,
+          "tolerance": 0.15
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 10000
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_at_frequency_v_per_v",
+          "value": 1,
+          "tolerance": 0.05
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 10000
+          },
+          "frequency_hz": 60
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_at_frequency_v_per_v",
+          "value": 1,
+          "tolerance": 0.1,
+          "minimum": 0.94,
+          "maximum": 1.06
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 10000
+          },
+          "frequency_hz": 900
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "cutoff_freq_hz",
+          "value": 3000,
+          "tolerance": 0.15
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 39000
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_at_frequency_v_per_v",
+          "value": 1,
+          "tolerance": 0.05
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 39000
+          },
+          "frequency_hz": 60
+        }
+      },
+      {
+        "nodes": {
+          "input": "IN",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "gain_at_frequency_v_per_v",
+          "value": 1,
+          "tolerance": 0.1,
+          "minimum": 0.94,
+          "maximum": 1.06
+        },
+        "condition": {
+          "dc_sources": {
+            "VCC": 8,
+            "VEE": -8
+          },
+          "resistances": {
+            "RLOAD": 39000
+          },
+          "frequency_hz": 900
+        }
+      }
+    ],
+    "topology": "sallen_key",
+    "targets": {
+      "metric": "cutoff_freq_hz",
+      "value": 3000,
+      "tolerance": 0.15
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  },
+  "blind13_10": {
+    "id": "blind13_10",
+    "user_requirement": "Supply a 5.1 V reference from a series resistor and reverse-biased Zener diode with a bypass capacitor across the load. Maintain the output for all combinations of 9 V and 14 V supplies and 820 ohm and 2.7 kohm loads.",
+    "interface": "This is a DC power circuit. Its input connector is the positive supply node VCC; OUT is the regulated output or pass-device drain/collector, and 0 is ground. Do not insert a zero-volt signal source at the power input. Connect the power-input feed to a nonzero DC supply at VCC. Use VCC as the positive supply node. When an output load is specified, use RLOAD from OUT to 0. For LED tasks use a zero-volt source VLOAD between the LED cathode and the pass-device drain/collector at OUT. Use the explicitly named supply and load elements in the tests below. Analysis is small-signal AC or DC operating point at nominal 27 C.\nThe shared simulator provides fixed LM2904, 2N2222, LED, 1N4733A and EDA_NMOS models. Do not include, redefine or invent model/subcircuit definitions. Use Xname IN+ IN- V+ V- OUT LM2904 for each op-amp; Qname C B E 2N2222 for NPN transistors; Mname D G S B EDA_NMOS W=10u L=1u for NMOS. EDA_NMOS is a generic Level-1 device (VTO=1, KP=0.1, LAMBDA=0.01). Use Dname ANODE CATHODE LED or 1N4733A for the corresponding diode. Top-level circuit elements may be R, C, L, D, Q, M, X, V and I; behavioral and dependent sources are confined to the supplied models. Library symbol names are physical-component hints; the simulator model names above govern execution.\nAcceptance tests:\n[\n  {\n    \"nodes\": {\n      \"input\": \"VCC\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"dc_voltage_v\",\n      \"value\": 5.1,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VDD\": 9\n      },\n      \"resistances\": {\n        \"RLOAD\": 820\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"VCC\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"dc_voltage_v\",\n      \"value\": 5.1,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VDD\": 9\n      },\n      \"resistances\": {\n        \"RLOAD\": 2700\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"VCC\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"dc_voltage_v\",\n      \"value\": 5.1,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VDD\": 14\n      },\n      \"resistances\": {\n        \"RLOAD\": 820\n      }\n    }\n  },\n  {\n    \"nodes\": {\n      \"input\": \"VCC\",\n      \"output\": \"OUT\"\n    },\n    \"target\": {\n      \"metric\": \"dc_voltage_v\",\n      \"value\": 5.1,\n      \"tolerance\": 0.1\n    },\n    \"condition\": {\n      \"dc_sources\": {\n        \"VDD\": 14\n      },\n      \"resistances\": {\n        \"RLOAD\": 2700\n      }\n    }\n  }\n]",
+    "checks": [
+      {
+        "nodes": {
+          "input": "VCC",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "dc_voltage_v",
+          "value": 5.1,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VDD": 9
+          },
+          "resistances": {
+            "RLOAD": 820
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "VCC",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "dc_voltage_v",
+          "value": 5.1,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VDD": 9
+          },
+          "resistances": {
+            "RLOAD": 2700
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "VCC",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "dc_voltage_v",
+          "value": 5.1,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VDD": 14
+          },
+          "resistances": {
+            "RLOAD": 820
+          }
+        }
+      },
+      {
+        "nodes": {
+          "input": "VCC",
+          "output": "OUT"
+        },
+        "target": {
+          "metric": "dc_voltage_v",
+          "value": 5.1,
+          "tolerance": 0.1
+        },
+        "condition": {
+          "dc_sources": {
+            "VDD": 14
+          },
+          "resistances": {
+            "RLOAD": 2700
+          }
+        }
+      }
+    ],
+    "topology": "loaded_zener",
+    "targets": {
+      "metric": "dc_voltage_v",
+      "value": 5.1,
+      "tolerance": 0.1
+    },
+    "exposure": "unseen_spec_existing_topology",
+    "parent_benchmark_id": null
+  }
+}

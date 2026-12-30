@@ -1,0 +1,820 @@
+(kicad_sch (version 20231120) (generator "revised3") (uuid e68603f0-2580-46a2-9988-dcc825f2ff52) (paper "A4") (lib_symbols
+(symbol "Project_Lib:R"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:VCC"
+		(power)
+		(pin_numbers hide)
+		(pin_names
+			(offset 0) hide)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 0 3.556 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "VCC_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VCC_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:C"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:LM2904"
+		(pin_names
+			(offset 0.127)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LM2904"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm358.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual Operational Amplifiers, DIP-8/SOIC-8/TSSOP-8/VSSOP-8"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_locked" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "dual opamp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LM2904_1_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "LM2904_2_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "LM2904_3_1"
+			(pin power_in line
+				(at -2.54 -7.62 90)
+				(length 3.81)
+				(name "V-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 7.62 270)
+				(length 3.81)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:GND"
+		(power)
+		(pin_numbers hide)
+		(pin_names
+			(offset 0) hide)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	))
+(symbol (lib_id "Project_Lib:R") (at 34.290 31.750 0) (unit 1) (uuid c826c75f-6ce9-46fa-ae6f-098ca6d6c3d9)
+              (property "Reference" "R_BIAS" (at 34.290 19.050 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "10K" (at 34.290 44.450 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "R_BIAS") (unit 1)))) )
+(symbol (lib_id "Project_Lib:VCC") (at 34.290 27.940 0) (unit 1) (uuid f8a00787-8f3a-457e-9150-74723e18836f)
+                      (property "Reference" "#PWR0001" (at 34.290 27.940 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "VCC" (at 34.290 24.130 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0001") (unit 1)))) )
+(global_label "IN" (shape bidirectional) (at 34.290 35.560 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid ab5e356b-f96d-4a7c-ad4e-25cc3d02fc9d))
+(symbol (lib_id "Project_Lib:C") (at 82.550 31.750 0) (unit 1) (uuid b2324a64-0e6a-4930-af88-c8ceb2f500c8)
+              (property "Reference" "C_COUPLE" (at 82.550 19.050 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "10U" (at 82.550 44.450 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "C_COUPLE") (unit 1)))) )
+(global_label "IN" (shape bidirectional) (at 82.550 27.940 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid 8cae90e3-a9f9-499d-9340-5914521e5332))
+(global_label "X_U1_+" (shape bidirectional) (at 82.550 35.560 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid 6997eb2a-102c-42e5-8345-98bb8af563af))
+(symbol (lib_id "Project_Lib:LM2904") (at 130.810 31.750 0) (unit 1) (uuid 2c6121e6-9cdb-4d56-8177-9d6eb7b20839)
+              (property "Reference" "U1" (at 130.810 19.050 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "LM2904" (at 130.810 44.450 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "U1") (unit 1)))) )
+(global_label "X_U1_+" (shape bidirectional) (at 123.190 29.210 180)
+                   (effects (font (size 1.27 1.27)) (justify right)) (uuid de0d1883-e199-4815-b10c-7c8428cbc16c))
+(global_label "X_U1_-" (shape bidirectional) (at 123.190 34.290 180)
+                   (effects (font (size 1.27 1.27)) (justify right)) (uuid caa4c15e-f5ff-4b0d-92e8-3b90db075dc8))
+(global_label "OUT" (shape bidirectional) (at 138.430 31.750 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid 4db33711-d75d-402c-b62c-124660078890))
+(symbol (lib_id "Project_Lib:LM2904") (at 179.070 31.750 0) (unit 3) (uuid bfa37bdb-9b00-4a61-a13f-878548ec85b4)
+              (property "Reference" "U1" (at 179.070 19.050 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "LM2904" (at 179.070 44.450 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "U1") (unit 3)))) )
+(symbol (lib_id "Project_Lib:VCC") (at 176.530 24.130 0) (unit 1) (uuid f985d8ce-afea-4853-9423-b09e1fa9c146)
+                      (property "Reference" "#PWR0011" (at 176.530 24.130 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "VCC" (at 176.530 20.320 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0011") (unit 1)))) )
+(symbol (lib_id "Project_Lib:GND") (at 176.530 39.370 0) (unit 1) (uuid 27a31298-67f6-4d4d-8c5b-6069f9ae700a)
+                      (property "Reference" "#PWR0012" (at 176.530 39.370 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "GND" (at 176.530 43.180 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0012") (unit 1)))) )
+(symbol (lib_id "Project_Lib:R") (at 227.330 31.750 0) (unit 1) (uuid 9be59d02-8d2f-4e42-8340-dd8b1746fa2d)
+              (property "Reference" "R_FB1" (at 227.330 19.050 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "100K" (at 227.330 44.450 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "R_FB1") (unit 1)))) )
+(global_label "OUT" (shape bidirectional) (at 227.330 27.940 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid d01b82b6-21cd-4779-84aa-f72edefc00c6))
+(global_label "X_U1_-" (shape bidirectional) (at 227.330 35.560 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid 826956e8-26b3-4a93-8028-bd82e606f1ff))
+(symbol (lib_id "Project_Lib:R") (at 34.290 76.200 0) (unit 1) (uuid f25bf975-5e57-4095-b2d3-85576d0176d9)
+              (property "Reference" "R_FB2" (at 34.290 63.500 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "1K" (at 34.290 88.900 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "R_FB2") (unit 1)))) )
+(global_label "X_U1_-" (shape bidirectional) (at 34.290 72.390 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid ba0aa885-10ca-43dd-9437-dcb922e2efca))
+(symbol (lib_id "Project_Lib:GND") (at 34.290 80.010 0) (unit 1) (uuid a1fbb772-8ad9-424b-8e2f-c7458e19b08b)
+                      (property "Reference" "#PWR0018" (at 34.290 80.010 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "GND" (at 34.290 83.820 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0018") (unit 1)))) )
+(symbol (lib_id "Project_Lib:R") (at 82.550 76.200 0) (unit 1) (uuid e292eb4c-3f97-4a4c-ab4b-de10a7cbeaec)
+              (property "Reference" "AUX6" (at 82.550 63.500 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "100K" (at 82.550 88.900 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "AUX6") (unit 1)))) )
+(global_label "X_U1_+" (shape bidirectional) (at 82.550 72.390 0)
+                   (effects (font (size 1.27 1.27)) (justify left)) (uuid 7789aee8-2a23-4ac0-b139-2f6f3fe2e489))
+(symbol (lib_id "Project_Lib:GND") (at 82.550 80.010 0) (unit 1) (uuid 299ecaa0-332c-4d15-840b-8c4d526439c2)
+                      (property "Reference" "#PWR0021" (at 82.550 80.010 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "GND" (at 82.550 83.820 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0021") (unit 1)))) )
+(symbol (lib_id "Project_Lib:C") (at 130.810 76.200 0) (unit 1) (uuid 9f0602bf-7975-4b44-975c-29168727fed2)
+              (property "Reference" "C_POWER" (at 130.810 63.500 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "100N" (at 130.810 88.900 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "C_POWER") (unit 1)))) )
+(symbol (lib_id "Project_Lib:VCC") (at 130.810 72.390 0) (unit 1) (uuid 25be4539-7d53-4385-bda8-bb5f811d9c42)
+                      (property "Reference" "#PWR0023" (at 130.810 72.390 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "VCC" (at 130.810 68.580 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0023") (unit 1)))) )
+(symbol (lib_id "Project_Lib:GND") (at 130.810 80.010 0) (unit 1) (uuid 9e477c68-433c-496a-a810-31d21e9cfa83)
+                      (property "Reference" "#PWR0024" (at 130.810 80.010 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "GND" (at 130.810 83.820 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0024") (unit 1)))) )
+(symbol (lib_id "Project_Lib:C") (at 179.070 76.200 0) (unit 1) (uuid 154f7d72-4ca9-44a9-afa2-51d5d2ccadba)
+              (property "Reference" "C_POWER_2" (at 179.070 63.500 0) (effects (font (size 1.27 1.27))))
+              (property "Value" "100N" (at 179.070 88.900 0) (effects (font (size 1.27 1.27))))
+              (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "C_POWER_2") (unit 1)))) )
+(symbol (lib_id "Project_Lib:VCC") (at 179.070 72.390 0) (unit 1) (uuid 1452722d-24dd-4289-926d-3890f3c2eb76)
+                      (property "Reference" "#PWR0026" (at 179.070 72.390 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "VCC" (at 179.070 68.580 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0026") (unit 1)))) )
+(symbol (lib_id "Project_Lib:GND") (at 179.070 80.010 0) (unit 1) (uuid 0090017c-8c43-4036-bc89-0b44e166ef16)
+                      (property "Reference" "#PWR0027" (at 179.070 80.010 0) (effects (font (size 1 1)) hide))
+                      (property "Value" "GND" (at 179.070 83.820 0) (effects (font (size 1 1))))
+                      (instances (project "design" (path "/e68603f0-2580-46a2-9988-dcc825f2ff52" (reference "#PWR0027") (unit 1)))) )
+(sheet_instances (path "/" (page "1"))))

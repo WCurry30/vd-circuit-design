@@ -1,0 +1,51 @@
+model,arm,scope,denominator,gap,n,has_spice_ref
+gpt4o,full,all,60,none,55,0
+gpt4o,full,all,60,supply,4,0
+gpt4o,full,all,60,connector,1,0
+gpt4o,pure,all,60,none,56,0
+gpt4o,pure,all,60,no inventory,4,0
+gpt55,full,all,60,connector,23,0
+gpt55,full,all,60,connector + supply,12,0
+gpt55,full,all,60,none,19,0
+gpt55,full,all,60,supply,6,0
+gpt55,full,strict_drop,25,connector,16,0
+gpt55,full,strict_drop,25,connector + supply,6,0
+gpt55,full,strict_drop,25,supply,3,0
+gpt55,pure,all,60,none,59,0
+gpt55,pure,all,60,no inventory,1,0
+qwen36,full,all,60,none,21,0
+qwen36,full,all,60,other,11,0
+qwen36,full,all,60,connector + supply,6,0
+qwen36,full,all,60,supply,12,0
+qwen36,full,all,60,connector,8,0
+qwen36,full,all,60,connector + other,1,0
+qwen36,full,all,60,other + supply,1,0
+qwen36,full,strict_drop,11,connector + supply,4,0
+qwen36,full,strict_drop,11,supply,5,0
+qwen36,full,strict_drop,11,connector,2,0
+qwen36,pure,all,60,none,51,0
+qwen36,pure,all,60,no inventory,9,0
+qwen38,full,all,60,none,51,0
+qwen38,full,all,60,supply,8,0
+qwen38,full,all,60,connector + supply,1,0
+qwen38,full,strict_drop,5,supply,5,0
+qwen38,pure,all,60,none,56,0
+qwen38,pure,all,60,no inventory,4,0
+v32,full,all,60,connector,19,0
+v32,full,all,60,none,26,0
+v32,full,all,60,connector + supply,1,0
+v32,full,all,60,other,8,0
+v32,full,all,60,connector + other,2,0
+v32,full,all,60,supply,4,0
+v32,full,strict_drop,17,connector,14,0
+v32,full,strict_drop,17,other,1,0
+v32,full,strict_drop,17,supply,2,0
+v32,pure,all,60,none,48,0
+v32,pure,all,60,no inventory,12,0
+v4,full,all,60,none,55,0
+v4,full,all,60,other,2,0
+v4,full,all,60,supply,3,0
+v4,full,strict_drop,4,other,2,0
+v4,full,strict_drop,4,supply,2,0
+v4,pure,all,60,none,55,0
+v4,pure,all,60,no inventory,5,0

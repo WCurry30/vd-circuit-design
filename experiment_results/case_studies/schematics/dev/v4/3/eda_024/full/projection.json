@@ -1,0 +1,264 @@
+{
+  "nets": {
+    "C1:1": "IN",
+    "C1:2": "NIN",
+    "R1:1": "VCC",
+    "R1:2": "VG",
+    "R2:1": "VG",
+    "R2:2": "0",
+    "R3:1": "VG",
+    "R3:2": "NIN",
+    "R4:1": "OUTAMP",
+    "R4:2": "NINV",
+    "AUX6:1": "NINV",
+    "AUX6:2": "VG",
+    "C2:1": "OUTAMP",
+    "C2:2": "OUT",
+    "U1:3": "NIN",
+    "U1:2": "NINV",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OUTAMP",
+    "AUX9:1": "VCC",
+    "AUX9:2": "0",
+    "AUX10:1": "VG",
+    "AUX10:2": "0"
+  },
+  "devices": [
+    [
+      "C1",
+      [
+        "C1:1",
+        "C1:2"
+      ],
+      "1U"
+    ],
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "100K"
+    ],
+    [
+      "R2",
+      [
+        "R2:1",
+        "R2:2"
+      ],
+      "100K"
+    ],
+    [
+      "R3",
+      [
+        "R3:1",
+        "R3:2"
+      ],
+      "100K"
+    ],
+    [
+      "R4",
+      [
+        "R4:1",
+        "R4:2"
+      ],
+      "100K"
+    ],
+    [
+      "R5",
+      [
+        "AUX6:1",
+        "AUX6:2"
+      ],
+      "10K"
+    ],
+    [
+      "C2",
+      [
+        "C2:1",
+        "C2:2"
+      ],
+      "1U"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "C3",
+      [
+        "AUX9:1",
+        "AUX9:2"
+      ],
+      "0.1U"
+    ],
+    [
+      "C4",
+      [
+        "AUX10:1",
+        "AUX10:2"
+      ],
+      "10U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "C1",
+      "uid": "C1",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C1:1": "IN",
+        "C1:2": "NIN"
+      }
+    },
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "VCC",
+        "R1:2": "VG"
+      }
+    },
+    {
+      "ref": "R2",
+      "uid": "R2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R2:1": "VG",
+        "R2:2": "0"
+      }
+    },
+    {
+      "ref": "R3",
+      "uid": "R3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R3:1": "VG",
+        "R3:2": "NIN"
+      }
+    },
+    {
+      "ref": "R4",
+      "uid": "R4",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R4:1": "OUTAMP",
+        "R4:2": "NINV"
+      }
+    },
+    {
+      "ref": "R5",
+      "uid": "AUX6",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX6:1": "NINV",
+        "AUX6:2": "VG"
+      }
+    },
+    {
+      "ref": "C2",
+      "uid": "C2",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C2:1": "OUTAMP",
+        "C2:2": "OUT"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "NIN",
+        "U1:2": "NINV",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OUTAMP"
+      }
+    },
+    {
+      "ref": "C3",
+      "uid": "AUX9",
+      "lib": "C",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX9:1": "VCC",
+        "AUX9:2": "0"
+      }
+    },
+    {
+      "ref": "C4",
+      "uid": "AUX10",
+      "lib": "C",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX10:1": "VG",
+        "AUX10:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "VCC"
+    ]
+  }
+}

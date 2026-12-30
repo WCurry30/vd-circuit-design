@@ -1,0 +1,93 @@
+{
+  "nets": {
+    "PART1:1": "VCC",
+    "PART1:2": "OUT",
+    "PART2:2": "0",
+    "PART2:1": "OUT",
+    "PART3:1": "OUT",
+    "PART3:2": "0"
+  },
+  "devices": [
+    [
+      "R_PART1",
+      [
+        "PART1:1",
+        "PART1:2"
+      ],
+      "330"
+    ],
+    [
+      "D_PART2",
+      [
+        "PART2:2",
+        "PART2:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "C_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "10U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12V"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_PART1",
+      "uid": "PART1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART1:1": "VCC",
+        "PART1:2": "OUT"
+      }
+    },
+    {
+      "ref": "D_PART2",
+      "uid": "PART2",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2:2": "0",
+        "PART2:1": "OUT"
+      }
+    },
+    {
+      "ref": "C_PART3",
+      "uid": "PART3",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "OUT",
+        "PART3:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+* Offline qualification
+VIN IN 0 DC 0 AC 1
+
+L1 IN J 0.0159154943092
+C1 J OUT 3.9788735773e-07
+RLOAD OUT 0 100
+.end

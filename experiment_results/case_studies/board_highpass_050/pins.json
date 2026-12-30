@@ -1,0 +1,47 @@
+{
+  "source": "board_bound/board_highpass_050/full/generation_1",
+  "mapping": {
+    "uid": {
+      "C1": "C1",
+      "R1": "R1",
+      "J1": "J1",
+      "J2": "J2",
+      "G": "GND1"
+    },
+    "nets": {
+      "C1": [
+        "IN",
+        "OUT"
+      ],
+      "R1": [
+        "OUT",
+        "GND"
+      ],
+      "J1": [
+        "IN",
+        "GND"
+      ],
+      "J2": [
+        "OUT",
+        "GND"
+      ],
+      "G": [
+        "GND"
+      ]
+    },
+    "values": {
+      "C1": "100n",
+      "R1": "1.5k"
+    }
+  },
+  "from_xml": {
+    "J1:2": "0",
+    "J2:2": "0",
+    "R1:2": "0",
+    "C1:1": "IN",
+    "J1:1": "IN",
+    "C1:2": "OUT",
+    "J2:1": "OUT",
+    "R1:1": "OUT"
+  }
+}

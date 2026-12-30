@@ -1,0 +1,99 @@
+{
+  "nets": {
+    "R_SERIES:1": "VCC",
+    "R_SERIES:2": "OUT",
+    "D_ZENER_5V1:2": "0",
+    "D_ZENER_5V1:1": "OUT",
+    "R_LOAD_1K:1": "OUT",
+    "R_LOAD_1K:2": "0"
+  },
+  "devices": [
+    [
+      "R_SERIES",
+      [
+        "R_SERIES:1",
+        "R_SERIES:2"
+      ],
+      "150"
+    ],
+    [
+      "D_ZENER_5V1",
+      [
+        "D_ZENER_5V1:2",
+        "D_ZENER_5V1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "R_LOAD_1K",
+      [
+        "R_LOAD_1K:1",
+        "R_LOAD_1K:2"
+      ],
+      "1000"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "1000"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_SERIES",
+      "uid": "R_SERIES",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_SERIES:1": "VCC",
+        "R_SERIES:2": "OUT"
+      }
+    },
+    {
+      "ref": "D_ZENER_5V1",
+      "uid": "D_ZENER_5V1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D_ZENER_5V1:2": "0",
+        "D_ZENER_5V1:1": "OUT"
+      }
+    },
+    {
+      "ref": "R_LOAD_1K",
+      "uid": "R_LOAD_1K",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_LOAD_1K:1": "OUT",
+        "R_LOAD_1K:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "nets": {
+    "R_IN:1": "IN",
+    "R_IN:2": "N1",
+    "R_FB:1": "N1",
+    "R_FB:2": "OUT",
+    "OPAMP1:3": "0",
+    "OPAMP1:2": "N1",
+    "OPAMP1:8": "VCC",
+    "OPAMP1:4": "VSS",
+    "OPAMP1:1": "OUT"
+  },
+  "devices": [
+    [
+      "R_IN",
+      [
+        "R_IN:1",
+        "R_IN:2"
+      ],
+      "1K"
+    ],
+    [
+      "R_FB",
+      [
+        "R_FB:1",
+        "R_FB:2"
+      ],
+      "10K"
+    ],
+    [
+      "X_OPAMP1",
+      [
+        "OPAMP1:3",
+        "OPAMP1:2",
+        "OPAMP1:8",
+        "OPAMP1:4",
+        "OPAMP1:1"
+      ],
+      "LM2904"
+    ]
+  ],
+  "fixture": [
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "15"
+    ],
+    [
+      "VSS",
+      "VSS",
+      "0",
+      "DC",
+      "-15"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_IN",
+      "uid": "R_IN",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_IN:1": "IN",
+        "R_IN:2": "N1"
+      }
+    },
+    {
+      "ref": "R_FB",
+      "uid": "R_FB",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_FB:1": "N1",
+        "R_FB:2": "OUT"
+      }
+    },
+    {
+      "ref": "X_OPAMP1",
+      "uid": "OPAMP1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "OPAMP1:3": "0",
+        "OPAMP1:2": "N1",
+        "OPAMP1:8": "VCC",
+        "OPAMP1:4": "VSS",
+        "OPAMP1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC",
+    "VSS": "VSS"
+  },
+  "rail_sources": {
+    "VSS": [
+      "fixture"
+    ],
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

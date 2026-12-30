@@ -1,8 +1,8 @@
 """
-\u901a\u7528\u7f51\u8868\u751f\u6210\u5f15\u64ce
+通用网表生成引擎
 
-\u6838\u5fc3\u5f15\u64ce，\u8d1f\u8d23\u8c03\u7528 LLM \u751f\u6210 SPICE \u7f51\u8868。
-\u5177\u4f53\u7684 Prompt \u548c\u6e05\u6d17\u903b\u8f91\u59d4\u6258\u7ed9\u4e13\u5bb6\u6a21\u5757\u5904\u7406。
+核心引擎，负责调用 LLM 生成 SPICE 网表。
+具体的 Prompt 和清洗逻辑委托给专家模块处理。
 """
 
 import os
@@ -12,7 +12,7 @@ from typing import Any, Optional
 from openai import OpenAI
 from spice_contract import component_bindings, clean_preserving_definitions, extract_spice_deck
 
-# ================= \u914d\u7f6e\u533a\u57df =================
+# ================= 配置区域 =================
 API_KEY = (
     os.environ.get("EDA_API_KEY")
     or os.environ.get("SILICONFLOW_API_KEY")
@@ -28,7 +28,7 @@ EXPLICIT_DISABLE_THINKING = False
 
 
 class NetlistEngine:
-    """\u901a\u7528\u7f51\u8868\u751f\u6210\u5f15\u64ce"""
+    """通用网表生成引擎"""
 
     cleanup_enabled = True
 
@@ -55,28 +55,28 @@ class NetlistEngine:
         seed: Optional[int] = None,
     ) -> str:
         """
-        \u4f7f\u7528\u4e13\u5bb6\u6a21\u5757\u751f\u6210 SPICE \u7f51\u8868
+        使用专家模块生成 SPICE 网表
 
         Args:
-            plan_data: \u89c4\u5212\u6570\u636e（\u5305\u542b components, elaborated_requirement \u7b49）
-            expert: \u7535\u8def\u4e13\u5bb6\u5b9e\u4f8b
-            iteration: \u5f53\u524d\u8fed\u4ee3\u6b21\u6570
-            previous_spice: \u4e0a\u4e00\u8f6e\u7684 SPICE \u4ee3\u7801
-            feedback: \u4e0a\u4e00\u8f6e\u7684\u4eff\u771f\u53cd\u9988
-            retrieved_path: \u68c0\u7d22\u7ed3\u679c\u6587\u4ef6\u8def\u5f84（\u7528\u4e8e\u83b7\u53d6\u5b9e\u9645\u578b\u53f7）
+            plan_data: 规划数据（包含 components, elaborated_requirement 等）
+            expert: 电路专家实例
+            iteration: 当前迭代次数
+            previous_spice: 上一轮的 SPICE 代码
+            feedback: 上一轮的仿真反馈
+            retrieved_path: 检索结果文件路径（用于获取实际型号）
 
         Returns:
-            str: \u751f\u6210\u7684 SPICE \u4ee3\u7801
+            str: 生成的 SPICE 代码
         """
         self.last_response = None
         self.last_usage = {}
         elaborated_req = plan_data.get("elaborated_requirement", "")
 
-        # \u63d0\u53d6\u5143\u5668\u4ef6 UID \u5217\u8868\u548c\u578b\u53f7\u6620\u5c04
+        # 提取元器件 UID 列表和型号映射
         components = plan_data.get("components", [])
         uid_list = [comp.get("uid") for comp in components if comp.get("uid")]
 
-        # \u6784\u5efa uid_hint，\u5305\u542b\u578b\u53f7\u4fe1\u606f
+        # 构建 uid_hint，包含型号信息
         uid_model_map = {}
         retrieved_data = {}
         if retrieved_path and os.path.exists(retrieved_path):
@@ -87,9 +87,9 @@ class NetlistEngine:
                     if info and 'lib_id' in info:
                         uid_model_map[uid] = info['lib_id']
             except Exception as e:
-                print(f"   [\u8b66\u544a] \u65e0\u6cd5\u8bfb\u53d6\u68c0\u7d22\u7ed3\u679c: {e}")
+                print(f"   [警告] 无法读取检索结果: {e}")
 
-        # \u683c\u5f0f\u5316 uid_hint，\u5305\u542b\u578b\u53f7\u4fe1\u606f
+        # 格式化 uid_hint，包含型号信息
         self.last_component_bindings = component_bindings(components, retrieved_data)
         uid_hint_parts = []
         for binding in self.last_component_bindings:
@@ -99,7 +99,7 @@ class NetlistEngine:
                 uid_hint_parts.append(f"{reference}({library_id})" if library_id else reference)
         uid_hint = "、".join(uid_hint_parts)
 
-        # \u4ece\u4e13\u5bb6\u83b7\u53d6 Prompt
+        # 从专家获取 Prompt
         system_prompt, user_prompt = expert.get_netlist_prompts(
             elaborated_req, uid_hint, iteration, previous_spice, feedback
         )
@@ -131,7 +131,7 @@ class NetlistEngine:
             self.last_component_bindings, ensure_ascii=False
         )
 
-        # \u8c03\u7528 LLM \u751f\u6210
+        # 调用 LLM 生成
         kwargs = {
             "model": MODEL_NAME,
             "messages": [
@@ -148,7 +148,7 @@ class NetlistEngine:
             kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
         self.last_request = kwargs
         if getattr(self, 'sizing_enabled', False):
-            from sizing_conversation import generate_with_sizing
+            from .sizing_conversation import generate_with_sizing
             response = generate_with_sizing(self.client.chat.completions.create, kwargs,
                                            remaining_calls=self.remaining_calls,
                                            events=self.sizing_events)
@@ -169,51 +169,16 @@ class NetlistEngine:
         }
         self.last_usage["response_model_id"] = str(getattr(response, "model", ""))
 
-        # \u63d0\u53d6 SPICE \u4ee3\u7801\u5757
+        # 提取 SPICE 代码块
         spice_code = extract_spice_deck(raw)
 
         if not self.cleanup_enabled:
             return spice_code
 
-        # \u8c03\u7528\u4e13\u5bb6\u7684\u4e13\u6709\u6e05\u6d17\u903b\u8f91
+        # 调用专家的专有清洗逻辑
         spice_code = clean_preserving_definitions(spice_code, expert.clean_spice_code)
 
-        # --- 🛡️ \u6846\u67b6\u7ea7\u5168\u5c40\u9632\u5f39\u62a4\u76fe：\u81ea\u52a8\u4fee\u590d\u91cd\u590d\u7684\u5143\u4ef6\u540d ---
-        cleaned_spice_lines = []
-        seen_components = set()
-        component_scopes = []
-        for line in spice_code.split('\n'):
-            line_strip = line.strip()
-            if re.match(r'^\.subckt\b', line_strip, re.IGNORECASE):
-                component_scopes.append(seen_components)
-                seen_components = set()
-            elif re.match(r'^\.ends\b', line_strip, re.IGNORECASE):
-                if not component_scopes:
-                    raise ValueError('unmatched subcircuit end')
-                seen_components = component_scopes.pop()
-            if not line_strip or line_strip.startswith(('*', '.', '+')):
-                cleaned_spice_lines.append(line)
-                continue
-            
-            parts = line_strip.split()
-            if not parts:
-                cleaned_spice_lines.append(line)
-                continue
-            
-            comp_name = parts[0].upper()
-            if comp_name in seen_components:
-                # \u53d1\u73b0\u91cd\u590d\u7684\u5143\u4ef6\u540d，\u81ea\u52a8\u52a0\u540e\u7f00\u91cd\u547d\u540d
-                new_name = f"{comp_name}_DUP{len(seen_components)}"
-                print(f"   [\u5168\u5c40\u62a4\u76fe] \u62e6\u622a\u5230 LLM \u5e7b\u89c9：\u91cd\u590d\u5143\u4ef6\u540d {comp_name}，\u5df2\u81ea\u52a8\u91cd\u547d\u540d\u4e3a {new_name}")
-                parts[0] = new_name
-                seen_components.add(new_name)
-                cleaned_spice_lines.append(" ".join(parts))
-            else:
-                seen_components.add(comp_name)
-                cleaned_spice_lines.append(line)
-        
-        spice_code = '\n'.join(cleaned_spice_lines)
-
+        # Preserve duplicate references for common validation and feedback.
         return spice_code
 
     def translate_to_json(
@@ -223,56 +188,56 @@ class NetlistEngine:
         output_path: str
     ) -> str:
         """
-        \u5c06 SPICE \u7f51\u8868\u7ffb\u8bd1\u4e3a\u753b\u56fe\u5f15\u64ce\u6240\u9700\u7684 JSON \u683c\u5f0f
+        将 SPICE 网表翻译为画图引擎所需的 JSON 格式
 
-        \u8fd9\u662f\u901a\u7528\u903b\u8f91，\u4e0d\u4f9d\u8d56\u4e13\u5bb6\u6a21\u5757。
-        \u4ece netlist_generator.py \u7b2c145-522\u884c\u8fc1\u79fb。
+        这是通用逻辑，不依赖专家模块。
+        从 netlist_generator.py 第145-522行迁移。
         """
-        print("\n[\u7ffb\u8bd1] \u6b63\u5728\u5c06\u4f18\u5316\u540e\u7684 SPICE \u7f51\u8868\u7ffb\u8bd1\u4e3a\u753b\u56fe\u5f15\u64ce\u6240\u9700\u7684 JSON \u683c\u5f0f...")
+        print("\n[翻译] 正在将优化后的 SPICE 网表翻译为画图引擎所需的 JSON 格式...")
         with open(retrieved_path, 'r', encoding='utf-8') as f:
             retrieved_data = json.load(f)
 
-        # \u8fc7\u6ee4\u6389\u68c0\u7d22\u5931\u8d25\u7684\u5143\u4ef6（\u503c\u4e3a None \u7684\u6761\u76ee）
+        # 过滤掉检索失败的元件（值为 None 的条目）
         valid_uids = [uid for uid, info in retrieved_data.items() if info is not None]
-        print(f"   \u68c0\u7d22\u5230 {len(valid_uids)} \u4e2a\u6709\u6548\u5143\u5668\u4ef6: {valid_uids}")
+        print(f"   检索到 {len(valid_uids)} 个有效元器件: {valid_uids}")
 
-        # \u4ece SPICE \u4ee3\u7801\u4e2d\u63d0\u53d6\u4f18\u5316\u540e\u7684\u5143\u4ef6\u503c
-        print(f"   \u6b63\u5728\u4ece SPICE \u4ee3\u7801\u63d0\u53d6\u4f18\u5316\u540e\u7684\u5143\u4ef6\u503c...")
+        # 从 SPICE 代码中提取优化后的元件值
+        print(f"   正在从 SPICE 代码提取优化后的元件值...")
         optimized_values = {}
 
         for line in spice_code.split('\n'):
             line = line.strip()
-            # \u5339\u914d\u7535\u963b：Rxxx node1 node2 value（\u652f\u6301 R1, R2, Ri, Rf, R_load \u7b49\u683c\u5f0f）
+            # 匹配电阻：Rxxx node1 node2 value（支持 R1, R2, Ri, Rf, R_load 等格式）
             r_match = re.match(r'^(R[A-Za-z0-9_]*)\s+\S+\s+\S+\s+([\d.]+[kKmMuUnNpPgGtT]?)', line, re.IGNORECASE)
             if r_match:
                 uid = r_match.group(1).upper()
                 value = r_match.group(2)
                 optimized_values[uid] = value
-                print(f"      \u63d0\u53d6 {uid} = {value}")
+                print(f"      提取 {uid} = {value}")
                 continue
 
-            # \u5339\u914d\u7535\u5bb9：Cxxx node1 node2 value（\u652f\u6301 C1, C_in, C_out \u7b49\u683c\u5f0f）
+            # 匹配电容：Cxxx node1 node2 value（支持 C1, C_in, C_out 等格式）
             c_match = re.match(r'^(C[A-Za-z0-9_]*)\s+\S+\s+\S+\s+([\d.]+[kKmMuUnNpPgGtT]?F?)', line, re.IGNORECASE)
             if c_match:
                 uid = c_match.group(1).upper()
                 value = c_match.group(2)
                 value = re.sub(r'F$', '', value, flags=re.IGNORECASE)
                 optimized_values[uid] = value
-                print(f"      \u63d0\u53d6 {uid} = {value}")
+                print(f"      提取 {uid} = {value}")
                 continue
 
-        # \u66f4\u65b0 retrieved_data \u4e2d\u7684\u5143\u4ef6\u503c
+        # 更新 retrieved_data 中的元件值
         for uid in valid_uids:
             if uid.upper() in optimized_values:
                 new_value = optimized_values[uid.upper()]
                 if uid in retrieved_data and retrieved_data[uid]:
                     old_value = retrieved_data[uid].get('planned_value', '')
                     if old_value != new_value:
-                        print(f"      \u66f4\u65b0 {uid}: {old_value} -> {new_value}")
+                        print(f"      更新 {uid}: {old_value} -> {new_value}")
                         retrieved_data[uid]['planned_value'] = new_value
 
-        # \u52a8\u6001\u7ec4\u88c5"\u5143\u4ef6\u5f15\u811a\u8bf4\u660e\u4e66"
-        comp_context = "## \u7cfb\u7edf\u5f53\u524d\u52a0\u8f7d\u7684\u7269\u7406\u5143\u5668\u4ef6\u4e0e\u53ef\u7528\u5f15\u811a\u6e05\u5355 (\u52a8\u6001 Datasheet)\n"
+        # 动态组装"元件引脚说明书"
+        comp_context = "## 系统当前加载的物理元器件与可用引脚清单 (动态 Datasheet)\n"
         for uid, info in retrieved_data.items():
             if not info:
                 continue
@@ -281,47 +246,47 @@ class NetlistEngine:
             for p in info.get('pins', []):
                 p_num = p.get('num')
                 p_type = p.get('type', 'passive')
-                pin_desc.append(f"\u5f15\u811a{p_num}({p_type})")
-            comp_context += f"- UID: `{uid}` (\u578b\u53f7: {lib_id}) | \u62e5\u6709\u53ef\u7528\u7269\u7406\u5f15\u811a: [{', '.join(pin_desc)}]\n"
+                pin_desc.append(f"引脚{p_num}({p_type})")
+            comp_context += f"- UID: `{uid}` (型号: {lib_id}) | 拥有可用物理引脚: [{', '.join(pin_desc)}]\n"
 
-        # \u4e07\u80fd\u8de8\u57df\u6620\u5c04\u6cd5\u5219
-        system_prompt = """\u4f60\u662f\u4e00\u4e2a\u9876\u7ea7\u7684\u786c\u4ef6\u7ffb\u8bd1\u5f15\u64ce。\u4f60\u7684\u4efb\u52a1\u662f\u5c06 SPICE \u7f51\u8868\u7ffb\u8bd1\u4e3a\u6211\u81ea\u5b9a\u4e49\u7684 JSON \u683c\u5f0f。
+        # 万能跨域映射法则
+        system_prompt = """你是一个顶级的硬件翻译引擎。你的任务是将 SPICE 网表翻译为我自定义的 JSON 格式。
 
-【\u5173\u952e\u89c4\u5219】
+【关键规则】
 
-1. **\u5e38\u89c1\u82af\u7247\u5f15\u811a\u6620\u5c04**：
-   - **LM2904/LM358**: \u5f15\u811a 3(IN+), 2(IN-), 8(V+), 4(V-/GND), 1(OUT)
-   - **NE555**: \u5f15\u811a 1(GND), 2(TR), 3(OUT), 4(RST), 5(CV), 6(THR), 7(DIS), 8(VCC)
-   \u5728 SPICE \u4e2d：`X1 1\u811a 2\u811a 3\u811a 4\u811a 5\u811a 6\u811a 7\u811a 8\u811a \u82af\u7247\u540d`，\u8bf7\u4e25\u683c\u6309\u7167\u4f4d\u7f6e\u5bf9\u5e94\u5230\u4e0a\u8ff0\u7269\u7406\u5f15\u811a\u53f7！
+1. **常见芯片引脚映射**：
+   - **LM2904/LM358**: 引脚 3(IN+), 2(IN-), 8(V+), 4(V-/GND), 1(OUT)
+   - **NE555**: 引脚 1(GND), 2(TR), 3(OUT), 4(RST), 5(CV), 6(THR), 7(DIS), 8(VCC)
+   在 SPICE 中：`X1 1脚 2脚 3脚 4脚 5脚 6脚 7脚 8脚 芯片名`，请严格按照位置对应到上述物理引脚号！
 
-2. **【\u6700\u91cd\u8981】\u6bcf\u4e2a\u5143\u5668\u4ef6\u7684\u6240\u6709\u7269\u7406\u5f15\u811a\u90fd\u5fc5\u987b\u51fa\u73b0\u5728 JSON \u4e2d，\u7edd\u4e0d\u5141\u8bb8\u6f0f\u5199！**
-   - \u7535\u963b R、\u7535\u5bb9 C、\u4e8c\u6781\u7ba1 D \u90fd\u6709 2 \u4e2a\u5f15\u811a（1, 2），\u4e24\u4e2a\u90fd\u5fc5\u987b\u51fa\u73b0！
-   - **\u5f00\u5173/\u4fdd\u9669\u4e1d/\u7aef\u5b50**：\u5373\u4f7f\u5728 SPICE \u4e2d\u7528 0.001 \u6b27\u59c6\u4ee3\u66ff\u4e86，\u4e5f\u5fc5\u987b\u6620\u5c04\u56de\u771f\u5b9e\u5668\u4ef6\u7684 2 \u4e2a\u5f15\u811a（1, 2）。
-   - **\u53d8\u538b\u5668 (T/Transformer)**：\u5fc5\u987b\u6709 4 \u4e2a\u5f15\u811a。1, 2 \u811a\u4e3a\u521d\u7ea7\u7f51\u7edc；3, 4 \u811a\u4e3a\u6b21\u7ea7\u7f51\u7edc（\u63a5\u6574\u6d41\u6865\u7684 AC \u8f93\u5165\u7aef）。
-   - **\u8d34\u7247\u7a33\u538b\u5668 (U/MC78L05_SO8\u7b49 8 \u811a IC)**：\u5f15\u811a 8=IN，\u5f15\u811a 1=OUT。\u5f15\u811a 2, 3, 6, 7 \u5168\u90e8\u4e3a GND，**\u4f60\u5fc5\u987b\u628a 2, 3, 6, 7 \u8fd9\u56db\u4e2a\u5f15\u811a\u5168\u90e8\u52a0\u5165\u5230 0(GND) \u7f51\u7edc\u4e2d**，\u7edd\u4e0d\u80fd\u8ba9\u5b83\u4eec\u60ac\u7a7a！
+2. **【最重要】每个元器件的所有物理引脚都必须出现在 JSON 中，绝不允许漏写！**
+   - 电阻 R、电容 C、二极管 D 都有 2 个引脚（1, 2），两个都必须出现！
+   - **开关/保险丝/端子**：即使在 SPICE 中用 0.001 欧姆代替了，也必须映射回真实器件的 2 个引脚（1, 2）。
+   - **变压器 (T/Transformer)**：必须有 4 个引脚。1, 2 脚为初级网络；3, 4 脚为次级网络（接整流桥的 AC 输入端）。
+   - **贴片稳压器 (U/MC78L05_SO8等 8 脚 IC)**：引脚 8=IN，引脚 1=OUT。引脚 2, 3, 6, 7 全部为 GND，**你必须把 2, 3, 6, 7 这四个引脚全部加入到 0(GND) 网络中**，绝不能让它们悬空！
 
-3. **\u7f51\u7edc\u5fc5\u987b\u81f3\u5c11\u6709 2 \u4e2a\u5f15\u811a**
+3. **网络必须至少有 2 个引脚**
 
-4. **【\u8fd0\u653e\u9632\u77ed\u8def\u7edd\u5bf9\u7981\u4ee4】（\u5fc5\u987b\u4e25\u683c\u9075\u5b88）**：
-   - \u5bf9\u4e8e\u8fd0\u653e\u7c7b\u5668\u4ef6，\u7edd\u5bf9\u7981\u6b62\u5c06 2\u53f7(IN-) \u548c 3\u53f7(IN+) \u5f15\u811a\u8fde\u5728\u540c\u4e00\u4e2a\u7f51\u7edc\u91cc！
-   - \u7edd\u5bf9\u7981\u6b62\u5c06 1\u53f7(OUT)、2\u53f7(IN-) \u6216 3\u53f7(IN+) \u63a5\u5165 GND \u6216 0 \u7f51\u7edc！
+4. **【运放防短路绝对禁令】（必须严格遵守）**：
+   - 对于运放类器件，绝对禁止将 2号(IN-) 和 3号(IN+) 引脚连在同一个网络里！
+   - 绝对禁止将 1号(OUT)、2号(IN-) 或 3号(IN+) 接入 GND 或 0 网络！
 
-【\u8f93\u51fa\u683c\u5f0f】
+【输出格式】
 ```json
 {
   "nets": {
-    "\u7f51\u7edc\u540d": ["UID:\u5f15\u811a\u53f7", "UID:\u5f15\u811a\u53f7"]
+    "网络名": ["UID:引脚号", "UID:引脚号"]
   }
 }
 ```
 
-【\u793a\u4f8b】SPICE \u4ee3\u7801 `R1 N1 N2 10k` \u8868\u793a R1 \u7684\u5f15\u811a1\u63a5N1，\u5f15\u811a2\u63a5N2。
-\u7ffb\u8bd1\u4e3a：
-- N1 \u7f51\u7edc\u5305\u542b "R1:1"
-- N2 \u7f51\u7edc\u5305\u542b "R1:2"
-R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
+【示例】SPICE 代码 `R1 N1 N2 10k` 表示 R1 的引脚1接N1，引脚2接N2。
+翻译为：
+- N1 网络包含 "R1:1"
+- N2 网络包含 "R1:2"
+R1 的两个引脚都出现了！"""
 
-        user_prompt = f"【\u5df2\u9a8c\u8bc1\u901a\u8fc7\u7684 SPICE \u7f51\u8868】:\n{spice_code}\n\n{comp_context}\n\n\u8bf7\u4e25\u683c\u57fa\u4e8e\u4e0a\u8ff0\u6cd5\u5219，\u8f93\u51fa\u5b8c\u7f8e\u7684 JSON："
+        user_prompt = f"【已验证通过的 SPICE 网表】:\n{spice_code}\n\n{comp_context}\n\n请严格基于上述法则，输出完美的 JSON："
 
         kwargs = {
             "model": MODEL_NAME,
@@ -337,9 +302,9 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
             kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
         response = self.client.chat.completions.create(**kwargs)
 
-        # \u63d0\u53d6\u5e72\u51c0\u7684 JSON
+        # 提取干净的 JSON
         raw_output = response.choices[0].message.content
-        print(f"   [\u8c03\u8bd5] LLM \u8fd4\u56de\u5185\u5bb9\u957f\u5ea6: {len(raw_output)} \u5b57\u7b26")
+        print(f"   [调试] LLM 返回内容长度: {len(raw_output)} 字符")
 
         match = re.search(r'```json\s*(.*?)\s*```', raw_output, flags=re.DOTALL | re.IGNORECASE)
         if match:
@@ -350,16 +315,16 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
             if start_idx != -1 and end_idx > start_idx:
                 clean_json = raw_output[start_idx:end_idx]
             else:
-                print(f"   [\u9519\u8bef] \u65e0\u6cd5\u4ece LLM \u8f93\u51fa\u4e2d\u63d0\u53d6 JSON")
+                print(f"   [错误] 无法从 LLM 输出中提取 JSON")
                 clean_json = "{}"
 
         try:
             data = json.loads(clean_json)
         except json.JSONDecodeError as e:
-            print(f"   [\u9519\u8bef] JSON \u89e3\u6790\u5931\u8d25: {e}")
+            print(f"   [错误] JSON 解析失败: {e}")
             data = {"nets": {}}
 
-        # \u591a\u683c\u5f0f\u517c\u5bb9\u6027\u5904\u7406
+        # 多格式兼容性处理
         if isinstance(data, list):
             merged_nets = {}
             for item in data:
@@ -384,33 +349,33 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
             if all(isinstance(v, list) for v in data.values() if v is not None):
                 data = {"nets": data}
 
-        print(f"   \u89e3\u6790\u5230 {len(data.get('nets', {}))} \u4e2a\u7f51\u7edc")
+        print(f"   解析到 {len(data.get('nets', {}))} 个网络")
 
-        # \u6784\u5efa UID \u6620\u5c04\u8868
+        # 构建 UID 映射表
         uid_mapping = {}
         for valid_uid in valid_uids:
             uid_mapping[valid_uid.upper()] = valid_uid
-            # \u5904\u7406\u8fd0\u653e UID: U1 -> XU1 \u548c X1 \u6620\u5c04
+            # 处理运放 UID: U1 -> XU1 和 X1 映射
             if valid_uid.upper().startswith('U'):
-                # U1 -> XU1 (SPICE \u5b50\u7535\u8def\u8c03\u7528\u683c\u5f0f)
+                # U1 -> XU1 (SPICE 子电路调用格式)
                 xu_equiv = 'X' + valid_uid
                 uid_mapping[xu_equiv.upper()] = valid_uid
-                # U1 -> X1 (\u65e7\u683c\u5f0f\u517c\u5bb9)
+                # U1 -> X1 (旧格式兼容)
                 x_equiv = 'X' + valid_uid[1:]
                 uid_mapping[x_equiv.upper()] = valid_uid
-            # \u5904\u7406 LED UID: LED1 -> D1 \u6620\u5c04
+            # 处理 LED UID: LED1 -> D1 映射
             if valid_uid.upper().startswith('LED'):
                 # LED1 -> D1
                 d_equiv = 'D' + valid_uid[3:]
                 uid_mapping[d_equiv.upper()] = valid_uid
                 # LED1 -> DLED1
                 uid_mapping['D' + valid_uid.upper()] = valid_uid
-            # \u5904\u7406 BJT UID: Q1 \u5728 SPICE \u4e2d\u5c31\u662f Q1，\u4f46\u4e5f\u53ef\u80fd\u88ab\u5199\u6210 M1（MOSFET \u683c\u5f0f）
+            # 处理 BJT UID: Q1 在 SPICE 中就是 Q1，但也可能被写成 M1（MOSFET 格式）
             if valid_uid.upper().startswith('Q'):
                 uid_mapping[valid_uid.upper()] = valid_uid
             uid_mapping[valid_uid] = valid_uid
 
-        # Python \u7ea7\u522b\u5f3a\u5236\u6e05\u6d17
+        # Python 级别强制清洗
         sanitized_nets = {}
         total_pins = 0
         dropped_pins = 0
@@ -450,9 +415,9 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
 
             if clean_pins:
                 sanitized_nets[net_name] = clean_pins
-                print(f"   \u7f51\u7edc '{net_name}': {len(clean_pins)} \u4e2a\u6709\u6548\u5f15\u811a")
+                print(f"   网络 '{net_name}': {len(clean_pins)} 个有效引脚")
 
-        # \u8fd0\u653e\u9632\u77ed\u8def\u786c\u62e6\u622a\u62a4\u76fe
+        # 运放防短路硬拦截护盾
         for uid in valid_uids:
             if "LM2904" in retrieved_data.get(uid, {}).get("lib_id", "").upper():
                 for gnd_net in ['GND', '0', '0V', 'VSS']:
@@ -463,12 +428,12 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
                 for net_name, pins in sanitized_nets.items():
                     if f"{uid}:2" in pins and f"{uid}:3" in pins:
                         pins.remove(f"{uid}:2")
-                        print(f"   [\u62a4\u76fe\u89e6\u53d1] \u5df2\u5f3a\u5236\u89e3\u7ed1 {uid} \u7684 2\u811a\u548c3\u811a，\u9632\u6b62\u8f93\u5165\u7aef\u77ed\u8def！")
+                        print(f"   [护盾触发] 已强制解绑 {uid} 的 2脚和3脚，防止输入端短路！")
 
-        # --- 🛡️ \u53cc\u5f15\u811a\u65e0\u6e90\u5668\u4ef6\u6f0f\u5f15\u811a\u515c\u5e95\u673a\u5236 ---
-        # \u5f3a\u884c\u4ece\u539f\u59cb SPICE \u4ee3\u7801\u4e2d\u627e\u56de\u88ab LLM \u5e7b\u89c9\u5403\u6389\u7684\u5f15\u811a
+        # --- 🛡️ 双引脚无源器件漏引脚兜底机制 ---
+        # 强行从原始 SPICE 代码中找回被 LLM 幻觉吃掉的引脚
         for uid in valid_uids:
-            # \u652f\u6301 R1, R2, Ri, Rf, R_load, C_in, C_out \u7b49\u591a\u79cd\u683c\u5f0f
+            # 支持 R1, R2, Ri, Rf, R_load, C_in, C_out 等多种格式
             if re.match(r'^[RCDL][A-Za-z0-9_]*$', uid, re.IGNORECASE):
                 pin1_found = any(f"{uid}:1" in nets for nets in sanitized_nets.values())
                 pin2_found = any(f"{uid}:2" in nets for nets in sanitized_nets.values())
@@ -480,16 +445,16 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
                         if not pin1_found:
                             if node1 not in sanitized_nets: sanitized_nets[node1] = []
                             sanitized_nets[node1].append(f"{uid}:1")
-                            used_pins.add(f"{uid}:1")  # 🔧 \u5173\u952e\u4fee\u590d：\u66f4\u65b0 used_pins
-                            print(f"   [\u515c\u5e95\u4fee\u590d] \u5f3a\u884c\u5c06\u6f0f\u6389\u7684 {uid}:1 \u8865\u56de\u5230\u7f51\u7edc {node1}")
+                            used_pins.add(f"{uid}:1")  # 🔧 关键修复：更新 used_pins
+                            print(f"   [兜底修复] 强行将漏掉的 {uid}:1 补回到网络 {node1}")
                         if not pin2_found:
                             if node2 not in sanitized_nets: sanitized_nets[node2] = []
                             sanitized_nets[node2].append(f"{uid}:2")
-                            used_pins.add(f"{uid}:2")  # 🔧 \u5173\u952e\u4fee\u590d：\u66f4\u65b0 used_pins
-                            print(f"   [\u515c\u5e95\u4fee\u590d] \u5f3a\u884c\u5c06\u6f0f\u6389\u7684 {uid}:2 \u8865\u56de\u5230\u7f51\u7edc {node2}")
+                            used_pins.add(f"{uid}:2")  # 🔧 关键修复：更新 used_pins
+                            print(f"   [兜底修复] 强行将漏掉的 {uid}:2 补回到网络 {node2}")
 
-        # \u5f15\u811a\u8fde\u63a5\u9a8c\u8bc1
-        print(f"\n   [\u5f15\u811a\u9a8c\u8bc1] \u68c0\u67e5\u6bcf\u4e2a\u5143\u5668\u4ef6\u7684\u5f15\u811a\u5b8c\u6574\u6027...")
+        # 引脚连接验证
+        print(f"\n   [引脚验证] 检查每个元器件的引脚完整性...")
 
         component_pins = {}
         for uid, info in retrieved_data.items():
@@ -510,9 +475,9 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
             if missing_pins:
                 for pin_num in missing_pins:
                     unconnected_pins.append(f"{uid}:{pin_num}")
-                print(f"   {uid} \u6709\u672a\u8fde\u63a5\u5f15\u811a: {missing_pins}")
+                print(f"   {uid} 有未连接引脚: {missing_pins}")
 
-        # \u79fb\u9664\u5b8c\u5168\u672a\u4f7f\u7528\u7684\u5143\u5668\u4ef6
+        # 移除完全未使用的元器件
         used_uids = set()
         for pin in used_pins:
             uid = pin.split(':')[0]
@@ -520,16 +485,16 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
 
         unused_uids = set(valid_uids) - used_uids
         if unused_uids:
-            print(f"\n   \u79fb\u9664\u672a\u4f7f\u7528\u7684\u5143\u5668\u4ef6: {unused_uids}")
+            print(f"\n   移除未使用的元器件: {unused_uids}")
             valid_uids = [uid for uid in valid_uids if uid in used_uids]
 
-        # \u5904\u7406\u5355\u5f15\u811a\u7f51\u7edc
+        # 处理单引脚网络
         single_pin_nets = [name for name, pins in sanitized_nets.items() if len(pins) < 2]
         power_nodes = {'VCC', 'VEE', 'VIN', 'IN', 'OUT', 'VDD', 'VSS', 'AVCC', 'DVCC', 'N_IN', 'N_OUT', 'INPUT', 'OUTPUT'}
         ground_nodes = {'0', 'GND', 'AGND', 'DGND', 'GND_PWR'}
 
         if single_pin_nets:
-            print(f"   \u53d1\u73b0 {len(single_pin_nets)} \u4e2a\u5355\u5f15\u811a\u7f51\u7edc: {single_pin_nets}")
+            print(f"   发现 {len(single_pin_nets)} 个单引脚网络: {single_pin_nets}")
 
             for net_name in single_pin_nets[:]:
                 pins = sanitized_nets[net_name]
@@ -542,8 +507,8 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
 
                 del sanitized_nets[net_name]
 
-        # \u667a\u80fd\u63a5\u5730\u5904\u7406
-        print(f"\n   [\u667a\u80fd\u63a5\u5730] \u5904\u7406\u672a\u4f7f\u7528\u7684\u5f15\u811a...")
+        # 智能接地处理
+        print(f"\n   [智能接地] 处理未使用的引脚...")
 
         pin_type_map = {}
         for uid, info in retrieved_data.items():
@@ -585,44 +550,44 @@ R1 \u7684\u4e24\u4e2a\u5f15\u811a\u90fd\u51fa\u73b0\u4e86！"""
                     for pin_num in ['5', '6']:
                         if pin_num in missing_pins:
                             auto_ground_pins.append(f"{uid}:{pin_num}")
-                            print(f"      {uid} \u5f15\u811a {pin_num} (\u672a\u4f7f\u7528\u8fd0\u653eB\u8f93\u5165) -> \u81ea\u52a8\u63a5\u5730")
+                            print(f"      {uid} 引脚 {pin_num} (未使用运放B输入) -> 自动接地")
 
                 elif opamp_b_used and not opamp_a_used:
                     for pin_num in ['2', '3']:
                         if pin_num in missing_pins:
                             auto_ground_pins.append(f"{uid}:{pin_num}")
-                            print(f"      {uid} \u5f15\u811a {pin_num} (\u672a\u4f7f\u7528\u8fd0\u653eA\u8f93\u5165) -> \u81ea\u52a8\u63a5\u5730")
+                            print(f"      {uid} 引脚 {pin_num} (未使用运放A输入) -> 自动接地")
 
             else:
                 for pin_num in missing_pins:
                     pin_type = pin_type_map.get(uid, {}).get(pin_num, 'passive').lower()
                     if pin_type in input_pin_types or 'input' in pin_type:
                         auto_ground_pins.append(f"{uid}:{pin_num}")
-                        print(f"      {uid} \u5f15\u811a {pin_num} (\u7c7b\u578b: {pin_type}) -> \u81ea\u52a8\u63a5\u5730")
+                        print(f"      {uid} 引脚 {pin_num} (类型: {pin_type}) -> 自动接地")
 
         if auto_ground_pins:
             if 'GND' not in sanitized_nets:
                 sanitized_nets['GND'] = []
             sanitized_nets['GND'].extend(auto_ground_pins)
-            print(f"\n   \u5df2\u5c06 {len(auto_ground_pins)} \u4e2a\u672a\u4f7f\u7528\u8f93\u5165\u5f15\u811a\u81ea\u52a8\u63a5\u5730")
+            print(f"\n   已将 {len(auto_ground_pins)} 个未使用输入引脚自动接地")
 
         data["nets"] = sanitized_nets
         data["components"] = [{"uid": uid} for uid in valid_uids]
 
-        # \u4fdd\u5b58\u66f4\u65b0\u540e\u7684 retrieved_data
+        # 保存更新后的 retrieved_data
         updated_retrieved_path = output_path.replace('.json', '_updated_retrieved.json')
         with open(updated_retrieved_path, 'w', encoding='utf-8') as f:
             json.dump(retrieved_data, f, indent=2, ensure_ascii=False)
-        print(f"      \u5df2\u4fdd\u5b58\u66f4\u65b0\u540e\u7684\u5143\u4ef6\u6570\u636e: {updated_retrieved_path}")
+        print(f"      已保存更新后的元件数据: {updated_retrieved_path}")
 
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2)
 
-        print(f"\n   [\u7f51\u8868\u7ffb\u8bd1\u5b8c\u6210]")
-        print(f"      - \u6709\u6548\u7f51\u7edc\u6570: {len(sanitized_nets)}")
-        print(f"      - \u603b\u5f15\u811a\u6570: {total_pins}, \u4e22\u5f03: {dropped_pins}")
-        print(f"      - \u5143\u5668\u4ef6\u6570: {len(valid_uids)}")
-        print(f"      - \u81ea\u52a8\u63a5\u5730\u5f15\u811a: {len(auto_ground_pins)}")
-        print(f"      - \u8f93\u51fa\u6587\u4ef6: {output_path}")
+        print(f"\n   [网表翻译完成]")
+        print(f"      - 有效网络数: {len(sanitized_nets)}")
+        print(f"      - 总引脚数: {total_pins}, 丢弃: {dropped_pins}")
+        print(f"      - 元器件数: {len(valid_uids)}")
+        print(f"      - 自动接地引脚: {len(auto_ground_pins)}")
+        print(f"      - 输出文件: {output_path}")
 
         return output_path

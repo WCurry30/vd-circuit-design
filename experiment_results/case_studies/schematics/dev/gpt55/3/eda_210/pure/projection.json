@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "DLED:2": "VCC",
+    "DLED:1": "NLED",
+    "QPASS:2": "OUT",
+    "QPASS:1": "BASE",
+    "QPASS:3": "EMIT",
+    "QFB:2": "BASE",
+    "QFB:1": "EMIT",
+    "QFB:3": "0",
+    "RBIAS:1": "VCC",
+    "RBIAS:2": "BASE",
+    "RSENSE:1": "EMIT",
+    "RSENSE:2": "0"
+  },
+  "devices": [
+    [
+      "DLED",
+      [
+        "DLED:2",
+        "DLED:1"
+      ],
+      "LED"
+    ],
+    [
+      "QPASS",
+      [
+        "QPASS:2",
+        "QPASS:1",
+        "QPASS:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "QFB",
+      [
+        "QFB:2",
+        "QFB:1",
+        "QFB:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "RBIAS",
+      [
+        "RBIAS:1",
+        "RBIAS:2"
+      ],
+      "100K"
+    ],
+    [
+      "RSENSE",
+      [
+        "RSENSE:1",
+        "RSENSE:2"
+      ],
+      "110"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "NLED",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "DLED",
+      "uid": "DLED",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "DLED:2": "VCC",
+        "DLED:1": "NLED"
+      }
+    },
+    {
+      "ref": "QPASS",
+      "uid": "QPASS",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "QPASS:2": "OUT",
+        "QPASS:1": "BASE",
+        "QPASS:3": "EMIT"
+      }
+    },
+    {
+      "ref": "QFB",
+      "uid": "QFB",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "QFB:2": "BASE",
+        "QFB:1": "EMIT",
+        "QFB:3": "0"
+      }
+    },
+    {
+      "ref": "RBIAS",
+      "uid": "RBIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RBIAS:1": "VCC",
+        "RBIAS:2": "BASE"
+      }
+    },
+    {
+      "ref": "RSENSE",
+      "uid": "RSENSE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RSENSE:1": "EMIT",
+        "RSENSE:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

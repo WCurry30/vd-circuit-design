@@ -1,0 +1,15 @@
+model,failure,n
+gpt4o,parse,3
+gpt4o,simulation,5
+gpt4o,specification,27
+gpt55,specification,7
+qwen36,parse,3
+qwen36,simulation,4
+qwen36,specification,23
+qwen38,specification,23
+v32,parse,4
+v32,simulation,1
+v32,specification,10
+v4,parse,1
+v4,simulation,1
+v4,specification,12

@@ -1,0 +1,12 @@
+* From KiCad XML plus external test fixture
+VCC VCC 0 DC 12
+VIN IN 0 DC 0 AC 1
+RLOAD OUT 0 10K
+C1 IN B 1U
+C2 C OUT 1U
+R1 VCC B 36.26K
+R2 B 0 4.11K
+R3 VCC C 2.2K
+R4 E 0 171
+Q1 C B E 2N2222
+.end

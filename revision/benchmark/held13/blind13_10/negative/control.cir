@@ -1,0 +1,7 @@
+* Offline qualification
+VDD VCC 0 9
+RS VCC OUT 150k
+DZ 0 OUT 1N4733A
+RLOAD OUT 0 820
+CB OUT 0 100n
+.end

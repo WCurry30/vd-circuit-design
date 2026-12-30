@@ -1,0 +1,78 @@
+{
+  "nets": {
+    "R1:1": "VCC",
+    "R1:2": "OUT",
+    "D1:2": "0",
+    "D1:1": "OUT"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "100"
+    ],
+    [
+      "D1",
+      [
+        "D1:2",
+        "D1:1"
+      ],
+      "1N4733A"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "1K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "VCC",
+        "R1:2": "OUT"
+      }
+    },
+    {
+      "ref": "D1",
+      "uid": "D1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D1:2": "0",
+        "D1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND1"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

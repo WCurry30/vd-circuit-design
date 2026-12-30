@@ -1,0 +1,345 @@
+{
+  "nets": {
+    "C_IN:1": "IN",
+    "C_IN:2": "B1",
+    "R_B1_TOP:1": "VCC",
+    "R_B1_TOP:2": "B1",
+    "R_B1_BOT:1": "B1",
+    "R_B1_BOT:2": "0",
+    "R_C1:1": "VCC",
+    "R_C1:2": "C1",
+    "R_E1:1": "E1",
+    "R_E1:2": "0",
+    "Q1:3": "C1",
+    "Q1:2": "B1",
+    "Q1:1": "E1",
+    "C_STAGE:1": "C1",
+    "C_STAGE:2": "B2",
+    "R_B2_TOP:1": "VCC",
+    "R_B2_TOP:2": "B2",
+    "R_B2_BOT:1": "B2",
+    "R_B2_BOT:2": "0",
+    "R_C2:1": "VCC",
+    "R_C2:2": "C2",
+    "R_E2:1": "E2",
+    "R_E2:2": "0",
+    "Q2:3": "C2",
+    "Q2:2": "B2",
+    "Q2:1": "E2",
+    "C_OUT:1": "C2",
+    "C_OUT:2": "OUT",
+    "C_SUPPLY:1": "VCC",
+    "C_SUPPLY:2": "0"
+  },
+  "devices": [
+    [
+      "C_IN",
+      [
+        "C_IN:1",
+        "C_IN:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_B1_TOP",
+      [
+        "R_B1_TOP:1",
+        "R_B1_TOP:2"
+      ],
+      "180K"
+    ],
+    [
+      "R_B1_BOT",
+      [
+        "R_B1_BOT:1",
+        "R_B1_BOT:2"
+      ],
+      "33K"
+    ],
+    [
+      "R_C1",
+      [
+        "R_C1:1",
+        "R_C1:2"
+      ],
+      "3900"
+    ],
+    [
+      "R_E1",
+      [
+        "R_E1:1",
+        "R_E1:2"
+      ],
+      "820"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:3",
+        "Q1:2",
+        "Q1:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "C_STAGE",
+      [
+        "C_STAGE:1",
+        "C_STAGE:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_B2_TOP",
+      [
+        "R_B2_TOP:1",
+        "R_B2_TOP:2"
+      ],
+      "180K"
+    ],
+    [
+      "R_B2_BOT",
+      [
+        "R_B2_BOT:1",
+        "R_B2_BOT:2"
+      ],
+      "33K"
+    ],
+    [
+      "R_C2",
+      [
+        "R_C2:1",
+        "R_C2:2"
+      ],
+      "5100"
+    ],
+    [
+      "R_E2",
+      [
+        "R_E2:1",
+        "R_E2:2"
+      ],
+      "470"
+    ],
+    [
+      "Q2",
+      [
+        "Q2:3",
+        "Q2:2",
+        "Q2:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "C_OUT",
+      [
+        "C_OUT:1",
+        "C_OUT:2"
+      ],
+      "10U"
+    ],
+    [
+      "C_SUPPLY",
+      [
+        "C_SUPPLY:1",
+        "C_SUPPLY:2"
+      ],
+      "10U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10000"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "C_IN",
+      "uid": "C_IN",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_IN:1": "IN",
+        "C_IN:2": "B1"
+      }
+    },
+    {
+      "ref": "R_B1_TOP",
+      "uid": "R_B1_TOP",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_B1_TOP:1": "VCC",
+        "R_B1_TOP:2": "B1"
+      }
+    },
+    {
+      "ref": "R_B1_BOT",
+      "uid": "R_B1_BOT",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_B1_BOT:1": "B1",
+        "R_B1_BOT:2": "0"
+      }
+    },
+    {
+      "ref": "R_C1",
+      "uid": "R_C1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_C1:1": "VCC",
+        "R_C1:2": "C1"
+      }
+    },
+    {
+      "ref": "R_E1",
+      "uid": "R_E1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_E1:1": "E1",
+        "R_E1:2": "0"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:3": "C1",
+        "Q1:2": "B1",
+        "Q1:1": "E1"
+      }
+    },
+    {
+      "ref": "C_STAGE",
+      "uid": "C_STAGE",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_STAGE:1": "C1",
+        "C_STAGE:2": "B2"
+      }
+    },
+    {
+      "ref": "R_B2_TOP",
+      "uid": "R_B2_TOP",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_B2_TOP:1": "VCC",
+        "R_B2_TOP:2": "B2"
+      }
+    },
+    {
+      "ref": "R_B2_BOT",
+      "uid": "R_B2_BOT",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_B2_BOT:1": "B2",
+        "R_B2_BOT:2": "0"
+      }
+    },
+    {
+      "ref": "R_C2",
+      "uid": "R_C2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_C2:1": "VCC",
+        "R_C2:2": "C2"
+      }
+    },
+    {
+      "ref": "R_E2",
+      "uid": "R_E2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_E2:1": "E2",
+        "R_E2:2": "0"
+      }
+    },
+    {
+      "ref": "Q2",
+      "uid": "Q2",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q2:3": "C2",
+        "Q2:2": "B2",
+        "Q2:1": "E2"
+      }
+    },
+    {
+      "ref": "C_OUT",
+      "uid": "C_OUT",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_OUT:1": "C2",
+        "C_OUT:2": "OUT"
+      }
+    },
+    {
+      "ref": "C_SUPPLY",
+      "uid": "C_SUPPLY",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_SUPPLY:1": "VCC",
+        "C_SUPPLY:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

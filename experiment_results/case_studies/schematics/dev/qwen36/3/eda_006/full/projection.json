@@ -1,0 +1,170 @@
+{
+  "nets": {
+    "C1:1": "IN",
+    "C1:2": "N1",
+    "AUX2:1": "N1",
+    "AUX2:2": "0",
+    "R1:1": "OUT",
+    "R1:2": "N2",
+    "R2:1": "N2",
+    "R2:2": "0",
+    "U1:3": "N1",
+    "U1:2": "N2",
+    "U1:8": "VCC",
+    "U1:4": "VEE",
+    "U1:1": "OUT"
+  },
+  "devices": [
+    [
+      "C1",
+      [
+        "C1:1",
+        "C1:2"
+      ],
+      "1UF"
+    ],
+    [
+      "R3",
+      [
+        "AUX2:1",
+        "AUX2:2"
+      ],
+      "10K"
+    ],
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "100K"
+    ],
+    [
+      "R2",
+      [
+        "R2:1",
+        "R2:2"
+      ],
+      "10K"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "15"
+    ],
+    [
+      "VEE",
+      "VEE",
+      "0",
+      "DC",
+      "-15"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "C1",
+      "uid": "C1",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C1:1": "IN",
+        "C1:2": "N1"
+      }
+    },
+    {
+      "ref": "R3",
+      "uid": "AUX2",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX2:1": "N1",
+        "AUX2:2": "0"
+      }
+    },
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "OUT",
+        "R1:2": "N2"
+      }
+    },
+    {
+      "ref": "R2",
+      "uid": "R2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R2:1": "N2",
+        "R2:2": "0"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "N1",
+        "U1:2": "N2",
+        "U1:8": "VCC",
+        "U1:4": "VEE",
+        "U1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC",
+    "VEE": "VEE"
+  },
+  "rail_sources": {
+    "VEE": [
+      "VEE"
+    ],
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "VCC"
+    ]
+  }
+}

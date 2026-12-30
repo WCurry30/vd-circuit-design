@@ -1,0 +1,195 @@
+{
+  "nets": {
+    "PART2_2:1": "VCC",
+    "PART2_2:2": "Q_PART1B",
+    "PART2_3:1": "Q_PART1B",
+    "PART2_3:2": "0",
+    "PART2:1": "Q_PART1C",
+    "PART2:2": "VCC",
+    "PART2_4:1": "Q_PART1E",
+    "PART2_4:2": "0",
+    "PART3:1": "IN",
+    "PART3:2": "Q_PART1B",
+    "PART3_2:1": "Q_PART1C",
+    "PART3_2:2": "OUT",
+    "PART1:3": "Q_PART1C",
+    "PART1:2": "Q_PART1B",
+    "PART1:1": "Q_PART1E"
+  },
+  "devices": [
+    [
+      "R_PART2_2",
+      [
+        "PART2_2:1",
+        "PART2_2:2"
+      ],
+      "78.075K"
+    ],
+    [
+      "R_PART2_3",
+      [
+        "PART2_3:1",
+        "PART2_3:2"
+      ],
+      "8.117K"
+    ],
+    [
+      "R_PART2",
+      [
+        "PART2:1",
+        "PART2:2"
+      ],
+      "4.7K"
+    ],
+    [
+      "R_PART2_4",
+      [
+        "PART2_4:1",
+        "PART2_4:2"
+      ],
+      "299.6"
+    ],
+    [
+      "C_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "10U"
+    ],
+    [
+      "C_PART3_2",
+      [
+        "PART3_2:1",
+        "PART3_2:2"
+      ],
+      "10U"
+    ],
+    [
+      "Q_PART1",
+      [
+        "PART1:3",
+        "PART1:2",
+        "PART1:1"
+      ],
+      "2N2222"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12V"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_PART2_2",
+      "uid": "PART2_2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_2:1": "VCC",
+        "PART2_2:2": "Q_PART1B"
+      }
+    },
+    {
+      "ref": "R_PART2_3",
+      "uid": "PART2_3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_3:1": "Q_PART1B",
+        "PART2_3:2": "0"
+      }
+    },
+    {
+      "ref": "R_PART2",
+      "uid": "PART2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2:1": "Q_PART1C",
+        "PART2:2": "VCC"
+      }
+    },
+    {
+      "ref": "R_PART2_4",
+      "uid": "PART2_4",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_4:1": "Q_PART1E",
+        "PART2_4:2": "0"
+      }
+    },
+    {
+      "ref": "C_PART3",
+      "uid": "PART3",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "IN",
+        "PART3:2": "Q_PART1B"
+      }
+    },
+    {
+      "ref": "C_PART3_2",
+      "uid": "PART3_2",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3_2:1": "Q_PART1C",
+        "PART3_2:2": "OUT"
+      }
+    },
+    {
+      "ref": "Q_PART1",
+      "uid": "PART1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "PART1:3": "Q_PART1C",
+        "PART1:2": "Q_PART1B",
+        "PART1:1": "Q_PART1E"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

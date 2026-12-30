@@ -1,8 +1,8 @@
 """
-\u7535\u8def\u4e13\u5bb6\u62bd\u8c61\u57fa\u7c7b
+电路专家抽象基类
 
-\u5b9a\u4e49\u4e86\u6240\u6709\u7535\u8def\u4e13\u5bb6\u5fc5\u987b\u5b9e\u73b0\u7684\u63a5\u53e3，\u7528\u4e8e\u652f\u6301\u63d2\u4ef6\u5316\u67b6\u6784。
-\u6bcf\u4e2a\u5177\u4f53\u7535\u8def\u7c7b\u578b（\u6ee4\u6ce2\u5668、\u653e\u5927\u5668、\u7535\u6e90\u7b49）\u9700\u8981\u7ee7\u627f\u6b64\u7c7b\u5e76\u5b9e\u73b0\u6240\u6709\u62bd\u8c61\u65b9\u6cd5。
+定义了所有电路专家必须实现的接口，用于支持插件化架构。
+每个具体电路类型（滤波器、放大器、电源等）需要继承此类并实现所有抽象方法。
 """
 
 from abc import ABC, abstractmethod
@@ -10,21 +10,21 @@ from typing import Tuple, Dict, Any, Optional
 
 
 class CircuitExpert(ABC):
-    """\u7535\u8def\u4e13\u5bb6\u62bd\u8c61\u57fa\u7c7b"""
+    """电路专家抽象基类"""
 
     _external_targets: Optional[Dict[str, Any]] = None
 
     def set_targets(self, targets: Optional[Dict[str, Any]] = None):
-        """\u4ece test_cases_v3 \u6ce8\u5165\u76ee\u6807\u503c，\u5b50\u7c7b\u91cd\u5199\u4ee5\u63d0\u53d6\u81ea\u5df1\u5173\u5fc3\u7684 metric"""
+        """从 test_cases_v3 注入目标值，子类重写以提取自己关心的 metric"""
         self._external_targets = targets
 
     @property
     @abstractmethod
     def circuit_type(self) -> str:
         """
-        \u8fd4\u56de\u7535\u8def\u7c7b\u578b\u6807\u8bc6\u7b26
+        返回电路类型标识符
 
-        \u4f8b\u5982: 'filter', 'audio_amplifier', 'power_supply', 'oscillator'
+        例如: 'filter', 'audio_amplifier', 'power_supply', 'oscillator'
         """
         pass
 
@@ -38,14 +38,14 @@ class CircuitExpert(ABC):
         feedback: Optional[str]
     ) -> Tuple[str, str]:
         """
-        \u751f\u6210\u7f51\u8868\u751f\u6210\u6240\u9700\u7684 Prompt
+        生成网表生成所需的 Prompt
 
         Args:
-            elaborated_req: \u7ec6\u5316\u540e\u7684\u8bbe\u8ba1\u9700\u6c42
-            uid_hint: \u53ef\u7528\u7684\u5143\u5668\u4ef6 UID \u5217\u8868（\u9017\u53f7\u5206\u9694）
-            iteration: \u5f53\u524d\u8fed\u4ee3\u6b21\u6570（1 \u8868\u793a\u9996\u8f6e）
-            previous_spice: \u4e0a\u4e00\u8f6e\u7684 SPICE \u4ee3\u7801（\u8fed\u4ee3\u8f6e\u6b21\u4f7f\u7528）
-            feedback: \u4e0a\u4e00\u8f6e\u7684\u4eff\u771f\u53cd\u9988（\u8fed\u4ee3\u8f6e\u6b21\u4f7f\u7528）
+            elaborated_req: 细化后的设计需求
+            uid_hint: 可用的元器件 UID 列表（逗号分隔）
+            iteration: 当前迭代次数（1 表示首轮）
+            previous_spice: 上一轮的 SPICE 代码（迭代轮次使用）
+            feedback: 上一轮的仿真反馈（迭代轮次使用）
 
         Returns:
             Tuple[str, str]: (system_prompt, user_prompt)
@@ -55,29 +55,29 @@ class CircuitExpert(ABC):
     @abstractmethod
     def clean_spice_code(self, spice_code: str) -> str:
         """
-        \u6e05\u6d17 LLM \u751f\u6210\u7684 SPICE \u4ee3\u7801
+        清洗 LLM 生成的 SPICE 代码
 
-        \u79fb\u9664\u591a\u4f59\u7684、\u4e0d\u7b26\u5408\u89c4\u8303\u7684\u5143\u4ef6，\u4fee\u6b63\u5e38\u89c1\u7684 LLM \u9519\u8bef。
+        移除多余的、不符合规范的元件，修正常见的 LLM 错误。
 
         Args:
-            spice_code: \u539f\u59cb SPICE \u4ee3\u7801
+            spice_code: 原始 SPICE 代码
 
         Returns:
-            str: \u6e05\u6d17\u540e\u7684 SPICE \u4ee3\u7801
+            str: 清洗后的 SPICE 代码
         """
         pass
 
     @abstractmethod
     def get_simulation_config(self) -> Dict[str, Any]:
         """
-        \u8fd4\u56de\u4eff\u771f\u914d\u7f6e
+        返回仿真配置
 
         Returns:
-            Dict[str, Any]: \u5305\u542b\u4ee5\u4e0b\u952e\u7684\u914d\u7f6e\u5b57\u5178:
+            Dict[str, Any]: 包含以下键的配置字典:
                 - analysis_type: 'ac' | 'tran' | 'mixed'
-                - frequency_range: (f_start, f_end) \u9891\u7387\u8303\u56f4
-                - output_node: \u8f93\u51fa\u8282\u70b9\u540d
-                - \u5176\u4ed6\u7c7b\u578b\u7279\u5b9a\u53c2\u6570
+                - frequency_range: (f_start, f_end) 频率范围
+                - output_node: 输出节点名
+                - 其他类型特定参数
         """
         pass
 
@@ -89,17 +89,17 @@ class CircuitExpert(ABC):
         config: Dict[str, Any]
     ) -> Dict[str, Any]:
         """
-        \u89e3\u6790\u4eff\u771f\u6570\u636e，\u63d0\u53d6\u5173\u952e\u6307\u6807
+        解析仿真数据，提取关键指标
 
         Args:
-            x_data: X \u8f74\u6570\u636e（\u901a\u5e38\u662f\u9891\u7387\u6216\u65f6\u95f4）
-            y_data: Y \u8f74\u6570\u636e（\u901a\u5e38\u662f\u589e\u76ca\u6216\u7535\u538b）
-            config: \u4eff\u771f\u914d\u7f6e
+            x_data: X 轴数据（通常是频率或时间）
+            y_data: Y 轴数据（通常是增益或电压）
+            config: 仿真配置
 
         Returns:
-            Dict[str, Any]: \u6307\u6807\u5b57\u5178，\u4f8b\u5982:
-                - \u6ee4\u6ce2\u5668: {'cutoff_freq_hz': 1000, 'passband_gain_db': 0, ...}
-                - \u653e\u5927\u5668: {'gain_db': 20, 'bandwidth_hz': 10000, ...}
+            Dict[str, Any]: 指标字典，例如:
+                - 滤波器: {'cutoff_freq_hz': 1000, 'passband_gain_db': 0, ...}
+                - 放大器: {'gain_db': 20, 'bandwidth_hz': 10000, ...}
         """
         pass
 
@@ -110,11 +110,11 @@ class CircuitExpert(ABC):
         metrics_str: str
     ) -> Tuple[str, str]:
         """
-        \u751f\u6210 LLM \u5224\u51b3\u6240\u9700\u7684 Prompt
+        生成 LLM 判决所需的 Prompt
 
         Args:
-            requirement: \u8bbe\u8ba1\u9700\u6c42
-            metrics_str: \u683c\u5f0f\u5316\u540e\u7684\u4eff\u771f\u6307\u6807\u5b57\u7b26\u4e32
+            requirement: 设计需求
+            metrics_str: 格式化后的仿真指标字符串
 
         Returns:
             Tuple[str, str]: (system_prompt, user_prompt)
@@ -127,24 +127,24 @@ class CircuitExpert(ABC):
         metrics: Dict[str, Any]
     ) -> Tuple[bool, str]:
         """
-        \u786c\u9608\u503c\u5224\u51b3（\u4e0d\u4f7f\u7528 LLM）
+        硬阈值判决（不使用 LLM）
 
-        \u7528\u4e8e\u6d88\u878d\u5b9e\u9a8c G3 (No_Metric)，\u5b8c\u5168\u79fb\u9664 LLM \u5224\u51b3，\u6539\u7528\u786c\u9608\u503c\u89c4\u5219。
-        \u5b50\u7c7b\u9700\u8981\u5b9e\u73b0\u5177\u4f53\u7684\u9608\u503c\u5224\u65ad\u903b\u8f91。
+        用于消融实验 G3 (No_Metric)，完全移除 LLM 判决，改用硬阈值规则。
+        子类需要实现具体的阈值判断逻辑。
 
         Args:
-            requirement: \u8bbe\u8ba1\u9700\u6c42
-            metrics: \u4eff\u771f\u6307\u6807\u5b57\u5178（\u6765\u81ea parse_simulation_data）
+            requirement: 设计需求
+            metrics: 仿真指标字典（来自 parse_simulation_data）
 
         Returns:
-            Tuple[bool, str]: (\u662f\u5426\u901a\u8fc7, \u5224\u51b3\u7406\u7531)
+            Tuple[bool, str]: (是否通过, 判决理由)
         """
         pass
 
     def get_circuit_description(self) -> str:
         """
-        \u8fd4\u56de\u7535\u8def\u7c7b\u578b\u7684\u4e2d\u6587\u63cf\u8ff0
+        返回电路类型的中文描述
 
-        \u53ef\u9009\u5b9e\u73b0，\u7528\u4e8e\u65e5\u5fd7\u8f93\u51fa
+        可选实现，用于日志输出
         """
         return self.circuit_type

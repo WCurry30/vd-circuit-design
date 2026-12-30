@@ -1,0 +1,226 @@
+{
+  "models": {
+    "v32": "Pro/deepseek-ai/DeepSeek-V3.2",
+    "qwen38": "Qwen/Qwen3.8-27B",
+    "qwen36": "Qwen/Qwen3.6-35B-A3B",
+    "gpt4o": "gpt-4o",
+    "gpt55": "gpt-5.5"
+  },
+  "routes": {
+    "v32": "https://api.siliconflow.cn/v1",
+    "qwen38": "https://api.siliconflow.cn/v1",
+    "qwen36": "https://api.siliconflow.cn/v1",
+    "gpt4o": "https://api2.aigcbest.top/v1",
+    "gpt55": "https://cf.api.fan/v1"
+  },
+  "snapshot": {
+    "gpt55": "gpt-5.5-2026-04-23",
+    "gpt4o": "gpt-4o-2024-08-06"
+  },
+  "prior_gpt55": {
+    "version": "gpt-5.5-2026-04-24",
+    "route": "https://api2.aigcbest.top/v1",
+    "slots": [
+      [
+        "2",
+        "eda_005",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_005",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_005",
+        "full"
+      ],
+      [
+        "2",
+        "eda_005",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_007",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_007",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_007",
+        "full"
+      ],
+      [
+        "2",
+        "eda_007",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_009",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_009",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_009",
+        "full"
+      ],
+      [
+        "2",
+        "eda_009",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_016",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_016",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_016",
+        "full"
+      ],
+      [
+        "2",
+        "eda_016",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_027",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_027",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_027",
+        "full"
+      ],
+      [
+        "2",
+        "eda_027",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_201",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_201",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_201",
+        "full"
+      ],
+      [
+        "2",
+        "eda_201",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_203",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_203",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_203",
+        "full"
+      ],
+      [
+        "2",
+        "eda_203",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_205",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_205",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_205",
+        "full"
+      ],
+      [
+        "2",
+        "eda_205",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_207",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_207",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_207",
+        "full"
+      ],
+      [
+        "2",
+        "eda_207",
+        "pure"
+      ],
+      [
+        "2",
+        "eda_209",
+        "equal_call"
+      ],
+      [
+        "2",
+        "eda_209",
+        "feedback"
+      ],
+      [
+        "2",
+        "eda_209",
+        "full"
+      ],
+      [
+        "2",
+        "eda_209",
+        "pure"
+      ]
+    ]
+  }
+}

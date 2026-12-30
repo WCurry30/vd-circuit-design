@@ -1,0 +1,11 @@
+topology,task,new_topology,rules,templates,examples,mappings,aliases,calculator,public_scope,structural_predicate,requirements,conditions,positive,negative,human_build_hours,human_debug_hours,human_review_hours,measurement
+summer,blind14_01,1,0,0,0,0,0,0,1,1,1,3,1,2,,,,agent prepared; person-hours not measured
+summer,blind14_02,0,0,0,0,0,0,0,0,0,1,3,1,2,,,,agent prepared; person-hours not measured
+instrumentation,blind14_03,1,0,0,0,0,0,0,1,1,1,2,1,2,,,,agent prepared; person-hours not measured
+instrumentation,blind14_04,0,0,0,0,0,0,0,0,0,1,2,1,2,,,,agent prepared; person-hours not measured
+differentiator,blind14_05,1,0,0,0,0,0,0,1,1,1,3,1,2,,,,agent prepared; person-hours not measured
+differentiator,blind14_06,0,0,0,0,0,0,0,0,0,1,3,1,2,,,,agent prepared; person-hours not measured
+common_collector,blind14_07,1,0,0,0,0,0,0,1,1,1,2,1,2,,,,agent prepared; person-hours not measured
+common_collector,blind14_08,0,0,0,0,0,0,0,0,0,1,2,1,2,,,,agent prepared; person-hours not measured
+series_resonance,blind14_09,1,0,0,0,0,0,0,1,1,1,3,1,2,,,,agent prepared; person-hours not measured
+series_resonance,blind14_10,0,0,0,0,0,0,0,0,0,1,3,1,2,,,,agent prepared; person-hours not measured

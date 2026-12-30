@@ -1,0 +1,9 @@
+model,arm,reason,n
+v4,pure,binding_failed,5
+v32,pure,binding_failed,12
+qwen38,pure,binding_failed,4
+v32,reuse,reference-like names only,19
+v32,reuse,unknown function,18
+qwen36,pure,binding_failed,9
+gpt4o,pure,binding_failed,4
+gpt55,pure,binding_failed,1

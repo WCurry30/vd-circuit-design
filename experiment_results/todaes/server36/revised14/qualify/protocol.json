@@ -1,0 +1,152 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "blocks": {
+    "1": {
+      "tasks": [
+        "blind14_01",
+        "blind14_02",
+        "blind14_03",
+        "blind14_04",
+        "blind14_05",
+        "blind14_06",
+        "blind14_07",
+        "blind14_08",
+        "blind14_09",
+        "blind14_10"
+      ],
+      "orders": {
+        "blind14_01": [
+          "equal_call",
+          "full",
+          "reuse",
+          "feedback",
+          "pure"
+        ],
+        "blind14_02": [
+          "pure",
+          "full",
+          "reuse",
+          "equal_call",
+          "feedback"
+        ],
+        "blind14_03": [
+          "full",
+          "feedback",
+          "pure",
+          "equal_call",
+          "reuse"
+        ],
+        "blind14_04": [
+          "full",
+          "pure",
+          "equal_call",
+          "reuse",
+          "feedback"
+        ],
+        "blind14_05": [
+          "equal_call",
+          "reuse",
+          "full",
+          "feedback",
+          "pure"
+        ],
+        "blind14_06": [
+          "reuse",
+          "pure",
+          "equal_call",
+          "full",
+          "feedback"
+        ],
+        "blind14_07": [
+          "reuse",
+          "feedback",
+          "equal_call",
+          "full",
+          "pure"
+        ],
+        "blind14_08": [
+          "pure",
+          "full",
+          "equal_call",
+          "reuse",
+          "feedback"
+        ],
+        "blind14_09": [
+          "pure",
+          "equal_call",
+          "feedback",
+          "full",
+          "reuse"
+        ],
+        "blind14_10": [
+          "pure",
+          "full",
+          "reuse",
+          "equal_call",
+          "feedback"
+        ]
+      },
+      "seeds": {
+        "blind14_01": 34140001,
+        "blind14_02": 34140011,
+        "blind14_03": 34140021,
+        "blind14_04": 34140031,
+        "blind14_05": 34140041,
+        "blind14_06": 34140051,
+        "blind14_07": 34140061,
+        "blind14_08": 34140071,
+        "blind14_09": 34140081,
+        "blind14_10": 34140091
+      },
+      "origins": {
+        "blind14_01": [],
+        "blind14_02": [],
+        "blind14_03": [],
+        "blind14_04": [],
+        "blind14_05": [],
+        "blind14_06": [],
+        "blind14_07": [],
+        "blind14_08": [],
+        "blind14_09": [],
+        "blind14_10": []
+      },
+      "control_offset": {
+        "blind14_01": 5,
+        "blind14_02": 5,
+        "blind14_03": 5,
+        "blind14_04": 5,
+        "blind14_05": 5,
+        "blind14_06": 5,
+        "blind14_07": 5,
+        "blind14_08": 5,
+        "blind14_09": 5,
+        "blind14_10": 5
+      },
+      "cap": 230,
+      "limits": {
+        "full": [
+          3,
+          3
+        ],
+        "pure": [
+          4,
+          3
+        ],
+        "feedback": [
+          0,
+          3
+        ],
+        "reuse": [
+          1,
+          3
+        ],
+        "equal_call": [
+          0,
+          3
+        ]
+      },
+      "model": "deepseek-ai/DeepSeek-V4-Flash"
+    }
+  },
+  "design": "Five held circuit topologies, two specifications each. Descriptive out-of-topology transfer using existing broad domains and expert routes. No new generator code, prompts, mappings or calculators for these topologies. Public acceptance descriptions, fixtures and wiring predicates are new. Shared .probe clean-up and reject duplicate instance references. One fresh first run per task and arm, include all failures, same 3-generation cap, stop independently on joint acceptance. Full and independent share preparation, charge standalone and deduplicate net spend. Report effective (exclude reference-only recoveries), raw, extra interface exclusion, KiCad core and strict for Full/Pure. Five topology clusters for exploratory sign flips, not ten independent families. Lock all ten regardless of outcomes. No post-run tuning."
+}

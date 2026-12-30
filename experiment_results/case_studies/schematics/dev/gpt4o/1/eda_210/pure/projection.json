@@ -1,0 +1,169 @@
+{
+  "nets": {
+    "D1:2": "VCC",
+    "D1:1": "LED_CATHODE",
+    "Q1:3": "OUT",
+    "Q1:2": "Q1_BASE",
+    "Q1:1": "Q1_EMITTER",
+    "Q1_2:3": "Q1_BASE",
+    "Q1_2:2": "Q1_EMITTER",
+    "Q1_2:1": "0",
+    "R1:1": "Q1_EMITTER",
+    "R1:2": "0",
+    "AUX5:1": "Q1_EMITTER",
+    "AUX5:2": "Q1_BASE",
+    "AUX6:1": "VCC",
+    "AUX6:2": "Q1_BASE"
+  },
+  "devices": [
+    [
+      "D1",
+      [
+        "D1:2",
+        "D1:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:3",
+        "Q1:2",
+        "Q1:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "Q1_2",
+      [
+        "Q1_2:3",
+        "Q1_2:2",
+        "Q1_2:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "100"
+    ],
+    [
+      "R2",
+      [
+        "AUX5:1",
+        "AUX5:2"
+      ],
+      "1K"
+    ],
+    [
+      "R3",
+      [
+        "AUX6:1",
+        "AUX6:2"
+      ],
+      "1K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "LED_CATHODE",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D1",
+      "uid": "D1",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D1:2": "VCC",
+        "D1:1": "LED_CATHODE"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:3": "OUT",
+        "Q1:2": "Q1_BASE",
+        "Q1:1": "Q1_EMITTER"
+      }
+    },
+    {
+      "ref": "Q1_2",
+      "uid": "Q1_2",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1_2:3": "Q1_BASE",
+        "Q1_2:2": "Q1_EMITTER",
+        "Q1_2:1": "0"
+      }
+    },
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "Q1_EMITTER",
+        "R1:2": "0"
+      }
+    },
+    {
+      "ref": "R2",
+      "uid": "AUX5",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX5:1": "Q1_EMITTER",
+        "AUX5:2": "Q1_BASE"
+      }
+    },
+    {
+      "ref": "R3",
+      "uid": "AUX6",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX6:1": "VCC",
+        "AUX6:2": "Q1_BASE"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

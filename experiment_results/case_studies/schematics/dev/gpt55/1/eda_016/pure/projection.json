@@ -1,0 +1,93 @@
+{
+  "nets": {
+    "RIN:1": "VCC",
+    "RIN:2": "OUT",
+    "DZ1:2": "0",
+    "DZ1:1": "OUT",
+    "CDEC:1": "OUT",
+    "CDEC:2": "0"
+  },
+  "devices": [
+    [
+      "RIN",
+      [
+        "RIN:1",
+        "RIN:2"
+      ],
+      "330"
+    ],
+    [
+      "DZ1",
+      [
+        "DZ1:2",
+        "DZ1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "CDEC",
+      [
+        "CDEC:1",
+        "CDEC:2"
+      ],
+      "100N"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "RIN",
+      "uid": "RIN",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RIN:1": "VCC",
+        "RIN:2": "OUT"
+      }
+    },
+    {
+      "ref": "DZ1",
+      "uid": "DZ1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "DZ1:2": "0",
+        "DZ1:1": "OUT"
+      }
+    },
+    {
+      "ref": "CDEC",
+      "uid": "CDEC",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "CDEC:1": "OUT",
+        "CDEC:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

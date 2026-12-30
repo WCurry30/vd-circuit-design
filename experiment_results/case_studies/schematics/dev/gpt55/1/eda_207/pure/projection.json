@@ -1,0 +1,78 @@
+{
+  "nets": {
+    "R_SER:1": "VCC",
+    "R_SER:2": "OUT",
+    "D_ZENER:2": "0",
+    "D_ZENER:1": "OUT"
+  },
+  "devices": [
+    [
+      "R_SER",
+      [
+        "R_SER:1",
+        "R_SER:2"
+      ],
+      "220"
+    ],
+    [
+      "D_ZENER",
+      [
+        "D_ZENER:2",
+        "D_ZENER:1"
+      ],
+      "1N4733A"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "1000"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_SER",
+      "uid": "R_SER",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_SER:1": "VCC",
+        "R_SER:2": "OUT"
+      }
+    },
+    {
+      "ref": "D_ZENER",
+      "uid": "D_ZENER",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D_ZENER:2": "0",
+        "D_ZENER:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

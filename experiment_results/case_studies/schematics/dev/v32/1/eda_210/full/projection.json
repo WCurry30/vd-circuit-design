@@ -1,0 +1,147 @@
+{
+  "nets": {
+    "LED1:2": "VCC",
+    "LED1:1": "LED_CATHODE",
+    "Q1:1": "OUT",
+    "Q1:3": "N_BASE",
+    "Q1:2": "N_EMIT",
+    "Q2:1": "N_BASE",
+    "Q2:3": "N_EMIT",
+    "Q2:2": "0",
+    "R_sense:1": "N_EMIT",
+    "R_sense:2": "0",
+    "R_base:1": "VCC",
+    "R_base:2": "N_BASE"
+  },
+  "devices": [
+    [
+      "D_LED1",
+      [
+        "LED1:2",
+        "LED1:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:1",
+        "Q1:3",
+        "Q1:2"
+      ],
+      "2N2222"
+    ],
+    [
+      "Q2",
+      [
+        "Q2:1",
+        "Q2:3",
+        "Q2:2"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_SENSE",
+      [
+        "R_sense:1",
+        "R_sense:2"
+      ],
+      "100"
+    ],
+    [
+      "R_BASE",
+      [
+        "R_base:1",
+        "R_base:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "LED_CATHODE",
+      "OUT",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED1",
+      "uid": "LED1",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "LED1:2": "VCC",
+        "LED1:1": "LED_CATHODE"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_CEB",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:1": "OUT",
+        "Q1:3": "N_BASE",
+        "Q1:2": "N_EMIT"
+      }
+    },
+    {
+      "ref": "Q2",
+      "uid": "Q2",
+      "lib": "Q_NPN_CEB",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q2:1": "N_BASE",
+        "Q2:3": "N_EMIT",
+        "Q2:2": "0"
+      }
+    },
+    {
+      "ref": "R_SENSE",
+      "uid": "R_sense",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_sense:1": "N_EMIT",
+        "R_sense:2": "0"
+      }
+    },
+    {
+      "ref": "R_BASE",
+      "uid": "R_base",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_base:1": "VCC",
+        "R_base:2": "N_BASE"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

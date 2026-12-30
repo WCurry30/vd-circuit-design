@@ -1,0 +1,128 @@
+{
+  "nets": {
+    "RIN:1": "IN",
+    "RIN:2": "NINV",
+    "RF:1": "OUT",
+    "RF:2": "NINV",
+    "U1:3": "0",
+    "U1:2": "NINV",
+    "U1:8": "VCC",
+    "U1:4": "VEE",
+    "U1:1": "OUT"
+  },
+  "devices": [
+    [
+      "RIN",
+      [
+        "RIN:1",
+        "RIN:2"
+      ],
+      "10K"
+    ],
+    [
+      "RF",
+      [
+        "RF:1",
+        "RF:2"
+      ],
+      "50K"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ]
+  ],
+  "fixture": [
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "5"
+    ],
+    [
+      "VEE",
+      "VEE",
+      "0",
+      "DC",
+      "-5"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "2K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "RIN",
+      "uid": "RIN",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RIN:1": "IN",
+        "RIN:2": "NINV"
+      }
+    },
+    {
+      "ref": "RF",
+      "uid": "RF",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RF:1": "OUT",
+        "RF:2": "NINV"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "0",
+        "U1:2": "NINV",
+        "U1:8": "VCC",
+        "U1:4": "VEE",
+        "U1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC",
+    "VEE": "VEE"
+  },
+  "rail_sources": {
+    "VEE": [
+      "fixture"
+    ],
+    "GND": [
+      "GND1"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

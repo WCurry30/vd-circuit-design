@@ -1,0 +1,8 @@
+name,selected,expanded,accepted_cells,instances
+resistor_pair,27,8,0,27
+rc_branch,27,8,3,30
+parallel_rc,12,0,0,0
+voltage_follower,11,5,3,9
+opamp_feedback,19,1,0,3
+npn_stage,11,5,0,17
+nmos_stage,7,4,0,12

@@ -1,0 +1,73 @@
+trial_id,model,arm,original,reason,detail
+dev/v4/1/eda_008/pure,v4,pure,binding_failed,binding_failed,
+dev/v4/2/eda_008/pure,v4,pure,binding_failed,binding_failed,
+dev/v4/2/eda_201/pure,v4,pure,binding_failed,binding_failed,
+dev/v4/3/eda_008/pure,v4,pure,binding_failed,binding_failed,
+dev/v4/3/eda_204/pure,v4,pure,binding_failed,binding_failed,
+dev/v32/1/eda_008/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/1/eda_204/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/1/eda_208/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/2/eda_006/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/2/eda_008/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/2/eda_201/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/2/eda_207/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/2/eda_208/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/3/eda_008/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/3/eda_201/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/3/eda_207/pure,v32,pure,binding_failed,binding_failed,
+dev/v32/3/eda_208/pure,v32,pure,binding_failed,binding_failed,
+dev/qwen38/1/eda_202/pure,qwen38,pure,binding_failed,binding_failed,
+dev/qwen38/2/eda_008/pure,qwen38,pure,binding_failed,binding_failed,
+dev/qwen38/2/eda_202/pure,qwen38,pure,binding_failed,binding_failed,
+dev/qwen38/3/eda_008/pure,qwen38,pure,binding_failed,binding_failed,
+dev/v32/1/eda_006/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""V1"", ""V2"", ""V3"", ""X1""]"
+dev/v32/1/eda_007/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""RC"", ""RE"", ""C1"", ""C2""]"
+dev/v32/1/eda_009/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""C1""]"
+dev/v32/1/eda_010/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""C1"", ""R2"", ""C2"", ""VCC"", ""VEE"", ""VIN"", ""VOUT"", ""U1""]"
+dev/v32/1/eda_037/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2""]"
+dev/v32/1/eda_201/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""V1"", ""V2"", ""V3"", ""U1""]"
+dev/v32/1/eda_203/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""RC"", ""RE"", ""C1"", ""C2"", ""CE"", ""Q1""]"
+dev/v32/1/eda_204/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""C1"", ""C2"", ""C3"", ""C4"", ""C5"", ""Q1"", ""Q2""]"
+dev/v32/1/eda_206/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""V1"", ""V2"", ""U1""]"
+dev/v32/1/eda_209/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""Rsense"", ""M1"", ""X1"", ""C1"", ""C2""]"
+dev/v32/2/eda_006/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""C1"", ""C2"", ""VCC"", ""VEE"", ""VIN"", ""VOUT""]"
+dev/v32/2/eda_007/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""RC"", ""RE"", ""C1"", ""C2"", ""Q1""]"
+dev/v32/2/eda_010/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""C1"", ""VCC"", ""VEE"", ""OUT""]"
+dev/v32/2/eda_016/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""D1"", ""C1"", ""J1"", ""J2""]"
+dev/v32/2/eda_024/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""R3"", ""R4"", ""C1"", ""C2"", ""C3"", ""C4"", ""V1"", ""X1""]"
+dev/v32/2/eda_037/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R_sense"", ""C_decouple""]"
+dev/v32/2/eda_201/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""C3""]"
+dev/v32/2/eda_203/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""Q1"", ""R1"", ""R2"", ""R3"", ""R4"", ""C1"", ""C2"", ""C3"", ""V1""]"
+dev/v32/2/eda_204/reuse,v32,reuse,cell_selection_failed,unknown function,"[""Q1"", ""Q2"", ""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""C1"", ""C2"", ""C3"", ""C4"", ""C5"", ""VCC"", ""GND"", ""IN"", ""OUT""]"
+dev/v32/2/eda_205/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""R3"", ""R4"", ""C3"", ""C4"", ""OP1"", ""OP2""]"
+dev/v32/2/eda_207/reuse,v32,reuse,cell_selection_failed,unknown function,"[""ZenerDiode"", ""Resistor"", ""VoltageSource"", ""Ground""]"
+dev/v32/2/eda_209/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""Rsense"", ""C1"", ""C2"", ""M1"", ""U1""]"
+dev/v32/3/eda_005/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""VCC"", ""VEE"", ""OPAMP"", ""IN"", ""OUT""]"
+dev/v32/3/eda_007/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""Rc"", ""Re"", ""C1"", ""C2""]"
+dev/v32/3/eda_008/reuse,v32,reuse,cell_selection_failed,unknown function,"[""MIC"", ""R_BIAS"", ""C_COUPLING"", ""R1"", ""R2"", ""C_FILTER"", ""OPAMP"", ""VCC"", ""VEE"", ""GND"", ""OUT""]"
+dev/v32/3/eda_009/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""C1""]"
+dev/v32/3/eda_010/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""C1"", ""R2"", ""C2"", ""VCC"", ""VEE"", ""GND"", ""OPAMP"", ""OUT""]"
+dev/v32/3/eda_016/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""D1"", ""C1"", ""C2"", ""J1"", ""J2""]"
+dev/v32/3/eda_024/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""R3"", ""R4"", ""C1"", ""C2"", ""C3"", ""C4"", ""U1""]"
+dev/v32/3/eda_037/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R_sense"", ""R_feedback"", ""C_decouple""]"
+dev/v32/3/eda_201/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""C3"", ""C4""]"
+dev/v32/3/eda_203/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R1"", ""R2"", ""RC"", ""RE"", ""RL"", ""C1"", ""C2"", ""Q1"", ""VCC""]"
+dev/v32/3/eda_204/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""R3"", ""R4"", ""R5"", ""R6"", ""R7"", ""R8"", ""C1"", ""C2"", ""C3"", ""C4"", ""C5"", ""Q1"", ""Q2""]"
+dev/v32/3/eda_205/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""R3"", ""R4"", ""C3"", ""C4"", ""V1"", ""V2"", ""U1"", ""U2""]"
+dev/v32/3/eda_206/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""C1"", ""C2"", ""OA1""]"
+dev/v32/3/eda_208/reuse,v32,reuse,cell_selection_failed,reference-like names only,"[""R1"", ""R2"", ""Q1"", ""D1"", ""RL1"", ""RL2""]"
+dev/v32/3/eda_209/reuse,v32,reuse,cell_selection_failed,unknown function,"[""R_sense"", ""R1"", ""R2"", ""C_bypass"", ""C_decouple""]"
+dev/qwen36/1/eda_006/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/1/eda_024/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/2/eda_024/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_005/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_006/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_008/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_024/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_037/pure,qwen36,pure,binding_failed,binding_failed,
+dev/qwen36/3/eda_205/pure,qwen36,pure,binding_failed,binding_failed,
+dev/gpt4o/1/eda_008/pure,gpt4o,pure,binding_failed,binding_failed,
+dev/gpt4o/1/eda_009/pure,gpt4o,pure,binding_failed,binding_failed,
+dev/gpt4o/2/eda_009/pure,gpt4o,pure,binding_failed,binding_failed,
+dev/gpt4o/3/eda_008/pure,gpt4o,pure,binding_failed,binding_failed,
+dev/gpt55/1/eda_201/pure,gpt55,pure,binding_failed,binding_failed,

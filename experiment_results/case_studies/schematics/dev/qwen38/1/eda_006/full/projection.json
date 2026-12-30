@@ -1,0 +1,166 @@
+{
+  "nets": {
+    "C1:1": "IN",
+    "C1:2": "INP",
+    "R1:1": "INP",
+    "R1:2": "0",
+    "U1:3": "INP",
+    "U1:2": "NOUT",
+    "U1:8": "VCC",
+    "U1:4": "VSSN",
+    "U1:1": "OUT",
+    "R2:1": "OUT",
+    "R2:2": "NOUT",
+    "AUX5:1": "NOUT",
+    "AUX5:2": "0"
+  },
+  "devices": [
+    [
+      "C1",
+      [
+        "C1:1",
+        "C1:2"
+      ],
+      "10U"
+    ],
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "1MEG"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "R2",
+      [
+        "R2:1",
+        "R2:2"
+      ],
+      "100K"
+    ],
+    [
+      "R3",
+      [
+        "AUX5:1",
+        "AUX5:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "15"
+    ],
+    [
+      "VSS",
+      "0",
+      "VSSN",
+      "DC",
+      "15"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "C1",
+      "uid": "C1",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C1:1": "IN",
+        "C1:2": "INP"
+      }
+    },
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "INP",
+        "R1:2": "0"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "INP",
+        "U1:2": "NOUT",
+        "U1:8": "VCC",
+        "U1:4": "VSSN",
+        "U1:1": "OUT"
+      }
+    },
+    {
+      "ref": "R2",
+      "uid": "R2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R2:1": "OUT",
+        "R2:2": "NOUT"
+      }
+    },
+    {
+      "ref": "R3",
+      "uid": "AUX5",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX5:1": "NOUT",
+        "AUX5:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "PWR_P"
+    ]
+  }
+}

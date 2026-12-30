@@ -1,8 +1,8 @@
 """
-LED \u6052\u6d41\u9a71\u52a8\u7535\u8def\u4e13\u5bb6
+LED 恒流驱动电路专家
 
-\u7b80\u5316\u7248：\u53ea\u652f\u6301\u7b80\u5355 BJT \u6052\u6d41\u6e90\u62d3\u6251。
-\u5f3a\u5236\u4f7f\u7528\u89c4\u5212\u4e2d\u7684\u5143\u5668\u4ef6 UID，\u4e0d\u5141\u8bb8 LLM \u81ea\u884c\u7f16\u9020\u540d\u79f0。
+简化版：只支持简单 BJT 恒流源拓扑。
+强制使用规划中的元器件 UID，不允许 LLM 自行编造名称。
 """
 
 import re
@@ -11,21 +11,21 @@ from .base_expert import CircuitExpert
 
 
 class LedConstantCurrentExpert(CircuitExpert):
-    """LED \u6052\u6d41\u9a71\u52a8\u7535\u8def\u4e13\u5bb6"""
+    """LED 恒流驱动电路专家"""
 
     def __init__(self):
         super().__init__()
         self._target_current_ma = None
         self._supply_voltage = 12.0
-        self._re_value = 65.0  # \u5b58\u50a8\u53d1\u5c04\u6781\u7535\u963b\u503c，\u7528\u4e8e\u7535\u6d41\u8ba1\u7b97
-        self._has_opamp = False  # \u662f\u5426\u4f7f\u7528\u8fd0\u653e\u62d3\u6251
+        self._re_value = 65.0  # 存储发射极电阻值，用于电流计算
+        self._has_opamp = False  # 是否使用运放拓扑
 
     @property
     def circuit_type(self) -> str:
         return "led_constant_current"
 
     def get_circuit_description(self) -> str:
-        return "LED \u6052\u6d41\u9a71\u52a8\u7535\u8def"
+        return "LED 恒流驱动电路"
 
     def set_targets(self, targets: Optional[Dict] = None):
         super().set_targets(targets)
@@ -50,36 +50,36 @@ class LedConstantCurrentExpert(CircuitExpert):
 
     def _extract_target_current(self, elaborated_req: str) -> float:
         """
-        \u4ece\u7ec6\u5316\u540e\u7684\u9700\u6c42\u6587\u672c\u4e2d\u63d0\u53d6\u76ee\u6807\u7535\u6d41\u503c
+        从细化后的需求文本中提取目标电流值
 
-        \u652f\u6301\u591a\u79cd\u8868\u8ff0\u65b9\u5f0f：
-        - \u7535\u6d41\u4e3a20mA
-        - \u7535\u6d41\u7a33\u5b9a\u572830mA
-        - 40mA\u9a71\u52a8\u7535\u6d41
-        - \u76ee\u6807\u6052\u5b9a\u7535\u6d41\u4e3a20mA
-        - \u63d0\u4f9b40mA\u7684\u7535\u6d41
+        支持多种表述方式：
+        - 电流为20mA
+        - 电流稳定在30mA
+        - 40mA驱动电流
+        - 目标恒定电流为20mA
+        - 提供40mA的电流
         """
         patterns = [
-            # \u6700\u7cbe\u786e：\u660e\u786e\u7684\u7535\u6d41\u503c\u58f0\u660e
-            r'\u76ee\u6807?\s*\u7535\u6d41\s*[\u4e3a：:]\s*(\d+(?:\.\d+)?)\s*mA?',
-            r'\u7535\u6d41\s*[\u4e3a\u7a33\u5b9a\u5728：:]+\s*(\d+(?:\.\d+)?)\s*mA?',  # \u65b0\u589e：\u7535\u6d41\u7a33\u5b9a\u572830mA
-            r'\u7535\u6d41\s*[\u4e3a：:]\s*(\d+(?:\.\d+)?)\s*mA?',
-            r'\u7535\u6d41\s*(\d+(?:\.\d+)?)\s*mA?',
-            # \u5bbd\u677e：\u6570\u5b57+mA+\u7535\u6d41\u76f8\u5173\u8bcd
-            r'(\d+(?:\.\d+)?)\s*mA\s*[\u9a71\u52a8\u6052\u5b9a]*\u7535\u6d41',
-            r'(\d+(?:\.\d+)?)\s*mA\s*\u7684\s*\u7535\u6d41',
-            # \u6700\u5bbd\u677e：\u5355\u72ec\u7684\u6570\u5b57+mA（\u4f46\u8981\u786e\u4fdd\u662f\u7535\u6d41\u76f8\u5173\u4e0a\u4e0b\u6587）
-            r'\u8bbe\u5b9a?\s*[\u4e3a：:]?\s*(\d+(?:\.\d+)?)\s*mA',
-            r'\u63d0\u4f9b.*?(\d+(?:\.\d+)?)\s*mA',
-            r'\u7a33\u5b9a.*?(\d+(?:\.\d+)?)\s*mA',  # \u65b0\u589e：\u7a33\u5b9a\u572830mA
+            # 最精确：明确的电流值声明
+            r'目标?\s*电流\s*[为：:]\s*(\d+(?:\.\d+)?)\s*mA?',
+            r'电流\s*[为稳定在：:]+\s*(\d+(?:\.\d+)?)\s*mA?',  # 新增：电流稳定在30mA
+            r'电流\s*[为：:]\s*(\d+(?:\.\d+)?)\s*mA?',
+            r'电流\s*(\d+(?:\.\d+)?)\s*mA?',
+            # 宽松：数字+mA+电流相关词
+            r'(\d+(?:\.\d+)?)\s*mA\s*[驱动恒定]*电流',
+            r'(\d+(?:\.\d+)?)\s*mA\s*的\s*电流',
+            # 最宽松：单独的数字+mA（但要确保是电流相关上下文）
+            r'设定?\s*[为：:]?\s*(\d+(?:\.\d+)?)\s*mA',
+            r'提供.*?(\d+(?:\.\d+)?)\s*mA',
+            r'稳定.*?(\d+(?:\.\d+)?)\s*mA',  # 新增：稳定在30mA
         ]
         for pattern in patterns:
             match = re.search(pattern, elaborated_req, re.IGNORECASE)
             if match:
                 current = float(match.group(1))
-                print(f"   [\u7535\u6d41\u89e3\u6790] \u4ece\u9700\u6c42\u4e2d\u63d0\u53d6\u5230\u76ee\u6807\u7535\u6d41: {current}mA")
+                print(f"   [电流解析] 从需求中提取到目标电流: {current}mA")
                 return current
-        print(f"   [\u7535\u6d41\u89e3\u6790] \u672a\u627e\u5230\u660e\u786e\u7684\u7535\u6d41\u503c，\u4f7f\u7528\u9ed8\u8ba4\u503c 20mA")
+        print(f"   [电流解析] 未找到明确的电流值，使用默认值 20mA")
         return 20.0
 
     def get_netlist_prompts(
@@ -134,13 +134,13 @@ class LedConstantCurrentExpert(CircuitExpert):
             return system, user
 
         uid_model_map = self._parse_uid_model_map(uid_hint)
-        # \u4f18\u5148\u4f7f\u7528 set_targets() \u6ce8\u5165\u7684\u76ee\u6807\u503c，\u5426\u5219 regex fallback
+        # 优先使用 set_targets() 注入的目标值，否则 regex fallback
         if self._target_current_ma is None:
             self._target_current_ma = self._extract_target_current(elaborated_req)
         if self._target_current_ma is None:
-            self._target_current_ma = 20.0  # \u7ec8\u6781\u515c\u5e95
+            self._target_current_ma = 20.0  # 终极兜底
 
-        # \u68c0\u6d4b\u662f\u5426\u4f7f\u7528\u8fd0\u653e\u62d3\u6251（test_9: LM2904 + 2N3904）
+        # 检测是否使用运放拓扑（test_9: LM2904 + 2N3904）
         opamp_uid = None
         for uid, model in uid_model_map.items():
             if model.upper() in ('LM2904', 'LM358', 'LM324'):
@@ -148,7 +148,7 @@ class LedConstantCurrentExpert(CircuitExpert):
                 self._has_opamp = True
                 break
 
-        # \u89e3\u6790\u5143\u5668\u4ef6
+        # 解析元器件
         resistor_uids = []
         capacitor_uids = []
         led_uid = None
@@ -165,7 +165,7 @@ class LedConstantCurrentExpert(CircuitExpert):
             elif '2N' in model_upper or 'BC' in model_upper:  # BJT
                 bjt_uid = uid
 
-        # \u9ed8\u8ba4\u503c
+        # 默认值
         if not led_uid:
             led_uid = "LED1"
         if not bjt_uid:
@@ -175,44 +175,44 @@ class LedConstantCurrentExpert(CircuitExpert):
         r3_uid = resistor_uids[2] if len(resistor_uids) > 2 else "R3"
         c1_uid = capacitor_uids[0] if capacitor_uids else "C1"
 
-        # --- \u8fd0\u653e\u62d3\u6251\u5206\u652f (\u7528\u4e8e test_9 \u7b49\u542b LM2904 \u7684 LED \u9a71\u52a8) ---
+        # --- 运放拓扑分支 (用于 test_9 等含 LM2904 的 LED 驱动) ---
         if self._has_opamp and opamp_uid:
             return self._get_opamp_led_prompts(
                 elaborated_req, iteration, previous_spice, feedback,
                 opamp_uid, bjt_uid, led_uid, r1_uid, r2_uid, r3_uid, c1_uid
             )
 
-        # --- \u7eaf BJT \u62d3\u6251 (\u539f\u6709\u903b\u8f91) ---
-        # \u8ba1\u7b97\u53c2\u6570
+        # --- 纯 BJT 拓扑 (原有逻辑) ---
+        # 计算参数
         vbe = 0.7
-        vb_theoretical = 2.5  # \u7406\u8bba\u57fa\u6781\u7535\u538b（\u7a7a\u8f7d）
+        vb_theoretical = 2.5  # 理论基极电压（空载）
 
-        # \u504f\u7f6e\u7535\u963b\u8ba1\u7b97（\u5173\u952e\u6539\u8fdb：\u964d\u4f4e\u8f93\u51fa\u963b\u6297）
-        # \u4f7f\u7528\u6234\u7ef4\u5357\u7b49\u6548：Ie = (Vth - Vbe) / (R3 + Rth/(β+1))
-        # \u9700\u8981\u9009\u62e9\u5408\u9002\u7684 R1, R2 \u4f7f Rth/(β+1) \u53ef\u4ee5\u5ffd\u7565
+        # 偏置电阻计算（关键改进：降低输出阻抗）
+        # 使用戴维南等效：Ie = (Vth - Vbe) / (R3 + Rth/(β+1))
+        # 需要选择合适的 R1, R2 使 Rth/(β+1) 可以忽略
 
-        # \u5047\u8bbe β ≈ 200（2N3904 \u5178\u578b\u503c）
+        # 假设 β ≈ 200（2N3904 典型值）
         beta = 200
 
-        # \u76ee\u6807：Rth/(β+1) < R3 × 0.05（\u8d1f\u8f7d\u6548\u5e94 < 5%）
-        # \u5bf9\u4e8e 30mA，R3 ≈ 60Ω，\u8981\u6c42 Rth < 60 × 201 × 0.05 ≈ 600Ω
-        # \u9009\u62e9 Rth ≈ 500Ω
+        # 目标：Rth/(β+1) < R3 × 0.05（负载效应 < 5%）
+        # 对于 30mA，R3 ≈ 60Ω，要求 Rth < 60 × 201 × 0.05 ≈ 600Ω
+        # 选择 Rth ≈ 500Ω
         rth_target = 500
 
-        # \u6839\u636e\u76ee\u6807 Rth \u548c Vb \u8ba1\u7b97 R1, R2
-        # Vb = VCC × R2/(R1+R2) \u4e14 Rth = R1×R2/(R1+R2)
-        # \u89e3\u5f97：R2 = Vb × Rth / (VCC - Vb + Rth × Vb/VCC)
-        # \u7b80\u5316：\u4f7f\u7528\u8fed\u4ee3\u6cd5
-        i_divider = vb_theoretical / rth_target * 1000  # Divider \u7535\u6d41 (mA)
-        i_divider = max(i_divider, 3.0)  # \u81f3\u5c11 3mA，\u786e\u4fdd\u7a33\u5b9a
+        # 根据目标 Rth 和 Vb 计算 R1, R2
+        # Vb = VCC × R2/(R1+R2) 且 Rth = R1×R2/(R1+R2)
+        # 解得：R2 = Vb × Rth / (VCC - Vb + Rth × Vb/VCC)
+        # 简化：使用迭代法
+        i_divider = vb_theoretical / rth_target * 1000  # Divider 电流 (mA)
+        i_divider = max(i_divider, 3.0)  # 至少 3mA，确保稳定
 
         r2_value = int(vb_theoretical / i_divider * 1000)
         r1_value = int(r2_value * (self._supply_voltage - vb_theoretical) / vb_theoretical)
 
-        # \u8ba1\u7b97\u5b9e\u9645\u7684 Rth
+        # 计算实际的 Rth
         rth = (r1_value * r2_value) / (r1_value + r2_value) if (r1_value + r2_value) > 0 else 0
 
-        # \u8003\u8651\u8d1f\u8f7d\u6548\u5e94\u4fee\u6b63 R3
+        # 考虑负载效应修正 R3
         # Ie = (Vth - Vbe) / (R3 + Rth/(β+1))
         # R3 = (Vth - Vbe) / Ie - Rth/(β+1)
         ve_target = vb_theoretical - vbe
@@ -220,19 +220,19 @@ class LedConstantCurrentExpert(CircuitExpert):
         re_value = max(10, (ve_target / (self._target_current_ma / 1000)) - re_correction)
         self._re_value = re_value
 
-        print(f"   [\u53c2\u6570\u8ba1\u7b97] \u76ee\u6807\u7535\u6d41: {self._target_current_ma}mA, R3={re_value:.0f}Ω, R1={r1_value/1000:.1f}k, R2={r2_value/1000:.1f}k")
-        print(f"   [\u8d1f\u8f7d\u6548\u5e94] Rth={rth:.0f}Ω, \u4fee\u6b63\u9879={re_correction:.1f}Ω")
+        print(f"   [参数计算] 目标电流: {self._target_current_ma}mA, R3={re_value:.0f}Ω, R1={r1_value/1000:.1f}k, R2={r2_value/1000:.1f}k")
+        print(f"   [负载效应] Rth={rth:.0f}Ω, 修正项={re_correction:.1f}Ω")
 
-        # SPICE \u683c\u5f0f\u8f6c\u6362
-        # BJT \u7528 Q \u524d\u7f00（\u89c4\u5212\u4e2d\u5e94\u8be5\u5c31\u662f Q1）
+        # SPICE 格式转换
+        # BJT 用 Q 前缀（规划中应该就是 Q1）
         spice_bjt_uid = bjt_uid
-        # LED \u7528 D \u524d\u7f00：LED1 -> D1（\u53bb\u6389 LED \u524d\u7f00，\u52a0 D）
+        # LED 用 D 前缀：LED1 -> D1（去掉 LED 前缀，加 D）
         if led_uid.upper().startswith('LED'):
             spice_led_uid = 'D' + led_uid[3:]  # LED1 -> D1
         elif led_uid.upper().startswith('D'):
-            spice_led_uid = led_uid  # \u5df2\u7ecf\u662f D \u524d\u7f00
+            spice_led_uid = led_uid  # 已经是 D 前缀
         else:
-            spice_led_uid = 'D' + led_uid  # \u5176\u4ed6\u60c5\u51b5\u52a0 D \u524d\u7f00
+            spice_led_uid = 'D' + led_uid  # 其他情况加 D 前缀
 
         example_circuit = f"""VCC VCC 0 DC {self._supply_voltage}
 {r1_uid} VCC BASE {r1_value/1000:.1f}k
@@ -241,95 +241,95 @@ class LedConstantCurrentExpert(CircuitExpert):
 {r3_uid} EMIT 0 {re_value:.0f}
 {spice_led_uid} VCC COL LED
 {c1_uid} VCC 0 100n
-* \u6ce8\u610f：\u6a21\u578b\u7531\u7cfb\u7edf\u81ea\u52a8\u6ce8\u5165，\u65e0\u9700\u624b\u52a8\u5b9a\u4e49"""
+* 注意：模型由系统自动注入，无需手动定义"""
 
-        system_prompt = f"""\u8bbe\u8ba1 LED \u6052\u6d41\u9a71\u52a8\u7535\u8def。
+        system_prompt = f"""设计 LED 恒流驱动电路。
 
-【\u76ee\u6807\u7535\u6d41】: {self._target_current_ma:.0f}mA
-【\u7535\u6e90】: {self._supply_voltage}V
+【目标电流】: {self._target_current_ma:.0f}mA
+【电源】: {self._supply_voltage}V
 
 ============================================================
-🔴🔴🔴🔴🔴 \u5fc5\u987b\u4e25\u683c\u4f7f\u7528\u4ee5\u4e0b\u5143\u5668\u4ef6\u540d\u79f0 🔴🔴🔴🔴🔴
+🔴🔴🔴🔴🔴 必须严格使用以下元器件名称 🔴🔴🔴🔴🔴
 ============================================================
 
-\u7535\u963b: {r1_uid}, {r2_uid}, {r3_uid}
-BJT: {spice_bjt_uid} (\u4f7f\u7528 2N3904 \u6a21\u578b)
+电阻: {r1_uid}, {r2_uid}, {r3_uid}
+BJT: {spice_bjt_uid} (使用 2N3904 模型)
 LED: {spice_led_uid}
-\u7535\u5bb9: {c1_uid}
+电容: {c1_uid}
 
 ============================================================
-\u7535\u8def\u7ed3\u6784
+电路结构
 ============================================================
 
-1. {r1_uid} \u63a5\u5728 VCC \u548c BASE \u4e4b\u95f4
-2. {r2_uid} \u63a5\u5728 BASE \u548c GND(0) \u4e4b\u95f4
-3. {spice_bjt_uid} \u5f15\u811a\u987a\u5e8f: \u96c6\u7535\u6781 \u57fa\u6781 \u53d1\u5c04\u6781 2N3904
-4. {r3_uid} \u63a5\u5728 EMIT \u548c GND(0) \u4e4b\u95f4
-5. {spice_led_uid} \u9633\u6781\u63a5 VCC，\u9634\u6781\u63a5 COL
-6. {c1_uid} \u63a5\u5728 VCC \u548c GND(0) \u4e4b\u95f4
+1. {r1_uid} 接在 VCC 和 BASE 之间
+2. {r2_uid} 接在 BASE 和 GND(0) 之间
+3. {spice_bjt_uid} 引脚顺序: 集电极 基极 发射极 2N3904
+4. {r3_uid} 接在 EMIT 和 GND(0) 之间
+5. {spice_led_uid} 阳极接 VCC，阴极接 COL
+6. {c1_uid} 接在 VCC 和 GND(0) 之间
 
 ============================================================
-\u6b63\u786e\u793a\u4f8b
+正确示例
 ============================================================
 ```
 {example_circuit}
 ```
 
-【\u7edd\u5bf9\u7981\u6b62】
-- \u7981\u6b62\u4f7f\u7528 X1, X2, X3, M1 \u7b49\u5176\u4ed6\u540d\u79f0！
-- \u7981\u6b62\u4f7f\u7528 R_DIV, R_SENSE \u7b49\u5176\u4ed6\u540d\u79f0！
-- \u5fc5\u987b\u4f7f\u7528 {r1_uid}, {r2_uid}, {r3_uid}, {spice_bjt_uid}, {spice_led_uid}, {c1_uid}
-- \u7981\u6b62\u5199 .control, .subckt, .ends
-- \u7981\u6b62\u5199 .model \u8bed\u53e5（\u6a21\u578b\u7531\u7cfb\u7edf\u81ea\u52a8\u6ce8\u5165）
-- \u7981\u6b62\u4fee\u6539\u7535\u963b\u503c！\u5fc5\u987b\u4f7f\u7528\u4ee5\u4e0b\u8ba1\u7b97\u597d\u7684\u503c：
+【绝对禁止】
+- 禁止使用 X1, X2, X3, M1 等其他名称！
+- 禁止使用 R_DIV, R_SENSE 等其他名称！
+- 必须使用 {r1_uid}, {r2_uid}, {r3_uid}, {spice_bjt_uid}, {spice_led_uid}, {c1_uid}
+- 禁止写 .control, .subckt, .ends
+- 禁止写 .model 语句（模型由系统自动注入）
+- 禁止修改电阻值！必须使用以下计算好的值：
   - {r1_uid} = {r1_value/1000:.1f}k
   - {r2_uid} = {r2_value/1000:.1f}k
   - {r3_uid} = {re_value:.0f}
 
-\u53ea\u8f93\u51fa SPICE \u4ee3\u7801！"""
+只输出 SPICE 代码！"""
 
-        user_prompt = f"""\u8bbe\u8ba1 LED \u6052\u6d41\u9a71\u52a8\u7535\u8def，\u7535\u6d41 {self._target_current_ma:.0f}mA。
+        user_prompt = f"""设计 LED 恒流驱动电路，电流 {self._target_current_ma:.0f}mA。
 
-【\u5fc5\u987b\u4f7f\u7528\u7684\u5143\u5668\u4ef6\u53ca\u53c2\u6570\u503c】:
-- {r1_uid} = {r1_value/1000:.1f}k（\u504f\u7f6e\u7535\u963b）
-- {r2_uid} = {r2_value/1000:.1f}k（\u504f\u7f6e\u7535\u963b）
-- {r3_uid} = {re_value:.0f}（\u53d1\u5c04\u6781\u7535\u963b，\u51b3\u5b9a\u7535\u6d41）
+【必须使用的元器件及参数值】:
+- {r1_uid} = {r1_value/1000:.1f}k（偏置电阻）
+- {r2_uid} = {r2_value/1000:.1f}k（偏置电阻）
+- {r3_uid} = {re_value:.0f}（发射极电阻，决定电流）
 - {spice_bjt_uid} = 2N3904
 - {spice_led_uid} = LED
 - {c1_uid} = 100n
 
-\u76f4\u63a5\u8f93\u51fa SPICE \u4ee3\u7801，\u4e0d\u8981\u4fee\u6539\u4efb\u4f55\u53c2\u6570\u503c！"""
+直接输出 SPICE 代码，不要修改任何参数值！"""
 
         if iteration > 1 and previous_spice:
-            user_prompt = f"""【\u76ee\u6807\u7535\u6d41】: {self._target_current_ma:.0f}mA
+            user_prompt = f"""【目标电流】: {self._target_current_ma:.0f}mA
 
-【\u4e0a\u4e00\u8f6e\u4ee3\u7801】:
+【上一轮代码】:
 ```
 {previous_spice}
 ```
 
-【\u53cd\u9988】: {feedback}
+【反馈】: {feedback}
 
-【\u5fc5\u987b\u4f7f\u7528\u7684\u5143\u5668\u4ef6\u53ca\u53c2\u6570\u503c】:
-- {r1_uid} = {r1_value/1000:.1f}k（\u504f\u7f6e\u7535\u963b，\u56fa\u5b9a\u4e0d\u53d8）
-- {r2_uid} = {r2_value/1000:.1f}k（\u504f\u7f6e\u7535\u963b，\u56fa\u5b9a\u4e0d\u53d8）
-- {r3_uid} = \u6839\u636e\u53cd\u9988\u8c03\u6574
+【必须使用的元器件及参数值】:
+- {r1_uid} = {r1_value/1000:.1f}k（偏置电阻，固定不变）
+- {r2_uid} = {r2_value/1000:.1f}k（偏置电阻，固定不变）
+- {r3_uid} = 根据反馈调整
 - {spice_bjt_uid} = 2N3904
 - {spice_led_uid} = LED
 - {c1_uid} = 100n
 
-【\u91cd\u8981\u7ea6\u675f】
-- \u5fc5\u987b\u4fdd\u6301 {r1_uid}={r1_value/1000:.1f}k \u548c {r2_uid}={r2_value/1000:.1f}k \u4e0d\u53d8
-- \u53ea\u8c03\u6574 {r3_uid} \u7684\u503c\u6765\u6539\u53d8\u7535\u6d41
-- \u7535\u6d41\u516c\u5f0f：I ≈ (Vb - 0.7V) / R3，\u5176\u4e2d Vb ≈ 2.5V
+【重要约束】
+- 必须保持 {r1_uid}={r1_value/1000:.1f}k 和 {r2_uid}={r2_value/1000:.1f}k 不变
+- 只调整 {r3_uid} 的值来改变电流
+- 电流公式：I ≈ (Vb - 0.7V) / R3，其中 Vb ≈ 2.5V
 
-\u8f93\u51fa SPICE \u4ee3\u7801："""
+输出 SPICE 代码："""
 
         return system_prompt, user_prompt
 
     def _get_opamp_led_prompts(self, elaborated_req, iteration, previous_spice, feedback,
                                 opamp_uid, bjt_uid, led_uid, r1_uid, r2_uid, r3_uid, c1_uid):
-        """\u8fd0\u653e + BJT \u6052\u6d41\u6e90\u62d3\u6251 (\u7528\u4e8e test_9 \u7b49\u542b LM2904 \u7684\u573a\u666f)"""
+        """运放 + BJT 恒流源拓扑 (用于 test_9 等含 LM2904 的场景)"""
         spice_opamp_uid = 'X' + opamp_uid[1:] if opamp_uid.startswith('U') else 'X1'
         spice_bjt_uid = bjt_uid
         if led_uid.upper().startswith('LED'):
@@ -356,42 +356,42 @@ LED: {spice_led_uid}
 * I_LED = Vref / R3 = {vref} / {re_value} = {self._target_current_ma:.0f}mA"""
 
         if iteration == 1:
-            system_prompt = f"""\u8bbe\u8ba1 LED \u6052\u6d41\u9a71\u52a8\u7535\u8def（\u8fd0\u653e\u95ed\u73af\u63a7\u5236 + BJT \u6269\u6d41）。
+            system_prompt = f"""设计 LED 恒流驱动电路（运放闭环控制 + BJT 扩流）。
 
-【\u76ee\u6807\u7535\u6d41】: {self._target_current_ma:.0f}mA
-【\u7535\u6e90\u7535\u538b】: {self._supply_voltage}V
-【\u539f\u7406】: I_LED = Vref / R3，\u5176\u4e2d Vref \u7531 R1/R2 \u5206\u538b\u4ea7\u751f ({vref:.1f}V)
+【目标电流】: {self._target_current_ma:.0f}mA
+【电源电压】: {self._supply_voltage}V
+【原理】: I_LED = Vref / R3，其中 Vref 由 R1/R2 分压产生 ({vref:.1f}V)
 
-【\u5143\u5668\u4ef6\u53ca\u56fa\u5b9a\u53c2\u6570】:
-- \u8fd0\u653e: {spice_opamp_uid} (LM2904, IN+→N_REF, IN-→EMIT, OUT→N_GATE)
-- BJT: {spice_bjt_uid} (2N3904, \u96c6\u7535\u6781→N_COL, \u57fa\u6781→N_GATE, \u53d1\u5c04\u6781→EMIT)
-- LED: {spice_led_uid} (\u9633\u6781→VCC, \u9634\u6781→N_COL)
-- {r1_uid} = {r1_value/1000:.1f}k (\u4e0a\u5206\u538b\u7535\u963b)
-- {r2_uid} = {r2_value/1000:.1f}k (\u4e0b\u5206\u538b\u7535\u963b)
-- {r3_uid} = {re_value} (\u91c7\u6837\u7535\u963b, \u8bbe\u5b9a\u7535\u6d41)
-- {c1_uid} = 100n (\u53bb\u8026\u7535\u5bb9)
+【元器件及固定参数】:
+- 运放: {spice_opamp_uid} (LM2904, IN+→N_REF, IN-→EMIT, OUT→N_GATE)
+- BJT: {spice_bjt_uid} (2N3904, 集电极→N_COL, 基极→N_GATE, 发射极→EMIT)
+- LED: {spice_led_uid} (阳极→VCC, 阴极→N_COL)
+- {r1_uid} = {r1_value/1000:.1f}k (上分压电阻)
+- {r2_uid} = {r2_value/1000:.1f}k (下分压电阻)
+- {r3_uid} = {re_value} (采样电阻, 设定电流)
+- {c1_uid} = 100n (去耦电容)
 
-【\u5b8c\u6574 SPICE \u6a21\u677f - \u590d\u5236\u6b64\u7ed3\u6784，\u4e0d\u8981\u4fee\u6539\u5143\u4ef6\u540d\u548c\u8fde\u63a5\u5173\u7cfb】:
+【完整 SPICE 模板 - 复制此结构，不要修改元件名和连接关系】:
 ```
 {example_circuit}
 ```
 
-【\u7edd\u5bf9\u7981\u6b62】:
-- \u4e0d\u8981\u4fee\u6539\u4efb\u4f55\u5143\u5668\u4ef6\u540d\u79f0
-- \u4e0d\u8981\u6dfb\u52a0 N_GATE \u4ee5\u5916\u7684\u989d\u5916\u8282\u70b9
-- \u4e0d\u8981\u5199 .control .subckt .ends .end
-- \u4e0d\u8981\u5199 .model \u8bed\u53e5
-- \u53ea\u8f93\u51fa SPICE \u4ee3\u7801"""
-            user_prompt = f"\u8f93\u51fa\u8fd0\u653e\u6052\u6d41 LED \u9a71\u52a8 SPICE \u4ee3\u7801，\u7535\u6d41 {self._target_current_ma:.0f}mA。\u590d\u5236\u6a21\u677f\u7ed3\u6784，\u53ea\u6539\u6570\u503c\u4e0d\u6539\u53d8\u8fde\u63a5\u5173\u7cfb。"
+【绝对禁止】:
+- 不要修改任何元器件名称
+- 不要添加 N_GATE 以外的额外节点
+- 不要写 .control .subckt .ends .end
+- 不要写 .model 语句
+- 只输出 SPICE 代码"""
+            user_prompt = f"输出运放恒流 LED 驱动 SPICE 代码，电流 {self._target_current_ma:.0f}mA。复制模板结构，只改数值不改变连接关系。"
         else:
-            system_prompt = f"""\u4f18\u5316\u8fd0\u653e\u6052\u6d41 LED \u9a71\u52a8\u7535\u8def。\u53ea\u8f93\u51fa SPICE \u4ee3\u7801。\u4e0d\u8981\u4fee\u6539\u5143\u5668\u4ef6\u540d\u79f0\u548c\u8fde\u63a5\u5173\u7cfb。"""
-            user_prompt = f"""【\u76ee\u6807\u7535\u6d41】: {self._target_current_ma:.0f}mA
-【\u4e0a\u4e00\u8f6e\u4ee3\u7801】:
+            system_prompt = f"""优化运放恒流 LED 驱动电路。只输出 SPICE 代码。不要修改元器件名称和连接关系。"""
+            user_prompt = f"""【目标电流】: {self._target_current_ma:.0f}mA
+【上一轮代码】:
 {previous_spice}
 
-【\u53cd\u9988】: {feedback}
+【反馈】: {feedback}
 
-\u4fee\u6539\u7535\u963b\u503c\u4ee5\u8c03\u6574\u7535\u6d41，\u4f46\u4fdd\u6301\u6240\u6709\u5143\u5668\u4ef6\u540d\u79f0\u548c\u8fde\u63a5\u5173\u7cfb\u4e0d\u53d8。\u53ea\u8f93\u51fa SPICE \u4ee3\u7801。"""
+修改电阻值以调整电流，但保持所有元器件名称和连接关系不变。只输出 SPICE 代码。"""
 
         return system_prompt, user_prompt
 
@@ -421,7 +421,7 @@ LED: {spice_led_uid}
                 cleaned_lines.append(line)
 
         if removed_count > 0:
-            print(f"   [\u6e05\u6d17] \u79fb\u9664 {removed_count} \u884c")
+            print(f"   [清洗] 移除 {removed_count} 行")
 
         return '\n'.join(cleaned_lines)
 
@@ -431,7 +431,7 @@ LED: {spice_led_uid}
             'tran_time': '10m',
             'time_step': '10u',
             'output_node': 'EMIT',
-            'description': 'LED\u6052\u6d41\u9a71\u52a8\u7535\u8def\u77ac\u6001\u5206\u6790'
+            'description': 'LED恒流驱动电路瞬态分析'
         }
 
     def parse_simulation_data(
@@ -442,19 +442,19 @@ LED: {spice_led_uid}
     ) -> Dict[str, Any]:
 
         if not x_data or not y_data:
-            return {'status': 'no_data', 'error': '\u4eff\u771f\u6570\u636e\u4e3a\u7a7a'}
+            return {'status': 'no_data', 'error': '仿真数据为空'}
 
         results = {}
         stable_start = int(len(x_data) * 0.8)
         stable_y = y_data[stable_start:] if len(y_data) > stable_start else y_data
 
         if not stable_y:
-            return {'status': 'no_data', 'error': '\u7a33\u5b9a\u6570\u636e\u4e3a\u7a7a'}
+            return {'status': 'no_data', 'error': '稳定数据为空'}
 
         v_emit_avg = sum(stable_y) / len(stable_y)
 
-        # \u8ba1\u7b97\u7535\u6d41: I_LED = Ve / R3
-        # \u4f7f\u7528\u5b58\u50a8\u7684 R3 \u503c（\u5728 get_netlist_prompts \u4e2d\u8bbe\u7f6e）
+        # 计算电流: I_LED = Ve / R3
+        # 使用存储的 R3 值（在 get_netlist_prompts 中设置）
         led_current_ma = (v_emit_avg / self._re_value) * 1000 if self._re_value > 0 else 0
 
         results['led_current_ma'] = led_current_ma
@@ -467,7 +467,7 @@ LED: {spice_led_uid}
         results['current_error_percent'] = current_error_percent
         results['status'] = 'ok'
 
-        print(f"   [\u7535\u6d41\u5206\u6790] LED\u7535\u6d41: {led_current_ma:.2f}mA, \u76ee\u6807: {self._target_current_ma:.1f}mA, \u8bef\u5dee: {current_error_percent:.1f}%")
+        print(f"   [电流分析] LED电流: {led_current_ma:.2f}mA, 目标: {self._target_current_ma:.1f}mA, 误差: {current_error_percent:.1f}%")
 
         return results
 
@@ -481,37 +481,37 @@ LED: {spice_led_uid}
         acceptable_min = target * 0.8
         acceptable_max = target * 1.2
 
-        system_prompt = f"""\u4f60\u662f\u4eff\u771f\u88c1\u5224\u5b98。
+        system_prompt = f"""你是仿真裁判官。
 
-【\u76ee\u6807\u7535\u6d41】: {target:.1f}mA
-【\u5408\u683c\u8303\u56f4】: {acceptable_min:.1f}mA ~ {acceptable_max:.1f}mA
+【目标电流】: {target:.1f}mA
+【合格范围】: {acceptable_min:.1f}mA ~ {acceptable_max:.1f}mA
 
-⚠️【\u5224\u51b3\u89c4\u5219 - \u5fc5\u987b\u4e25\u683c\u9075\u5b88】⚠️
-1. \u53ea\u8981 led_current_ma \u5728 [{acceptable_min:.1f}mA, {acceptable_max:.1f}mA] \u8303\u56f4\u5185，\u5c31\u8fd4\u56de passed: true
-2. \u5224\u5b9a\u89c4\u5219：\u53ea\u8981\u5728\u8303\u56f4\u5185\u5c31\u901a\u8fc7，\u65e0\u8bba\u9ad8\u4e8e\u8fd8\u662f\u4f4e\u4e8e\u76ee\u6807\u503c！
-3. \u793a\u4f8b（\u5047\u8bbe\u76ee\u6807{target:.0f}mA，\u8303\u56f4{acceptable_min:.0f}~{acceptable_max:.0f}mA）：
-   - led_current_ma = {target * 0.9:.0f}mA → \u5728\u8303\u56f4\u5185 → passed: true ✅
-   - led_current_ma = {target * 1.1:.0f}mA → \u5728\u8303\u56f4\u5185 → passed: true ✅
-   - led_current_ma = {acceptable_min - 1:.0f}mA → \u4f4e\u4e8e\u4e0b\u9650 → passed: false ❌
-   - led_current_ma = {acceptable_max + 1:.0f}mA → \u9ad8\u4e8e\u4e0a\u9650 → passed: false ❌
+⚠️【判决规则 - 必须严格遵守】⚠️
+1. 只要 led_current_ma 在 [{acceptable_min:.1f}mA, {acceptable_max:.1f}mA] 范围内，就返回 passed: true
+2. 判定规则：只要在范围内就通过，无论高于还是低于目标值！
+3. 示例（假设目标{target:.0f}mA，范围{acceptable_min:.0f}~{acceptable_max:.0f}mA）：
+   - led_current_ma = {target * 0.9:.0f}mA → 在范围内 → passed: true ✅
+   - led_current_ma = {target * 1.1:.0f}mA → 在范围内 → passed: true ✅
+   - led_current_ma = {acceptable_min - 1:.0f}mA → 低于下限 → passed: false ❌
+   - led_current_ma = {acceptable_max + 1:.0f}mA → 高于上限 → passed: false ❌
 
-【\u95ee\u9898\u8bca\u65ad - \u4ec5\u5f53 passed: false \u65f6\u4f7f\u7528】
-1. \u7535\u6d41 ≈ 0mA → \u68c0\u67e5 BJT \u662f\u5426\u5bfc\u901a，\u57fa\u6781\u7535\u538b\u662f\u5426\u8db3\u591f（\u9700\u8981 > 0.7V）
-2. \u7535\u6d41\u504f\u5c0f（< {acceptable_min:.1f}mA）→ \u53d1\u5c04\u6781\u7535\u963b R3 \u592a\u5927，\u51cf\u5c0f R3
-3. \u7535\u6d41\u504f\u5927（> {acceptable_max:.1f}mA）→ \u53d1\u5c04\u6781\u7535\u963b R3 \u592a\u5c0f，\u589e\u5927 R3
+【问题诊断 - 仅当 passed: false 时使用】
+1. 电流 ≈ 0mA → 检查 BJT 是否导通，基极电压是否足够（需要 > 0.7V）
+2. 电流偏小（< {acceptable_min:.1f}mA）→ 发射极电阻 R3 太大，减小 R3
+3. 电流偏大（> {acceptable_max:.1f}mA）→ 发射极电阻 R3 太小，增大 R3
 
-【\u6052\u6d41\u6e90\u516c\u5f0f】
-- Vb = VCC × R2/(R1+R2) （\u76ee\u6807\u7ea6 2.5V）
+【恒流源公式】
+- Vb = VCC × R2/(R1+R2) （目标约 2.5V）
 - Ve = Vb - Vbe ≈ Vb - 0.7V
 - I_LED = Ve / R3
 
-【\u8f93\u51fa\u683c\u5f0f】
-{{"passed": true/false, "reason": "\u7b80\u8981\u539f\u56e0（\u901a\u8fc7\u65f6\u5199'\u7535\u6d41\u5728\u5408\u683c\u8303\u56f4\u5185'）", "feedback": "\u4fee\u590d\u5efa\u8bae（\u901a\u8fc7\u65f6\u53ef\u5199'\u65e0\u9700\u8c03\u6574'）"}}"""
+【输出格式】
+{{"passed": true/false, "reason": "简要原因（通过时写'电流在合格范围内'）", "feedback": "修复建议（通过时可写'无需调整'）"}}"""
 
-        user_prompt = f"""【\u4eff\u771f\u6570\u636e】:
+        user_prompt = f"""【仿真数据】:
 {metrics_str}
 
-\u8bf7\u4e25\u683c\u6309\u7167\u5408\u683c\u8303\u56f4 [{acceptable_min:.1f}mA, {acceptable_max:.1f}mA] \u8fdb\u884c\u5224\u51b3："""
+请严格按照合格范围 [{acceptable_min:.1f}mA, {acceptable_max:.1f}mA] 进行判决："""
 
         return system_prompt, user_prompt
 
@@ -521,29 +521,29 @@ LED: {spice_led_uid}
         metrics: Dict[str, Any]
     ) -> Tuple[bool, str]:
         """
-        \u786c\u9608\u503c\u5224\u51b3（\u4e0d\u4f7f\u7528 LLM）
+        硬阈值判决（不使用 LLM）
 
-        \u7528\u4e8e G3 (No_Metric) \u6d88\u878d\u5b9e\u9a8c。
-        LED \u7535\u6d41\u5224\u65ad\u89c4\u5219：\u76ee\u6807\u503c\u7684 80% ~ 120% \u4e3a\u901a\u8fc7
+        用于 G3 (No_Metric) 消融实验。
+        LED 电流判断规则：目标值的 80% ~ 120% 为通过
         """
         target = self._target_current_ma
         if not target:
-            return True, "\u65e0\u6cd5\u786e\u5b9a\u76ee\u6807\u7535\u6d41，\u9ed8\u8ba4\u901a\u8fc7"
+            return True, "无法确定目标电流，默认通过"
 
-        # \u4ece metrics \u4e2d\u63d0\u53d6\u5b9e\u9645\u7535\u6d41
+        # 从 metrics 中提取实际电流
         actual_current = metrics.get('led_current_ma')
         if actual_current is None:
-            return False, "\u65e0\u6cd5\u4ece\u4eff\u771f\u6570\u636e\u4e2d\u63d0\u53d6 LED \u7535\u6d41"
+            return False, "无法从仿真数据中提取 LED 电流"
 
-        # \u786c\u9608\u503c\u5224\u65ad：85% ~ 115% (G3: \u6bd4 LLM judge \u66f4\u4e25\u683c)
+        # 硬阈值判断：85% ~ 115% (G3: 比 LLM judge 更严格)
         min_current = target * 0.85
         max_current = target * 1.15
 
         if min_current <= actual_current <= max_current:
-            return True, f"LED\u7535\u6d41 {actual_current:.1f}mA \u5728\u76ee\u6807\u8303\u56f4 {min_current:.1f}-{max_current:.1f}mA \u5185"
+            return True, f"LED电流 {actual_current:.1f}mA 在目标范围 {min_current:.1f}-{max_current:.1f}mA 内"
         else:
             if actual_current < min_current:
-                feedback = f"LED\u7535\u6d41 {actual_current:.1f}mA \u592a\u4f4e（\u76ee\u6807 {target:.1f}mA），\u9700\u8981\u51cf\u5c0f\u53d1\u5c04\u6781\u7535\u963b"
+                feedback = f"LED电流 {actual_current:.1f}mA 太低（目标 {target:.1f}mA），需要减小发射极电阻"
             else:
-                feedback = f"LED\u7535\u6d41 {actual_current:.1f}mA \u592a\u9ad8（\u76ee\u6807 {target:.1f}mA），\u9700\u8981\u589e\u5927\u53d1\u5c04\u6781\u7535\u963b"
+                feedback = f"LED电流 {actual_current:.1f}mA 太高（目标 {target:.1f}mA），需要增大发射极电阻"
             return False, feedback

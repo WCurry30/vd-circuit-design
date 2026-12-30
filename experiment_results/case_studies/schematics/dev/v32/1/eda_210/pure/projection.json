@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "LED:2": "VCC",
+    "LED:1": "N_LED_CATHODE",
+    "PASS_TRANSISTOR:3": "OUT",
+    "PASS_TRANSISTOR:2": "N_BASE",
+    "PASS_TRANSISTOR:1": "N_EMIT",
+    "FEEDBACK_TRANSISTOR:3": "N_BASE",
+    "FEEDBACK_TRANSISTOR:2": "N_EMIT",
+    "FEEDBACK_TRANSISTOR:1": "0",
+    "EMITTER_RESISTOR:1": "N_EMIT",
+    "EMITTER_RESISTOR:2": "0",
+    "BASE_RESISTOR:1": "VCC",
+    "BASE_RESISTOR:2": "N_BASE"
+  },
+  "devices": [
+    [
+      "D_LED",
+      [
+        "LED:2",
+        "LED:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q_PASS_TRANSISTOR",
+      [
+        "PASS_TRANSISTOR:3",
+        "PASS_TRANSISTOR:2",
+        "PASS_TRANSISTOR:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "Q_FEEDBACK_TRANSISTOR",
+      [
+        "FEEDBACK_TRANSISTOR:3",
+        "FEEDBACK_TRANSISTOR:2",
+        "FEEDBACK_TRANSISTOR:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_EMITTER_RESISTOR",
+      [
+        "EMITTER_RESISTOR:1",
+        "EMITTER_RESISTOR:2"
+      ],
+      "100"
+    ],
+    [
+      "R_BASE_RESISTOR",
+      [
+        "BASE_RESISTOR:1",
+        "BASE_RESISTOR:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "VLOAD",
+      "N_LED_CATHODE",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED",
+      "uid": "LED",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "LED:2": "VCC",
+        "LED:1": "N_LED_CATHODE"
+      }
+    },
+    {
+      "ref": "Q_PASS_TRANSISTOR",
+      "uid": "PASS_TRANSISTOR",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "PASS_TRANSISTOR:3": "OUT",
+        "PASS_TRANSISTOR:2": "N_BASE",
+        "PASS_TRANSISTOR:1": "N_EMIT"
+      }
+    },
+    {
+      "ref": "Q_FEEDBACK_TRANSISTOR",
+      "uid": "FEEDBACK_TRANSISTOR",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "FEEDBACK_TRANSISTOR:3": "N_BASE",
+        "FEEDBACK_TRANSISTOR:2": "N_EMIT",
+        "FEEDBACK_TRANSISTOR:1": "0"
+      }
+    },
+    {
+      "ref": "R_EMITTER_RESISTOR",
+      "uid": "EMITTER_RESISTOR",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "EMITTER_RESISTOR:1": "N_EMIT",
+        "EMITTER_RESISTOR:2": "0"
+      }
+    },
+    {
+      "ref": "R_BASE_RESISTOR",
+      "uid": "BASE_RESISTOR",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "BASE_RESISTOR:1": "VCC",
+        "BASE_RESISTOR:2": "N_BASE"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

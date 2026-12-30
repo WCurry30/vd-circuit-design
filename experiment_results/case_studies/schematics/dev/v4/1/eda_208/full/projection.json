@@ -1,0 +1,101 @@
+{
+  "nets": {
+    "R1:1": "VCC",
+    "R1:2": "BASE",
+    "D1:2": "0",
+    "D1:1": "BASE",
+    "Q1:3": "VCC",
+    "Q1:2": "BASE",
+    "Q1:1": "OUT"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "1K"
+    ],
+    [
+      "D1",
+      [
+        "D1:2",
+        "D1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:3",
+        "Q1:2",
+        "Q1:1"
+      ],
+      "2N2222"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "12V"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "VCC",
+        "R1:2": "BASE"
+      }
+    },
+    {
+      "ref": "D1",
+      "uid": "D1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D1:2": "0",
+        "D1:1": "BASE"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:3": "VCC",
+        "Q1:2": "BASE",
+        "Q1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "P2"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

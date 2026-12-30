@@ -1,0 +1,70 @@
+{
+  "nets": {
+    "PART1:1": "IN",
+    "PART1:2": "OUT",
+    "PART2:1": "OUT",
+    "PART2:2": "0"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "PART1:1",
+        "PART1:2"
+      ],
+      "1591.5"
+    ],
+    [
+      "C1",
+      [
+        "PART2:1",
+        "PART2:2"
+      ],
+      "0.1U"
+    ]
+  ],
+  "fixture": [
+    [
+      "V1",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "PART1",
+      "lib": "R",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "PART1:1": "IN",
+        "PART1:2": "OUT"
+      }
+    },
+    {
+      "ref": "C1",
+      "uid": "PART2",
+      "lib": "C",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "PART2:1": "OUT",
+        "PART2:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ]
+  }
+}

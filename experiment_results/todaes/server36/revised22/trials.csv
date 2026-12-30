@@ -1,0 +1,61 @@
+k,t,seed,measurement_checks,selection_failure,selected,expanded,accepted_cells,selected_active,expanded_active,accepted_active,instances,active_instances,generation,first,raw,effective,execution_feedback,circuit_feedback,prep_tokens,tokens
+1,eda_005,260910051,1,0,,,,0,0,0,0,0,1,1,1,1,0,0,622,3235
+1,eda_006,261220001,3,0,resistor_pair rc_branch,resistor_pair rc_branch resistor_pair rc_branch resistor_pair rc_branch,,0,0,0,6,0,3,0,0,0,0,2,628,9694
+1,eda_007,260910071,3,0,npn_stage,npn_stage npn_stage npn_stage,,1,1,0,3,3,3,0,0,0,0,2,627,9750
+1,eda_008,28111030,1,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback,,,1,0,0,0,0,2,0,1,1,1,0,640,6687
+1,eda_009,260910091,2,0,,,,0,0,0,0,0,2,0,1,1,0,1,619,6571
+1,eda_010,261220011,1,0,rc_branch voltage_follower,rc_branch voltage_follower,rc_branch voltage_follower,1,1,1,2,1,1,1,1,1,0,0,627,3154
+1,eda_016,261220021,3,0,,,,0,0,0,0,0,3,0,0,0,0,2,621,10477
+1,eda_024,261220031,0,0,resistor_pair rc_branch parallel_rc opamp_feedback,,,1,0,0,0,0,3,0,0,0,2,0,647,11309
+1,eda_027,28111080,1,0,resistor_pair rc_branch parallel_rc opamp_feedback,,,1,0,0,0,0,3,0,0,0,2,0,638,10024
+1,eda_037,28111090,3,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback nmos_stage,resistor_pair voltage_follower nmos_stage resistor_pair voltage_follower nmos_stage resistor_pair voltage_follower nmos_stage,,1,1,0,9,6,3,0,0,0,0,2,650,11378
+1,eda_201,28111100,2,0,opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,622,9017
+1,eda_202,261220041,2,0,,,,0,0,0,0,0,1,1,1,1,0,0,637,3740
+1,eda_203,261220051,1,0,resistor_pair rc_branch npn_stage,,,1,0,0,0,0,3,0,0,0,2,0,653,10739
+1,eda_204,28111130,3,0,resistor_pair rc_branch npn_stage,rc_branch npn_stage rc_branch npn_stage resistor_pair resistor_pair rc_branch rc_branch npn_stage rc_branch npn_stage resistor_pair resistor_pair rc_branch rc_branch npn_stage rc_branch npn_stage resistor_pair resistor_pair rc_branch,,1,1,0,21,6,3,0,0,0,0,2,650,11882
+1,eda_205,261220061,6,0,,,,0,0,0,0,0,3,0,0,0,0,2,624,13005
+1,eda_206,28111150,9,0,,,,0,0,0,0,0,3,0,0,0,0,2,638,14483
+1,eda_207,260912071,2,0,,,,0,0,0,0,0,1,1,1,1,0,0,627,3410
+1,eda_208,28111170,6,0,,,,0,0,0,0,0,3,0,1,1,0,2,634,10794
+1,eda_209,28111180,3,0,resistor_pair nmos_stage,resistor_pair nmos_stage resistor_pair nmos_stage resistor_pair nmos_stage,,1,1,0,6,3,3,0,0,0,0,2,638,10157
+1,eda_210,261220071,6,0,,,,0,0,0,0,0,3,0,0,0,0,2,632,13742
+2,eda_005,28112000,2,0,opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,627,8821
+2,eda_006,27104001,2,0,resistor_pair rc_branch,,,0,0,0,0,0,3,0,0,0,1,1,628,9992
+2,eda_007,28112020,2,0,npn_stage,npn_stage npn_stage,,1,1,0,2,2,3,0,0,0,1,1,627,9340
+2,eda_008,28112030,2,0,resistor_pair rc_branch parallel_rc opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,635,10011
+2,eda_009,28112040,0,0,rc_branch,,,0,0,0,0,0,3,0,0,0,2,0,623,9143
+2,eda_010,27104011,1,0,rc_branch voltage_follower,rc_branch voltage_follower,rc_branch voltage_follower,1,1,1,2,1,1,1,1,1,0,0,627,3113
+2,eda_016,27104021,2,0,,,,0,0,0,0,0,2,0,1,1,0,1,621,6271
+2,eda_024,27104031,0,0,resistor_pair rc_branch parallel_rc opamp_feedback,,,1,0,0,0,0,3,0,0,0,2,0,647,10276
+2,eda_027,28112080,2,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,644,10486
+2,eda_037,28112090,2,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback nmos_stage,,,1,0,0,0,0,3,0,1,1,1,1,650,11746
+2,eda_201,28112100,2,0,opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,622,9017
+2,eda_202,27104041,4,0,,,,0,0,0,0,0,2,0,1,1,0,1,637,7875
+2,eda_203,27104051,3,0,resistor_pair rc_branch npn_stage,resistor_pair rc_branch npn_stage rc_branch resistor_pair rc_branch npn_stage rc_branch resistor_pair rc_branch npn_stage rc_branch,,1,1,0,12,3,3,0,0,0,0,2,651,10597
+2,eda_204,28112130,0,0,resistor_pair rc_branch npn_stage,,,1,0,0,0,0,3,0,0,0,2,0,650,11563
+2,eda_205,27104061,2,0,,,,0,0,0,0,0,1,1,1,1,0,0,624,3654
+2,eda_206,28112150,9,0,,,,0,0,0,0,0,3,0,0,0,0,2,638,11750
+2,eda_207,28112160,4,0,,,,0,0,0,0,0,2,0,1,1,0,1,627,6669
+2,eda_208,28112170,4,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback npn_stage nmos_stage,,,1,0,0,0,0,2,0,1,1,0,1,666,7374
+2,eda_209,28112180,3,0,resistor_pair nmos_stage,resistor_pair nmos_stage resistor_pair nmos_stage resistor_pair nmos_stage,,1,1,0,6,3,3,0,0,0,0,2,637,10393
+2,eda_210,27104071,6,0,,,,0,0,0,0,0,3,0,1,1,0,2,632,14159
+3,eda_005,28113000,2,0,opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,627,8779
+3,eda_006,27105001,3,0,resistor_pair rc_branch,resistor_pair rc_branch resistor_pair rc_branch resistor_pair rc_branch,,0,0,0,6,0,3,0,0,0,0,2,627,9738
+3,eda_007,28113020,2,0,resistor_pair rc_branch npn_stage,,,1,0,0,0,0,3,0,0,0,1,1,635,10663
+3,eda_008,28113030,2,0,resistor_pair rc_branch opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,631,9915
+3,eda_009,28113040,1,0,,,,0,0,0,0,0,1,1,1,1,0,0,619,3135
+3,eda_010,27105011,1,0,rc_branch voltage_follower,rc_branch voltage_follower,rc_branch voltage_follower,1,1,1,2,1,1,1,1,1,0,0,628,3110
+3,eda_016,27105021,1,0,,,,0,0,0,0,0,1,1,1,1,0,0,621,3125
+3,eda_024,27105031,0,0,resistor_pair rc_branch parallel_rc opamp_feedback,,,1,0,0,0,0,3,0,0,0,2,0,647,10454
+3,eda_027,28113080,2,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,644,10399
+3,eda_037,28113090,2,0,resistor_pair rc_branch parallel_rc voltage_follower opamp_feedback nmos_stage,,,1,0,0,0,0,3,0,0,0,1,1,650,10800
+3,eda_201,28113100,2,0,opamp_feedback,,,1,0,0,0,0,3,0,0,0,1,1,622,8981
+3,eda_202,27105041,2,0,,,,0,0,0,0,0,1,1,1,1,0,0,637,3733
+3,eda_203,27105051,3,0,npn_stage,npn_stage npn_stage npn_stage,,1,1,0,3,3,3,0,0,0,0,2,643,9751
+3,eda_204,28113130,0,0,resistor_pair rc_branch npn_stage,,,1,0,0,0,0,3,0,0,0,2,0,650,13235
+3,eda_205,27105061,4,0,,,,0,0,0,0,0,2,0,1,1,0,1,624,8110
+3,eda_206,28113150,9,0,resistor_pair rc_branch voltage_follower,rc_branch rc_branch voltage_follower rc_branch rc_branch voltage_follower rc_branch rc_branch voltage_follower,,1,1,0,9,3,3,0,0,0,0,2,653,11216
+3,eda_207,28113160,2,0,,,,0,0,0,0,0,1,1,1,1,0,0,627,3548
+3,eda_208,28113170,4,0,resistor_pair npn_stage,,,1,0,0,0,0,2,0,1,1,0,1,643,6446
+3,eda_209,28113180,3,0,resistor_pair opamp_feedback nmos_stage,resistor_pair opamp_feedback nmos_stage resistor_pair opamp_feedback nmos_stage resistor_pair opamp_feedback nmos_stage,,1,1,0,9,6,3,0,0,0,0,2,642,11160
+3,eda_210,27105071,4,0,,,,0,0,0,0,0,2,0,1,1,0,1,632,7945

@@ -1,0 +1,11 @@
+pop,arm,n,first,raw,effective,filtered,planning,generation,tokens
+same_first,full,10,1,7,7,7,30,24,95919
+same_first,pure,10,1,5,5,4,24,25,87397
+same_first,feedback,10,5,8,8,8,0,17,71545
+same_first,reuse,10,3,5,5,5,10,23,82723
+same_first,equal_call,10,1,3,3,3,30,26,90820
+transfer_first,full,10,2,6,6,6,30,24,103736
+transfer_first,pure,10,0,1,1,0,24,24,96151
+transfer_first,feedback,10,5,8,8,8,0,18,68731
+transfer_first,reuse,10,3,6,6,6,10,22,92608
+transfer_first,equal_call,10,1,2,2,2,30,28,100774

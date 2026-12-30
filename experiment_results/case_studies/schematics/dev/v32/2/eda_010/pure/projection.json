@@ -1,0 +1,132 @@
+{
+  "nets": {
+    "R1:1": "IN",
+    "R1:2": "N1",
+    "C1:1": "N1",
+    "C1:2": "0",
+    "U1:3": "N1",
+    "U1:2": "OUT",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OUT",
+    "AUX4:1": "VCC",
+    "AUX4:2": "0"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "1.59K"
+    ],
+    [
+      "C1",
+      [
+        "C1:1",
+        "C1:2"
+      ],
+      "100N"
+    ],
+    [
+      "X1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "CDEC",
+      [
+        "AUX4:1",
+        "AUX4:2"
+      ],
+      "100N"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "V1",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "IN",
+        "R1:2": "N1"
+      }
+    },
+    {
+      "ref": "C1",
+      "uid": "C1",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C1:1": "N1",
+        "C1:2": "0"
+      }
+    },
+    {
+      "ref": "X1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "N1",
+        "U1:2": "OUT",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OUT"
+      }
+    },
+    {
+      "ref": "CDEC",
+      "uid": "AUX4",
+      "lib": "C",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX4:1": "VCC",
+        "AUX4:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "VCC"
+    ]
+  }
+}

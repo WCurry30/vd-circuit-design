@@ -1,0 +1,144 @@
+{
+  "nets": {
+    "RBIAS:1": "VCC",
+    "RBIAS:2": "ZREF",
+    "DREF:2": "0",
+    "DREF:1": "ZREF",
+    "QBUF:3": "VCC",
+    "QBUF:2": "ZREF",
+    "QBUF:1": "OUT",
+    "RLOAD_470:1": "OUT",
+    "RLOAD_470:2": "0",
+    "RLOAD_1K:1": "OUT",
+    "RLOAD_1K:2": "0"
+  },
+  "devices": [
+    [
+      "RBIAS",
+      [
+        "RBIAS:1",
+        "RBIAS:2"
+      ],
+      "220"
+    ],
+    [
+      "DREF",
+      [
+        "DREF:2",
+        "DREF:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "QBUF",
+      [
+        "QBUF:3",
+        "QBUF:2",
+        "QBUF:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "RLOAD_470",
+      [
+        "RLOAD_470:1",
+        "RLOAD_470:2"
+      ],
+      "470"
+    ],
+    [
+      "RLOAD_1K",
+      [
+        "RLOAD_1K:1",
+        "RLOAD_1K:2"
+      ],
+      "1E12"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "RBIAS",
+      "uid": "RBIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RBIAS:1": "VCC",
+        "RBIAS:2": "ZREF"
+      }
+    },
+    {
+      "ref": "DREF",
+      "uid": "DREF",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "DREF:2": "0",
+        "DREF:1": "ZREF"
+      }
+    },
+    {
+      "ref": "QBUF",
+      "uid": "QBUF",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "QBUF:3": "VCC",
+        "QBUF:2": "ZREF",
+        "QBUF:1": "OUT"
+      }
+    },
+    {
+      "ref": "RLOAD_470",
+      "uid": "RLOAD_470",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RLOAD_470:1": "OUT",
+        "RLOAD_470:2": "0"
+      }
+    },
+    {
+      "ref": "RLOAD_1K",
+      "uid": "RLOAD_1K",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RLOAD_1K:1": "OUT",
+        "RLOAD_1K:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

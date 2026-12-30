@@ -1,0 +1,4 @@
+comparator,n,both,only_new,only_prior,neither,net,delta_pp,tasks_higher,tasks_tied,tasks_lower
+full,60,21,2,25,12,-23,-38.3,1,7,12
+feedback,60,20,3,18,19,-15,-25.0,1,9,10
+reuse,60,18,5,12,25,-7,-11.7,5,9,6

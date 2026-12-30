@@ -1,0 +1,215 @@
+﻿task,control,conditions,passed,structure,numerical,ok,results,detail
+blind14_01,positive,3,True,True,True,True,"[-1.99985581, -2.99978371, -4.99963952]",
+blind14_01,value_error,3,False,True,False,True,"[-0.199996655, -0.299994982, -0.499991637]","condition 1: measured=-0.19999665, target=-2, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=-0.29999498, target=-3, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=-0.49999164, target=-5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-6 to 6 V, output (OUT)=0.00277229 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-6 to 6 V, output (OUT)=0.00277229 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-6 to 6 V, output (OUT)=0.00277229 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_01,wiring_error,3,False,False,False,True,"[0.0, -4.99963952, -4.99963952]","summer: required topology not found
+condition 1: measured=0, target=-2, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=-4.9996395, target=-3, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-6 to 6 V, output (OUT)=0.00972219 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-6 to 6 V, output (OUT)=0.00972219 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-6 to 6 V, output (OUT)=0.00972219 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_02,positive,3,True,True,True,True,"[-1.49976441, -3.99937177, -5.49913618]",
+blind14_02,value_error,3,False,True,False,True,"[-0.14999715, -0.399992399, -0.549989549]","condition 1: measured=-0.14999715, target=-1.5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=-0.3999924, target=-4, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=-0.54998955, target=-5.5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-9 to 9 V, output (OUT)=0.00287231 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-9 to 9 V, output (OUT)=0.00287231 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00200003 V, supplies=-9 to 9 V, output (OUT)=0.00287231 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_02,wiring_error,3,False,False,False,True,"[0.0, -5.49913618, -5.49913618]","summer: required topology not found
+condition 1: measured=0, target=-1.5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=-5.4991362, target=-4, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-9 to 9 V, output (OUT)=0.0107223 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-9 to 9 V, output (OUT)=0.0107223 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00199995 V, supplies=-9 to 9 V, output (OUT)=0.0107223 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_03,positive,2,True,True,True,True,"[4.00005809, 6.08588603e-05]",
+blind14_03,value_error,2,False,True,False,True,"[1.06005491, 6.08589407e-05]","condition 1: measured=1.0600549, target=4, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-6 to 6 V, output (P)=0.000861285 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-6 to 6 V, output (N)=0.000861286 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XC DC: positive input (Y)=0.000690436 V, negative input (Z)=0.00269049 V, supplies=-6 to 6 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_03,wiring_error,2,False,False,False,True,"[-0.000114441566, 6.08589219e-05]","instrumentation: required topology not found
+condition 1: measured=-0.00011444157, target=4, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-6 to 6 V, output (P)=0.000861285 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-6 to 6 V, output (N)=0.000861287 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XC DC: positive input (Y)=0.000690437 V, negative input (Z)=0.00269049 V, supplies=-6 to 6 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-6 to 6 V, output (P)=0.000861285 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-6 to 6 V, output (N)=0.000861287 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XC DC: positive input (Y)=0.000690437 V, negative input (Z)=0.00269049 V, supplies=-6 to 6 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_04,positive,2,True,True,True,True,"[6.99886732, 8.47994865e-05]",
+blind14_04,value_error,2,False,True,False,True,"[1.06004468, 8.48003167e-05]","condition 1: measured=1.0600447, target=7, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-9 to 9 V, output (P)=0.000861375 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-9 to 9 V, output (N)=0.000861376 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XC DC: positive input (Y)=0.000690466 V, negative input (Z)=0.00269052 V, supplies=-9 to 9 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_04,wiring_error,2,False,False,False,True,"[-0.00020286872, 8.48001804e-05]","instrumentation: required topology not found
+condition 1: measured=-0.00020286872, target=7, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-9 to 9 V, output (P)=0.000861374 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-9 to 9 V, output (N)=0.000861378 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 1: XC DC: positive input (Y)=0.000690468 V, negative input (Z)=0.00269052 V, supplies=-9 to 9 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XA DC: positive input (INP)=0 V, negative input (A)=0.00200005 V, supplies=-9 to 9 V, output (P)=0.000861374 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XB DC: positive input (INN)=0 V, negative input (B)=0.00200005 V, supplies=-9 to 9 V, output (N)=0.000861378 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: XC DC: positive input (Y)=0.000690468 V, negative input (Z)=0.00269052 V, supplies=-9 to 9 V, output (OUT)=0.0041401 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_05,positive,3,True,True,True,True,"[-1.00161176, 0.199007335, 1.99203364]",
+blind14_05,value_error,3,False,True,False,True,"[-0.198032382, 0.141420423, 0.199992357]","condition 1: measured=-0.19803238, target=-1, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.14142042, target=0.19900744, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.19999236, target=1.9900744, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00200004 V, supplies=-6 to 6 V, output (OUT)=0.00124087 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00200004 V, supplies=-6 to 6 V, output (OUT)=0.00124087 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00200004 V, supplies=-6 to 6 V, output (OUT)=0.00124087 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_05,wiring_error,3,False,False,False,True,"[None, None, None]","differentiator: required topology not found
+condition 1: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Trying gmin =   1.0000E-03 Warning: singular matrix:  check nodes a and a
+Warning: Further gmin increment
+Trying gmin =   5.6234E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   8.6596E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.6466E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9105E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9775E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9944E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9986E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9996E-03 Warning: singular matrix:  check nodes a and a
+Warning: Last gmin step failed
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Supplies reduced to   0.0000% Warning: singular matrix:  check nodes a and a
+Note: One successful source step
+Supplies reduced to   0.1000% Warning: singular matrix:  check nodes a and a
+Warning: source stepping failed
+Note: Transient op started
+AC operating point failed -
+condition 2: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Trying gmin =   1.0000E-03 Warning: singular matrix:  check nodes a and a
+Warning: Further gmin increment
+Trying gmin =   5.6234E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   8.6596E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.6466E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9105E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9775E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9944E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9986E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9996E-03 Warning: singular matrix:  check nodes a and a
+Warning: Last gmin step failed
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Supplies reduced to   0.0000% Warning: singular matrix:  check nodes a and a
+Note: One successful source step
+Supplies reduced to   0.1000% Warning: singular matrix:  check nodes a and a
+Warning: source stepping failed
+Note: Transient op started
+AC operating point failed -
+condition 3: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Sta"
+blind14_06,positive,3,True,True,True,True,"[-1.50953739, 0.298521732, 2.99602258]",
+blind14_06,value_error,3,False,True,False,True,"[-0.297102108, 0.212134398, 0.30003056]","condition 1: measured=-0.29710211, target=-1.5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.2121344, target=0.29851116, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.30003056, target=2.9851116, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X1 DC: positive input (0)=0 V, negative input (S)=0.00200005 V, supplies=-9 to 9 V, output (OUT)=0.000861375 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 2: X1 DC: positive input (0)=0 V, negative input (S)=0.00200005 V, supplies=-9 to 9 V, output (OUT)=0.000861375 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain.
+condition 3: X1 DC: positive input (0)=0 V, negative input (S)=0.00200005 V, supplies=-9 to 9 V, output (OUT)=0.000861375 V. Check input common-mode range and output headroom against these measured voltages; DC bias alone does not verify the AC reference impedance or closed-loop gain."
+blind14_06,wiring_error,3,False,False,False,True,"[None, None, None]","differentiator: required topology not found
+condition 1: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Trying gmin =   1.0000E-03 Warning: singular matrix:  check nodes a and a
+Warning: Further gmin increment
+Trying gmin =   5.6234E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   8.6596E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.6466E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9105E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9775E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9944E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9986E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9996E-03 Warning: singular matrix:  check nodes a and a
+Warning: Last gmin step failed
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Supplies reduced to   0.0000% Warning: singular matrix:  check nodes a and a
+Note: One successful source step
+Supplies reduced to   0.1000% Warning: singular matrix:  check nodes a and a
+Warning: source stepping failed
+Note: Transient op started
+AC operating point failed -
+condition 2: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Trying gmin =   1.0000E-03 Warning: singular matrix:  check nodes a and a
+Warning: Further gmin increment
+Trying gmin =   5.6234E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   8.6596E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.6466E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9105E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9775E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9944E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9986E-03 Warning: singular matrix:  check nodes a and a
+Trying gmin =   9.9996E-03 Warning: singular matrix:  check nodes a and a
+Warning: Last gmin step failed
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Supplies reduced to   0.0000% Warning: singular matrix:  check nodes a and a
+Note: One successful source step
+Supplies reduced to   0.1000% Warning: singular matrix:  check nodes a and a
+Warning: source stepping failed
+Note: Transient op started
+AC operating point failed -
+condition 3: ngspice return code 0; numeric trace was not produced
+Warning: singular matrix:  check nodes a and a
+Note: Starting dynamic gmin stepping
+Trying gmin =   1.0000E-12 Note: One successful gmin step
+Warning: Dynamic gmin stepping failed
+Note: Sta"
+blind14_07,positive,2,True,True,True,True,"[0.988822706, 0.98921484]","condition 1: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V.
+condition 2: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V."
+blind14_07,value_error,2,False,True,False,True,"[-2.07535579e-07, -1.34344921e-07]","condition 1: measured=-2.0753558e-07; required interval=[0.93, 1.01]
+condition 2: measured=-1.3434492e-07; required interval=[0.93, 1.01]
+condition 1: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V.
+condition 2: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V."
+blind14_07,wiring_error,2,False,False,True,True,"[0.998470477, 0.999938312]","common_collector: required topology not found
+condition 1: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V.
+condition 2: Q1 DC: Vc=9 V, Vb=4.26909 V, Ve=3.5908 V, Vce=5.4092 V."
+blind14_08,positive,2,True,True,True,True,"[0.993392008, 0.993404695]","condition 1: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V.
+condition 2: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V."
+blind14_08,value_error,2,False,True,False,True,"[-3.25348283e-07, 2.67775395e-06]","condition 1: measured=-3.2534828e-07; required interval=[0.93, 1.01]
+condition 2: measured=2.677754e-06; required interval=[0.93, 1.01]
+condition 1: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V.
+condition 2: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V."
+blind14_08,wiring_error,2,False,False,True,True,"[0.999955294, 0.999997827]","common_collector: required topology not found
+condition 1: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V.
+condition 2: Q1 DC: Vc=12 V, Vb=5.68885 V, Ve=5.00209 V, Vce=6.99791 V."
+blind14_09,positive,3,True,True,True,True,"[1.0, 0.316227766, 0.316227766]",
+blind14_09,value_error,3,False,True,False,True,"[6.53863487e-05, 0.0169951399, 0.00399473638]","condition 1: measured=6.5386349e-05, target=1, relative tolerance=0.05; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.01699514, target=0.31622777, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.0039947364, target=0.31622777, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)"
+blind14_09,wiring_error,3,False,False,False,True,"[0.2, 0.242535625, 0.707106781]","series_resonance: required topology not found
+condition 1: measured=0.2, target=1, relative tolerance=0.05; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.24253563, target=0.31622777, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.70710678, target=0.31622777, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)"
+blind14_10,positive,3,True,True,True,True,"[1.0, 0.164398987, 0.164398987]",
+blind14_10,value_error,3,False,True,False,True,"[5.19039745e-05, 0.0157709505, 0.00352607947]","condition 1: measured=5.1903974e-05, target=1, relative tolerance=0.05; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.01577095, target=0.16439899, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.0035260795, target=0.16439899, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)"
+blind14_10,wiring_error,3,False,False,False,True,"[0.0588235294, 0.124034735, 0.447213595]","series_resonance: required topology not found
+condition 1: measured=0.058823529, target=1, relative tolerance=0.05; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 2: measured=0.12403473, target=0.16439899, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 3: measured=0.4472136, target=0.16439899, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)"

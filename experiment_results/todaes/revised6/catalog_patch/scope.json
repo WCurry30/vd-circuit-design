@@ -1,0 +1,23 @@
+{
+  "medium": [
+    "eda_006",
+    "eda_010",
+    "eda_016",
+    "eda_024",
+    "eda_202",
+    "eda_203",
+    "eda_205",
+    "eda_210"
+  ],
+  "arms": [
+    "full",
+    "pure",
+    "feedback",
+    "reuse",
+    "equal_call"
+  ],
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "version": "6b",
+  "comparison": "Development only. Same R5 tasks, order, seeds and generation caps. One draw per arm. No held-out access. Stop per arm at first joint electrical pass. Separate export audit. Shared full preparation for no-feedback independent draws. Same diagnostics and calculator eligibility in feedback arms. No netlist rewrite. Compare effective successes and all-in price per success against Pure. No auto-scaling.",
+  "added": "Post hoc common catalog alias and detailed polarity conflict message. Replay every arm. Reuse only byte-equivalent JSON requests. New calls limited to prior binding failures, up to 18, no added opportunities. Preserve original trial separately."
+}

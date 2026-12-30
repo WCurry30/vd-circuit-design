@@ -1,15 +1,7 @@
-# Experiment entry points
+# Study records
 
-- `scripts/final_report.py`: offline validation and complete final statistics.
-- `scripts/verify.sh`: record validation and regression tests.
-- `../revision/development/verify_unified_gate.py`: 20 positive references and 20 negative fixtures through Ngspice.
-- `../revision/development/unified_runner.py`: selected audited generation implementation.
-- `pipeline_comparison/`: source for the separate historical component comparisons.
+The main comparison uses six backbones, 20 electrical tasks, three runs and seven methods. The 360 ablation trials use V4 Flash. The separate component study covers 50 requirements. The records for each study overlap where a plan was reused. The reply labels in `final/combined/records.jsonl.gz` join to `calls.csv` and `aux_calls.csv`.
 
-Full includes preparation, grounding, family prompts, cleanup and repair feedback. Four ablations remove one component each; Equal-call matches its paired Full call count without feedback. Sizing is disabled. The generation budget is three responses. Frozen settings and baseline adapter behavior are in `../experiment_results/final/protocols/`.
+The two held-out sets each have ten requirements. `final/paper_data/held_trials.csv` records the first trial of each method on each requirement. The new-topology replication includes those same 50 new-topology trials and two additional runs. The existing-topology set has one run. Together the two sets contain 200 distinct trial slots across 20 requirements, all on DeepSeek V4 Flash.
 
-Generation requires repeated URL/KEY/MODEL triplets in a private file passed via `--env`; `.env.example` illustrates the format. Model lookup keys are `deepseek-v4-flash`, `gpt-4o`, `Pro/deepseek-ai/DeepSeek-V3.2`, and `Qwen/Qwen3.6-35B-A3B`. Supply the expected response model explicitly. The component catalog is included at `../framework/chroma_db/`. Embedding models must be installed in the runtime.
-
-Exact frozen server runs reside at `nengge-out:/home/nengge/ZY/EDA_Document/EDA_Last_Framework_Repair_20260909/`. Use their snapshots for checkpoint recovery. Relocated source requires a new manifest; the original manifest's source checks stay active.
-
-See [implementation settings](IMPLEMENTATION.md) for sampling, scoring, seed assignment, and model identifiers.
+Run `python3 experiments/scripts/analyze_replication.py` to regenerate the four held-out summary CSVs from anonymized records. Run `python3 experiments/scripts/transfer_diagnostics.py` with Ngspice to regenerate the terminal decision audit and the separate supply-node spelling check. Neither command requests new generations.

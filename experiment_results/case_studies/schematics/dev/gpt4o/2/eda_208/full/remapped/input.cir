@@ -1,0 +1,7 @@
+* From KiCad XML plus external test fixture
+VDD VCC 0 DC 12
+RLOAD OUT 0 470
+D1 0 VZ 1N4733A
+R1 VCC VZ 680
+Q1 VCC VZ OUT 2N2222
+.end

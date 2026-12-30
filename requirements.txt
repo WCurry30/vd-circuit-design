@@ -4,7 +4,6 @@
 numpy==1.26.4
 openai==1.66.3
 PySpice==1.5
-sexpdata==1.0.2
 chromadb==1.5.9
 sentence-transformers==2.7.0
 torch==2.2.2+cpu

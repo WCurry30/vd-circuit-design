@@ -1,8 +1,8 @@
 """
-\u7a33\u538b\u4e8c\u6781\u7ba1\u5e76\u8054\u7a33\u538b\u7535\u8def\u4e13\u5bb6
+稳压二极管并联稳压电路专家
 
-\u4e13\u95e8\u5904\u7406 Zener Diode Shunt Regulator \u7535\u8def。
-\u6d89\u53ca\u65f6\u57df（Tran \u77ac\u6001\u5206\u6790），\u9a8c\u8bc1\u8f93\u51fa\u7535\u538b\u7a33\u5b9a\u6027\u548c\u7eb9\u6ce2\u6291\u5236\u80fd\u529b。
+专门处理 Zener Diode Shunt Regulator 电路。
+涉及时域（Tran 瞬态分析），验证输出电压稳定性和纹波抑制能力。
 """
 
 import re
@@ -11,7 +11,7 @@ from .base_expert import CircuitExpert
 
 
 class ZenerRegulatorExpert(CircuitExpert):
-    """\u7a33\u538b\u4e8c\u6781\u7ba1\u5e76\u8054\u7a33\u538b\u7535\u8def\u4e13\u5bb6"""
+    """稳压二极管并联稳压电路专家"""
 
     def __init__(self):
         super().__init__()
@@ -21,14 +21,14 @@ class ZenerRegulatorExpert(CircuitExpert):
     def set_targets(self, targets: Optional[Dict] = None):
         super().set_targets(targets)
         if targets and targets.get("metric") == "v_out_avg_v":
-            self._zener_voltage = targets.get("value")  # \u8986\u76d6\u6a21\u578b\u67e5\u627e\u503c
+            self._zener_voltage = targets.get("value")  # 覆盖模型查找值
 
     @property
     def circuit_type(self) -> str:
         return "zener_regulator"
 
     def get_circuit_description(self) -> str:
-        return "\u7a33\u538b\u4e8c\u6781\u7ba1\u5e76\u8054\u7a33\u538b\u7535\u8def"
+        return "稳压二极管并联稳压电路"
 
     def _parse_uid_model_map(self, uid_hint: str) -> Dict[str, str]:
         uid_model_map = {}
@@ -129,18 +129,18 @@ shows that they do not satisfy the original requirement."""
 
             if re.match(r'^\.control\s*$', line_stripped, re.IGNORECASE):
                 should_remove = True
-                skip_message = f"[\u63a7\u5236\u5757] {line_stripped}"
+                skip_message = f"[控制块] {line_stripped}"
             elif re.match(r'^\.endc\s*$', line_stripped, re.IGNORECASE):
                 should_remove = True
-                skip_message = f"[\u63a7\u5236\u5757] {line_stripped}"
+                skip_message = f"[控制块] {line_stripped}"
             elif re.match(r'^\.model\s+', line_stripped, re.IGNORECASE):
                 should_remove = True
-                skip_message = f"[\u6a21\u578b\u5b9a\u4e49] {line_stripped}"
+                skip_message = f"[模型定义] {line_stripped}"
             elif re.match(r'^\.subckt\s+', line_stripped, re.IGNORECASE):
                 should_remove = True
-                skip_message = f"[\u5b50\u7535\u8def] {line_stripped}"
-            # 🔧 \u4fee\u590d：\u5c06\u4fdd\u9669\u4e1d\u8f6c\u6362\u4e3a\u5c0f\u7535\u963b (SPICE \u4e0d\u652f\u6301 FUSE \u5143\u4ef6\u7c7b\u578b)
-            # \u5339\u914d: FUSE, F1, F2, F_FUSE, F_PROTECT \u7b49（F\u5f00\u5934，\u540e\u8ddf\u6570\u5b57\u6216\u4e0b\u5212\u7ebf\u6216\u5b57\u6bcd\u7684\u4fdd\u9669\u4e1d\u547d\u540d）
+                skip_message = f"[子电路] {line_stripped}"
+            # 🔧 修复：将保险丝转换为小电阻 (SPICE 不支持 FUSE 元件类型)
+            # 匹配: FUSE, F1, F2, F_FUSE, F_PROTECT 等（F开头，后跟数字或下划线或字母的保险丝命名）
             elif re.match(r'^F(USE|[0-9]+|_[A-Za-z0-9]+)\s+', line_stripped, re.IGNORECASE):
                 parts = line_stripped.split()
                 if len(parts) >= 3:
@@ -148,22 +148,22 @@ shows that they do not satisfy the original requirement."""
                     orig_name = parts[0]
                     node1, node2 = parts[1], parts[2]
                     replacement_line = f"R_{orig_name} {node1} {node2} 0.01"
-                    print(f"   [SPICE\u4fee\u590d] {orig_name} -> R_{orig_name} (0.01Ω \u7b49\u6548\u7535\u963b，SPICE\u4e0d\u652f\u6301FUSE)")
+                    print(f"   [SPICE修复] {orig_name} -> R_{orig_name} (0.01Ω 等效电阻，SPICE不支持FUSE)")
                 should_remove = True
 
             if should_remove:
                 removed_count += 1
                 if skip_message:
-                    print(f"   [\u81ea\u52a8\u6e05\u6d17] {skip_message}")
+                    print(f"   [自动清洗] {skip_message}")
             else:
                 cleaned_lines.append(line)
 
-            # \u6dfb\u52a0\u66ff\u6362\u884c（\u5728\u79fb\u9664\u539f\u884c\u540e）
+            # 添加替换行（在移除原行后）
             if replacement_line:
                 cleaned_lines.append(replacement_line)
 
         if removed_count > 0:
-            print(f"   \u8b66\u544a：LLM \u751f\u6210\u4e86 {removed_count} \u4e2a\u9519\u8bef\u884c，\u5df2\u81ea\u52a8\u79fb\u9664")
+            print(f"   警告：LLM 生成了 {removed_count} 个错误行，已自动移除")
 
         return '\n'.join(cleaned_lines)
 
@@ -173,7 +173,7 @@ shows that they do not satisfy the original requirement."""
             'tran_time': '100m',
             'time_step': '100u',
             'output_node': 'OUT',
-            'description': '\u5e76\u8054\u7a33\u538b\u7535\u8def\u77ac\u6001\u5206\u6790'
+            'description': '并联稳压电路瞬态分析'
         }
 
     def parse_simulation_data(
@@ -183,7 +183,7 @@ shows that they do not satisfy the original requirement."""
         config: Dict[str, Any]
     ) -> Dict[str, Any]:
         if not x_data or not y_data:
-            return {'status': 'no_data', 'error': '\u4eff\u771f\u6570\u636e\u4e3a\u7a7a'}
+            return {'status': 'no_data', 'error': '仿真数据为空'}
 
         results = {}
 
@@ -194,7 +194,7 @@ shows that they do not satisfy the original requirement."""
 
         if not steady_y:
             results['status'] = 'sim_error'
-            print(f"   ⚠️ \u7a33\u6001\u6570\u636e\u4e3a\u7a7a！")
+            print(f"   ⚠️ 稳态数据为空！")
             return results
 
         v_max = max(steady_y)
@@ -214,9 +214,9 @@ shows that they do not satisfy the original requirement."""
             results['ripple_percent'] = 100.0
 
         results['status'] = 'ok'
-        print(f"   [\u7535\u538b\u5206\u6790] \u5e73\u5747\u8f93\u51fa: {v_avg:.2f}V, \u7eb9\u6ce2: {v_ripple:.3f}V ({results['ripple_percent']:.1f}%)")
+        print(f"   [电压分析] 平均输出: {v_avg:.2f}V, 纹波: {v_ripple:.3f}V ({results['ripple_percent']:.1f}%)")
 
-        # \u8f93\u51fa\u7535\u538b\u504f\u79bb\u5ea6\u767e\u5206\u6bd4
+        # 输出电压偏离度百分比
         if self._zener_voltage and v_avg > 0:
             results['voltage_error_percent'] = abs(v_avg - self._zener_voltage) / self._zener_voltage * 100
 
@@ -228,34 +228,34 @@ shows that they do not satisfy the original requirement."""
         metrics_str: str
     ) -> Tuple[str, str]:
 
-        # \u4f7f\u7528\u5b9e\u4f8b\u4e2d\u4fdd\u5b58\u7684\u7a33\u538b\u503c
+        # 使用实例中保存的稳压值
         zv = self._zener_voltage
-        # \u8ba1\u7b97\u5bb9\u5dee\u8303\u56f4 (±10%)
+        # 计算容差范围 (±10%)
         min_v = zv * 0.9
         max_v = zv * 1.1
 
-        system_prompt = f"""\u4f60\u662f\u4e00\u4e2aSPICE\u4eff\u771f\u88c1\u5224\u5b98。
+        system_prompt = f"""你是一个SPICE仿真裁判官。
 
-【\u5224\u51b3\u51c6\u5219】
-1. \u8f93\u51fa\u7535\u538b\u5e94\u5728\u7a33\u538b\u503c\u9644\u8fd1（\u5f53\u524d\u7a33\u538b\u7ba1 {self._zener_model} \u6807\u79f0\u503c = {zv}V，\u5141\u8bb8\u8bef\u5dee ±10%）
-   - \u5408\u683c\u8303\u56f4：{min_v:.2f}V ~ {max_v:.2f}V
-   - \u5224\u5b9a\u89c4\u5219：\u53ea\u8981 v_out_avg \u5728 {min_v:.2f}~{max_v:.2f}V \u8303\u56f4\u5185\u5c31\u901a\u8fc7，\u65e0\u8bba\u9ad8\u4e8e\u8fd8\u662f\u4f4e\u4e8e\u76ee\u6807\u503c！
-2. \u8f93\u51fa\u7535\u538b\u63a5\u8fd10V\u62160.7V = \u7a33\u538b\u4e8c\u6781\u7ba1\u6781\u6027\u9519\u8bef\u6216\u7535\u8def\u62d3\u6251\u9519\u8bef
-3. \u7eb9\u6ce2\u5e94\u5c0f\u4e8e\u8f93\u51fa\u7535\u538b\u76845%
+【判决准则】
+1. 输出电压应在稳压值附近（当前稳压管 {self._zener_model} 标称值 = {zv}V，允许误差 ±10%）
+   - 合格范围：{min_v:.2f}V ~ {max_v:.2f}V
+   - 判定规则：只要 v_out_avg 在 {min_v:.2f}~{max_v:.2f}V 范围内就通过，无论高于还是低于目标值！
+2. 输出电压接近0V或0.7V = 稳压二极管极性错误或电路拓扑错误
+3. 纹波应小于输出电压的5%
 
-【\u5e38\u89c1\u95ee\u9898\u8bca\u65ad】
-- \u8f93\u51fa\u7535\u538b\u504f\u4f4e\u4f46\u7a33\u538b\u7ba1\u4e24\u7aef\u7535\u538b\u6b63\u5e38 → \u7a33\u538b\u7ba1\u6ca1\u76f4\u63a5\u63a5\u5728OUT\u8282\u70b9，\u88ab\u5206\u538b\u4e86
-- \u8f93\u51fa\u7535\u538b\u7ea60.7V → \u7a33\u538b\u7ba1\u6b63\u5411\u504f\u7f6e（\u6781\u6027\u63a5\u53cd）
-- \u8f93\u51fa\u7535\u538b\u4e3a0V → \u7a33\u538b\u7ba1\u6216\u7535\u963b\u672a\u6b63\u786e\u8fde\u63a5
+【常见问题诊断】
+- 输出电压偏低但稳压管两端电压正常 → 稳压管没直接接在OUT节点，被分压了
+- 输出电压约0.7V → 稳压管正向偏置（极性接反）
+- 输出电压为0V → 稳压管或电阻未正确连接
 
-【\u8f93\u51fa\u683c\u5f0f】
+【输出格式】
 {{
-  "passed": true\u6216false,
-  "reason": "\u5224\u51b3\u539f\u56e0",
-  "feedback": "\u5177\u4f53\u4fee\u590d\u5efa\u8bae（\u5fc5\u987b\u660e\u786e\u6307\u51fa\u5982\u4f55\u4fee\u6539SPICE\u4ee3\u7801）"
+  "passed": true或false,
+  "reason": "判决原因",
+  "feedback": "具体修复建议（必须明确指出如何修改SPICE代码）"
 }}"""
 
-        user_prompt = f"【\u8bbe\u8ba1\u9700\u6c42】:\n{requirement}\n\n【\u4eff\u771f\u6570\u636e】:\n{metrics_str}\n\n\u8bf7\u5224\u51b3："
+        user_prompt = f"【设计需求】:\n{requirement}\n\n【仿真数据】:\n{metrics_str}\n\n请判决："
 
         return system_prompt, user_prompt
 
@@ -265,29 +265,29 @@ shows that they do not satisfy the original requirement."""
         metrics: Dict[str, Any]
     ) -> Tuple[bool, str]:
         """
-        \u786c\u9608\u503c\u5224\u51b3（\u4e0d\u4f7f\u7528 LLM）
+        硬阈值判决（不使用 LLM）
 
-        \u7528\u4e8e G3 (No_Metric) \u6d88\u878d\u5b9e\u9a8c。
-        \u7a33\u538b\u8f93\u51fa\u5224\u65ad\u89c4\u5219：\u76ee\u6807\u503c\u7684 90% ~ 110% \u4e3a\u901a\u8fc7
+        用于 G3 (No_Metric) 消融实验。
+        稳压输出判断规则：目标值的 90% ~ 110% 为通过
         """
         zv = self._zener_voltage
         if not zv:
-            return True, "\u65e0\u6cd5\u786e\u5b9a\u7a33\u538b\u76ee\u6807\u503c，\u9ed8\u8ba4\u901a\u8fc7"
+            return True, "无法确定稳压目标值，默认通过"
 
-        # \u4ece metrics \u4e2d\u63d0\u53d6\u5b9e\u9645\u8f93\u51fa\u7535\u538b
+        # 从 metrics 中提取实际输出电压
         actual_voltage = metrics.get('v_out_avg_v')
         if actual_voltage is None:
-            return False, "\u65e0\u6cd5\u4ece\u4eff\u771f\u6570\u636e\u4e2d\u63d0\u53d6\u8f93\u51fa\u7535\u538b"
+            return False, "无法从仿真数据中提取输出电压"
 
-        # \u786c\u9608\u503c\u5224\u65ad：95% ~ 105% (G3: \u6bd4 LLM judge \u66f4\u4e25\u683c)
+        # 硬阈值判断：95% ~ 105% (G3: 比 LLM judge 更严格)
         min_v = zv * 0.95
         max_v = zv * 1.05
 
         if min_v <= actual_voltage <= max_v:
-            return True, f"\u8f93\u51fa\u7535\u538b {actual_voltage:.2f}V \u5728\u76ee\u6807\u8303\u56f4 {min_v:.2f}-{max_v:.2f}V \u5185"
+            return True, f"输出电压 {actual_voltage:.2f}V 在目标范围 {min_v:.2f}-{max_v:.2f}V 内"
         else:
             if actual_voltage < min_v:
-                feedback = f"\u8f93\u51fa\u7535\u538b {actual_voltage:.2f}V \u592a\u4f4e（\u76ee\u6807 {zv:.2f}V），\u53ef\u80fd\u662f\u7a33\u538b\u7ba1\u6781\u6027\u63a5\u53cd\u6216\u672a\u6b63\u786e\u8fde\u63a5"
+                feedback = f"输出电压 {actual_voltage:.2f}V 太低（目标 {zv:.2f}V），可能是稳压管极性接反或未正确连接"
             else:
-                feedback = f"\u8f93\u51fa\u7535\u538b {actual_voltage:.2f}V \u592a\u9ad8（\u76ee\u6807 {zv:.2f}V），\u53ef\u80fd\u662f\u8d1f\u8f7d\u592a\u8f7b\u6216\u7a33\u538b\u7ba1\u578b\u53f7\u4e0d\u5339\u914d"
+                feedback = f"输出电压 {actual_voltage:.2f}V 太高（目标 {zv:.2f}V），可能是负载太轻或稳压管型号不匹配"
             return False, feedback

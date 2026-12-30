@@ -1,0 +1,102 @@
+{
+  "nets": {
+    "R_ZENER_BIAS:1": "VCC",
+    "R_ZENER_BIAS:2": "ZNODE",
+    "D_ZENER:2": "0",
+    "D_ZENER:1": "ZNODE",
+    "Q_NPN:3": "VCC",
+    "Q_NPN:2": "ZNODE",
+    "Q_NPN:1": "OUT"
+  },
+  "devices": [
+    [
+      "R_ZENER_BIAS",
+      [
+        "R_ZENER_BIAS:1",
+        "R_ZENER_BIAS:2"
+      ],
+      "1.8K"
+    ],
+    [
+      "D_ZENER",
+      [
+        "D_ZENER:2",
+        "D_ZENER:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q_NPN",
+      [
+        "Q_NPN:3",
+        "Q_NPN:2",
+        "Q_NPN:1"
+      ],
+      "2N2222"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_ZENER_BIAS",
+      "uid": "R_ZENER_BIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_ZENER_BIAS:1": "VCC",
+        "R_ZENER_BIAS:2": "ZNODE"
+      }
+    },
+    {
+      "ref": "D_ZENER",
+      "uid": "D_ZENER",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D_ZENER:2": "0",
+        "D_ZENER:1": "ZNODE"
+      }
+    },
+    {
+      "ref": "Q_NPN",
+      "uid": "Q_NPN",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_NPN:3": "VCC",
+        "Q_NPN:2": "ZNODE",
+        "Q_NPN:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

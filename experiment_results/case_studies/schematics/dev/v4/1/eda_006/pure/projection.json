@@ -1,0 +1,170 @@
+{
+  "nets": {
+    "PART3:1": "IN",
+    "PART3:2": "IN_P",
+    "AUX2:1": "IN_P",
+    "AUX2:2": "0",
+    "PART2:1": "OUT",
+    "PART2:2": "NEG",
+    "PART2_2:1": "NEG",
+    "PART2_2:2": "0",
+    "PART1:3": "IN_P",
+    "PART1:2": "NEG",
+    "PART1:8": "VCC",
+    "PART1:4": "VEE",
+    "PART1:1": "OUT"
+  },
+  "devices": [
+    [
+      "C_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_BIAS",
+      [
+        "AUX2:1",
+        "AUX2:2"
+      ],
+      "1MEG"
+    ],
+    [
+      "R_PART2",
+      [
+        "PART2:1",
+        "PART2:2"
+      ],
+      "100K"
+    ],
+    [
+      "R_PART2_2",
+      [
+        "PART2_2:1",
+        "PART2_2:2"
+      ],
+      "10K"
+    ],
+    [
+      "X_PART1",
+      [
+        "PART1:3",
+        "PART1:2",
+        "PART1:8",
+        "PART1:4",
+        "PART1:1"
+      ],
+      "LM2904"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "15"
+    ],
+    [
+      "VEE",
+      "VEE",
+      "0",
+      "DC",
+      "-15"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "10K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "C_PART3",
+      "uid": "PART3",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "IN",
+        "PART3:2": "IN_P"
+      }
+    },
+    {
+      "ref": "R_BIAS",
+      "uid": "AUX2",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX2:1": "IN_P",
+        "AUX2:2": "0"
+      }
+    },
+    {
+      "ref": "R_PART2",
+      "uid": "PART2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2:1": "OUT",
+        "PART2:2": "NEG"
+      }
+    },
+    {
+      "ref": "R_PART2_2",
+      "uid": "PART2_2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART2_2:1": "NEG",
+        "PART2_2:2": "0"
+      }
+    },
+    {
+      "ref": "X_PART1",
+      "uid": "PART1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART1:3": "IN_P",
+        "PART1:2": "NEG",
+        "PART1:8": "VCC",
+        "PART1:4": "VEE",
+        "PART1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC",
+    "VEE": "VEE"
+  },
+  "rail_sources": {
+    "VEE": [
+      "PART6"
+    ],
+    "GND": [
+      "PART7"
+    ],
+    "VCC": [
+      "PART5"
+    ]
+  }
+}

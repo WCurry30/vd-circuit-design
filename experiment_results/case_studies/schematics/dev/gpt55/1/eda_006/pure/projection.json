@@ -1,0 +1,154 @@
+{
+  "nets": {
+    "CIN:1": "IN",
+    "CIN:2": "NPLUS",
+    "RBIAS:1": "NPLUS",
+    "RBIAS:2": "0",
+    "U1:3": "NPLUS",
+    "U1:2": "NMINUS",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OUT",
+    "RF:1": "OUT",
+    "RF:2": "NMINUS",
+    "RG:1": "NMINUS",
+    "RG:2": "0"
+  },
+  "devices": [
+    [
+      "CIN",
+      [
+        "CIN:1",
+        "CIN:2"
+      ],
+      "10U"
+    ],
+    [
+      "RBIAS",
+      [
+        "RBIAS:1",
+        "RBIAS:2"
+      ],
+      "1MEG"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "RF",
+      [
+        "RF:1",
+        "RF:2"
+      ],
+      "100K"
+    ],
+    [
+      "RG",
+      [
+        "RG:1",
+        "RG:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "CIN",
+      "uid": "CIN",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "CIN:1": "IN",
+        "CIN:2": "NPLUS"
+      }
+    },
+    {
+      "ref": "RBIAS",
+      "uid": "RBIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RBIAS:1": "NPLUS",
+        "RBIAS:2": "0"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "NPLUS",
+        "U1:2": "NMINUS",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OUT"
+      }
+    },
+    {
+      "ref": "RF",
+      "uid": "RF",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RF:1": "OUT",
+        "RF:2": "NMINUS"
+      }
+    },
+    {
+      "ref": "RG",
+      "uid": "RG",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RG:1": "NMINUS",
+        "RG:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PWRGND1",
+      "PWRGND2"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+trial_id,model,generations,effective,status,selected,unselected_helper,wrong_count,extra_circuit
+dev/v4/1/eda_005/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/1/eda_006/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/1/eda_007/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/1/eda_008/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/1/eda_009/reuse,v4,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/v4/1/eda_010/reuse,v4,3,0,helper signature,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",1,0,0
+dev/v4/1/eda_016/reuse,v4,3,0,deck failed,[],0,0,0
+dev/v4/1/eda_024/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/1/eda_027/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v4/1/eda_037/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/1/eda_201/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/1/eda_202/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/1/eda_203/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/1/eda_204/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/1/eda_205/reuse,v4,3,1,accepted,[],0,0,0
+dev/v4/1/eda_206/reuse,v4,3,0,other generation failure,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/1/eda_207/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/1/eda_208/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/1/eda_209/reuse,v4,3,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v4/1/eda_210/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/2/eda_005/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/2/eda_006/reuse,v4,3,0,deck failed,[],0,0,0
+dev/v4/2/eda_007/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/2/eda_008/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/2/eda_009/reuse,v4,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/v4/2/eda_010/reuse,v4,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/v4/2/eda_016/reuse,v4,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/v4/2/eda_024/reuse,v4,3,0,other generation failure,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/2/eda_027/reuse,v4,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/v4/2/eda_037/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/2/eda_201/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/2/eda_202/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/2/eda_203/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/2/eda_204/reuse,v4,3,0,deck failed,[],0,0,0
+dev/v4/2/eda_205/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/2/eda_206/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/2/eda_207/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/2/eda_208/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/2/eda_209/reuse,v4,3,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v4/2/eda_210/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_005/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_006/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/3/eda_007/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/3/eda_008/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/3/eda_009/reuse,v4,2,1,accepted,"[""rc_branch""]",0,0,0
+dev/v4/3/eda_010/reuse,v4,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/v4/3/eda_016/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/3/eda_024/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v4/3/eda_027/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v4/3/eda_037/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/3/eda_201/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_202/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_203/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/3/eda_204/reuse,v4,3,0,deck failed,[],0,0,0
+dev/v4/3/eda_205/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_206/reuse,v4,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/v4/3/eda_207/reuse,v4,1,1,accepted,[],0,0,0
+dev/v4/3/eda_208/reuse,v4,3,1,accepted,[],0,0,0
+dev/v4/3/eda_209/reuse,v4,2,1,accepted,[],0,0,0
+dev/v4/3/eda_210/reuse,v4,1,1,accepted,[],0,0,0
+dev/v32/1/eda_005/reuse,v32,2,1,accepted,[],0,0,0
+dev/v32/1/eda_006/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_007/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_009/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_010/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_016/reuse,v32,2,1,accepted,[],0,0,0
+dev/v32/1/eda_024/reuse,v32,3,0,deck failed,[],0,0,0
+dev/v32/1/eda_027/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v32/1/eda_037/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_201/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_202/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/v32/1/eda_203/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_204/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_205/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/1/eda_206/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_208/reuse,v32,3,1,accepted,[],0,0,0
+dev/v32/1/eda_209/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/1/eda_210/reuse,v32,1,1,accepted,[],0,0,0
+dev/v32/2/eda_005/reuse,v32,3,1,accepted,[],0,0,0
+dev/v32/2/eda_006/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_007/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_010/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_016/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_024/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_027/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_037/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_201/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_203/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_204/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_205/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_207/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_208/reuse,v32,3,1,accepted,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_209/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/2/eda_210/reuse,v32,2,1,accepted,[],0,0,0
+dev/v32/3/eda_005/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_006/reuse,v32,1,1,accepted,[],0,0,0
+dev/v32/3/eda_007/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_008/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_009/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_010/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_016/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_024/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_027/reuse,v32,3,0,deck failed,[],0,0,0
+dev/v32/3/eda_037/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_201/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_202/reuse,v32,3,0,deck failed,[],0,0,0
+dev/v32/3/eda_203/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_204/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_205/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_206/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_208/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_209/reuse,v32,0,0,cell selection failed,[],0,0,0
+dev/v32/3/eda_210/reuse,v32,3,1,accepted,[],0,0,0
+dev/qwen38/1/eda_005/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/1/eda_006/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/1/eda_008/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/1/eda_009/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/1/eda_010/reuse,qwen38,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen38/1/eda_016/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/1/eda_024/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/1/eda_037/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/1/eda_201/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/1/eda_202/reuse,qwen38,3,0,helper signature,"[""resistor_pair""]",0,1,0
+dev/qwen38/1/eda_207/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/1/eda_208/reuse,qwen38,3,0,other generation failure,[],0,0,0
+dev/qwen38/1/eda_209/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/1/eda_210/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/2/eda_005/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/2/eda_008/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/2/eda_009/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/2/eda_016/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/2/eda_037/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/2/eda_201/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/2/eda_202/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/2/eda_207/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/2/eda_208/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/2/eda_210/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/3/eda_005/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/3/eda_008/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/3/eda_009/reuse,qwen38,2,1,accepted,[],0,0,0
+dev/qwen38/3/eda_010/reuse,qwen38,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/qwen38/3/eda_016/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/3/eda_037/reuse,qwen38,3,0,other generation failure,[],0,0,0
+dev/qwen38/3/eda_201/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/3/eda_202/reuse,qwen38,3,1,accepted,[],0,0,0
+dev/qwen38/3/eda_204/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/qwen38/3/eda_206/reuse,qwen38,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen38/3/eda_207/reuse,qwen38,1,1,accepted,[],0,0,0
+dev/qwen38/3/eda_208/reuse,qwen38,3,0,other generation failure,[],0,0,0
+dev/qwen38/3/eda_209/reuse,qwen38,3,0,other generation failure,[],0,0,0
+dev/qwen38/3/eda_210/reuse,qwen38,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_005/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_006/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_007/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_008/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_009/reuse,gpt4o,1,1,accepted,[],0,0,0
+dev/gpt4o/1/eda_010/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_016/reuse,gpt4o,3,1,accepted,[],0,0,0
+dev/gpt4o/1/eda_024/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_027/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_037/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_201/reuse,gpt4o,2,1,accepted,[],0,0,0
+dev/gpt4o/1/eda_202/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_203/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_204/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_205/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_206/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_207/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_208/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_209/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/1/eda_210/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_005/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_006/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_007/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_008/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_009/reuse,gpt4o,1,1,accepted,[],0,0,0
+dev/gpt4o/2/eda_010/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_016/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_024/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_027/reuse,gpt4o,2,1,accepted,[],0,0,0
+dev/gpt4o/2/eda_037/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_201/reuse,gpt4o,1,1,accepted,[],0,0,0
+dev/gpt4o/2/eda_202/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_203/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_204/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_205/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_206/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_207/reuse,gpt4o,3,0,other generation failure,[],0,0,0
+dev/gpt4o/2/eda_208/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_209/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/2/eda_210/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_005/reuse,gpt4o,1,1,accepted,[],0,0,0
+dev/gpt4o/3/eda_006/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_007/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_008/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_009/reuse,gpt4o,1,1,accepted,[],0,0,0
+dev/gpt4o/3/eda_010/reuse,gpt4o,3,1,accepted,[],0,0,0
+dev/gpt4o/3/eda_016/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_024/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_027/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_037/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_201/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_202/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_203/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_204/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_205/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_206/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_207/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_208/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_209/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt4o/3/eda_210/reuse,gpt4o,3,0,deck failed,[],0,0,0
+dev/gpt55/1/eda_005/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_006/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_007/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_008/reuse,gpt55,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/gpt55/1/eda_009/reuse,gpt55,2,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/1/eda_010/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/1/eda_016/reuse,gpt55,1,1,accepted,"[""parallel_rc""]",0,0,0
+dev/gpt55/1/eda_024/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/1/eda_027/reuse,gpt55,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/gpt55/1/eda_037/reuse,gpt55,1,1,accepted,"[""parallel_rc""]",0,0,0
+dev/gpt55/1/eda_201/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_202/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_203/reuse,gpt55,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/1/eda_204/reuse,gpt55,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/1/eda_205/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/1/eda_206/reuse,gpt55,3,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_207/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/1/eda_208/reuse,gpt55,1,1,accepted,[],0,0,0
+dev/gpt55/1/eda_209/reuse,gpt55,1,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/gpt55/1/eda_210/reuse,gpt55,1,1,accepted,[],0,0,0
+dev/gpt55/2/eda_005/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_006/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_007/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_008/reuse,gpt55,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/gpt55/2/eda_009/reuse,gpt55,2,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/2/eda_010/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/2/eda_016/reuse,gpt55,1,1,accepted,"[""parallel_rc""]",0,0,0
+dev/gpt55/2/eda_024/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/2/eda_027/reuse,gpt55,2,1,accepted,"[""rc_branch"", ""parallel_rc""]",0,0,0
+dev/gpt55/2/eda_037/reuse,gpt55,1,1,accepted,"[""parallel_rc""]",0,0,0
+dev/gpt55/2/eda_201/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_202/reuse,gpt55,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_203/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/2/eda_204/reuse,gpt55,1,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/2/eda_205/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/2/eda_206/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_207/reuse,gpt55,1,1,accepted,[],0,0,0
+dev/gpt55/2/eda_208/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/2/eda_209/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/gpt55/2/eda_210/reuse,gpt55,1,1,accepted,[],0,0,0
+dev/gpt55/3/eda_005/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_006/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_007/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_008/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/3/eda_009/reuse,gpt55,2,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/3/eda_010/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/3/eda_016/reuse,gpt55,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/3/eda_024/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/3/eda_027/reuse,gpt55,3,1,accepted,"[""parallel_rc""]",0,0,0
+dev/gpt55/3/eda_037/reuse,gpt55,2,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/gpt55/3/eda_201/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_202/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_203/reuse,gpt55,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/3/eda_204/reuse,gpt55,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/gpt55/3/eda_205/reuse,gpt55,2,1,accepted,"[""rc_branch""]",0,0,0
+dev/gpt55/3/eda_206/reuse,gpt55,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_207/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_208/reuse,gpt55,1,1,accepted,"[""resistor_pair""]",0,0,0
+dev/gpt55/3/eda_209/reuse,gpt55,1,1,accepted,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/gpt55/3/eda_210/reuse,gpt55,1,1,accepted,[],0,0,0
+dev/v32/1/eda_008/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/1/eda_207/reuse,v32,3,1,accepted,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_008/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_009/reuse,v32,1,1,accepted,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_202/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/2/eda_206/reuse,v32,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/v32/3/eda_207/reuse,v32,2,1,accepted,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/1/eda_005/reuse,qwen36,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_006/reuse,qwen36,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_007/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/1/eda_008/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/1/eda_009/reuse,qwen36,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen36/1/eda_010/reuse,qwen36,3,0,helper signature,"[""rc_branch""]",1,1,1
+dev/qwen36/1/eda_016/reuse,qwen36,3,0,other generation failure,"[""rc_branch""]",0,0,0
+dev/qwen36/1/eda_024/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/1/eda_027/reuse,qwen36,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen36/1/eda_037/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/1/eda_201/reuse,qwen36,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_202/reuse,qwen36,3,0,helper signature,"[""resistor_pair""]",1,1,1
+dev/qwen36/1/eda_203/reuse,qwen36,2,1,accepted,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/1/eda_204/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/1/eda_205/reuse,qwen36,3,0,deck failed,"[""rc_branch"", ""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_206/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/1/eda_207/reuse,qwen36,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_208/reuse,qwen36,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen36/1/eda_209/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/1/eda_210/reuse,qwen36,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_005/reuse,qwen36,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_006/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_007/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/2/eda_008/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_009/reuse,qwen36,1,1,accepted,"[""rc_branch""]",0,0,0
+dev/qwen36/2/eda_010/reuse,qwen36,3,1,accepted,"[""rc_branch""]",0,0,0
+dev/qwen36/2/eda_016/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_024/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_027/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/2/eda_037/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/2/eda_201/reuse,qwen36,3,1,accepted,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_202/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_203/reuse,qwen36,3,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_204/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_205/reuse,qwen36,3,0,deck failed,"[""rc_branch"", ""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_206/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/2/eda_207/reuse,qwen36,3,0,helper signature,"[""resistor_pair""]",1,1,1
+dev/qwen36/2/eda_208/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/2/eda_209/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/2/eda_210/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_005/reuse,qwen36,3,1,accepted,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_006/reuse,qwen36,3,0,helper signature,"[""resistor_pair"", ""rc_branch""]",1,1,1
+dev/qwen36/3/eda_007/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/3/eda_008/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/3/eda_009/reuse,qwen36,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen36/3/eda_010/reuse,qwen36,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen36/3/eda_016/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_024/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/3/eda_027/reuse,qwen36,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen36/3/eda_037/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/3/eda_201/reuse,qwen36,2,1,accepted,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_202/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_203/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/3/eda_204/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen36/3/eda_205/reuse,qwen36,3,0,deck failed,"[""rc_branch"", ""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_206/reuse,qwen36,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen36/3/eda_207/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_208/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen36/3/eda_209/reuse,qwen36,3,0,other generation failure,"[""resistor_pair"", ""parallel_rc""]",0,0,0
+dev/qwen36/3/eda_210/reuse,qwen36,3,0,other generation failure,"[""resistor_pair""]",0,0,0
+dev/qwen38/1/eda_007/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/1/eda_027/reuse,qwen38,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/qwen38/1/eda_203/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/1/eda_204/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen38/1/eda_205/reuse,qwen38,3,0,other generation failure,"[""rc_branch""]",0,0,0
+dev/qwen38/1/eda_206/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/2/eda_006/reuse,qwen38,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen38/2/eda_007/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/2/eda_010/reuse,qwen38,3,1,accepted,"[""rc_branch""]",0,0,0
+dev/qwen38/2/eda_024/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/2/eda_027/reuse,qwen38,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/qwen38/2/eda_203/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen38/2/eda_204/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen38/2/eda_205/reuse,qwen38,3,0,deck failed,"[""rc_branch""]",0,0,0
+dev/qwen38/2/eda_206/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/2/eda_209/reuse,qwen38,2,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/3/eda_006/reuse,qwen38,3,0,deck failed,"[""resistor_pair""]",0,0,0
+dev/qwen38/3/eda_007/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch"", ""parallel_rc""]",0,0,0
+dev/qwen38/3/eda_024/reuse,qwen38,3,0,deck failed,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/3/eda_027/reuse,qwen38,3,0,deck failed,"[""parallel_rc""]",0,0,0
+dev/qwen38/3/eda_203/reuse,qwen38,3,1,accepted,"[""resistor_pair"", ""rc_branch""]",0,0,0
+dev/qwen38/3/eda_205/reuse,qwen38,3,0,deck failed,"[""rc_branch""]",0,0,0

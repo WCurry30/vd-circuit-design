@@ -1,0 +1,153 @@
+{
+  "nets": {
+    "RIN:1": "IN",
+    "RIN:2": "NMIN",
+    "RF:1": "NMIN",
+    "RF:2": "OUT",
+    "CF:1": "NMIN",
+    "CF:2": "OUT",
+    "U1:3": "0",
+    "U1:2": "NMIN",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OUT",
+    "CDEC:1": "VCC",
+    "CDEC:2": "0"
+  },
+  "devices": [
+    [
+      "RIN",
+      [
+        "RIN:1",
+        "RIN:2"
+      ],
+      "21.22K"
+    ],
+    [
+      "RF",
+      [
+        "RF:1",
+        "RF:2"
+      ],
+      "21.22K"
+    ],
+    [
+      "CF",
+      [
+        "CF:1",
+        "CF:2"
+      ],
+      "10N"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "CDEC",
+      [
+        "CDEC:1",
+        "CDEC:2"
+      ],
+      "100N"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "5"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "RIN",
+      "uid": "RIN",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RIN:1": "IN",
+        "RIN:2": "NMIN"
+      }
+    },
+    {
+      "ref": "RF",
+      "uid": "RF",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RF:1": "NMIN",
+        "RF:2": "OUT"
+      }
+    },
+    {
+      "ref": "CF",
+      "uid": "CF",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "CF:1": "NMIN",
+        "CF:2": "OUT"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "0",
+        "U1:2": "NMIN",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OUT"
+      }
+    },
+    {
+      "ref": "CDEC",
+      "uid": "CDEC",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "CDEC:1": "VCC",
+        "CDEC:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND1"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

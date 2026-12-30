@@ -1,0 +1,108 @@
+trial_id,n,stage,passed,measured,deck,detail
+dev/v4/1/eda_006/full,1,specification,0,0.999785668,"* Non-inverting amplifier, gain +11, AC-coupled input
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+VIN IN 0 DC 0 AC 1
+C1 IN NIN 10u
+R1 NOUT NIN 10k
+R2 NIN 0 1k
+X_U1 NIN NOUT VCC VEE NOUT LM2904
+RLOAD OUT 0 10k
+C2 NOUT OUT 10u
+.end","noninverting_feedback: required topology not found
+condition 1: measured=0.99978567, target=11, relative tolerance=0.2; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+X_U1 op-amp terminals: positive_input=NIN, negative_"
+dev/v4/1/eda_006/full,2,specification,0,0.999785668,"* Non-inverting amplifier, gain +11, AC-coupled input
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+VIN IN 0 DC 0 AC 1
+C1 IN NIN 10u
+R1 NOUT NIN 10k
+R2 NIN 0 1k
+X_U1 NIN NOUT VCC VEE NOUT LM2904
+RLOAD OUT 0 10k
+C2 NOUT OUT 10u
+.end","noninverting_feedback: required topology not found
+condition 1: measured=0.99978567, target=11, relative tolerance=0.2; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+X_U1 op-amp terminals: positive_input=NIN, negative_"
+dev/v4/1/eda_006/full,3,specification,0,0.999785668,"* Non-inverting amplifier, gain +11, AC-coupled input
+VCC VCC 0 DC 5
+VEE VEE 0 DC -5
+VIN IN 0 DC 0 AC 1
+C1 IN NIN 10u
+R1 NOUT NIN 10k
+R2 NIN 0 1k
+X_U1 NIN NOUT VCC VEE NOUT LM2904
+RLOAD OUT 0 10k
+C2 NOUT OUT 10u
+.end","noninverting_feedback: required topology not found
+condition 1: measured=0.99978567, target=11, relative tolerance=0.2; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+X_U1 op-amp terminals: positive_input=NIN, negative_"
+dev/v4/1/eda_007/full,1,specification,0,-2.58748077,"VCC VCC 0 DC 12
+VIN IN 0 DC 0 AC 1
+R1 VCC Q1B 100K
+R2 Q1B 0 22K
+RC VCC Q1C 4.7K
+RE Q1E 0 470
+C1 IN Q1B 10U
+C2 Q1C OUT 10U
+RLOAD OUT 0 10K
+Q1 Q1C Q1B Q1E 2N2222
+.AC DEC 10 100 1MEG
+.OP
+.END","condition 1: measured=-2.5874808, target=-10, relative tolerance=0.3; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: forward-active OP requires reliable Vc > Vb > Ve for every NPN.
+condition 1: Q1 DC: Vc=1."
+dev/v4/1/eda_007/full,2,,1,-9.95744916,"VCC VCC 0 DC 12
+VIN IN 0 DC 0 AC 1
+R1 VCC Q1B 78.075K
+R2 Q1B 0 8.117K
+RC VCC Q1C 4.7K
+RE Q1E 0 299.563
+C1 IN Q1B 10U
+C2 Q1C OUT 10U
+RLOAD OUT 0 10K
+Q1 Q1C Q1B Q1E 2N2222
+.AC DEC 10 100 1MEG
+.OP
+.END","condition 1: Q1 DC: Vc=5.56541 V, Vb=1.06597 V, Ve=0.412733 V, Vce=5.15268 V."
+dev/v4/1/eda_202/full,1,specification,0,13.6630218,"* Four-resistor difference amplifier, differential gain 5, dual +/-12V supplies
+* Common-mode rejection test: 1V common-mode input must give |Vout| <= 0.01V
+* R1=10k (INN to inverting input), R2=50k (feedback), R3=10k (INP to non-inverting input), R4=50k (non-inverting input to ground)
+* Gain = R2/R1 = 50k/10k = 5; matched resistors give CMRR
+
+VCC VCC 0 DC 12
+VEE VEE 0 DC -12
+VIP INP 0 AC 1
+VIN INN 0 AC 1
+
+X_U1 INP INN VCC VEE OUT LM2904
+
+R1 INN IN- 10k
+R2 OUT IN- 50k
+R3 INP IN+ 10k
+R4 IN+ 0 50k
+
+.ac dec 10 1k 1k
+.end","four_resistor_difference_topology: required topology not found
+condition 1: measured=13.663022, target=5, relative tolerance=0.1; acceptance condition: abs(measured-target) <= tolerance*abs(target)
+condition 1: X_U1 DC: positive input (INP)"
+dev/v4/1/eda_202/full,2,,1,4.99956956,"* Four-resistor difference amplifier, differential gain 5, dual +/-12V supplies
+* Common-mode rejection test: 1V common-mode input must give |Vout| <= 0.01V
+* R1=10k (INN to inverting input), R2=50k (feedback), R3=10k (INP to non-inverting input), R4=50k (non-inverting input to ground)
+* Gain = R2/R1 = 50k/10k = 5; matched resistors give CMRR
+
+VCC VCC 0 DC 12
+VEE VEE 0 DC -12
+VIP INP 0 AC 1
+VIN INN 0 AC 1
+
+X_U1 IN+ IN- VCC VEE OUT LM2904
+
+R1 INN IN- 10k
+R2 OUT IN- 50k
+R3 INP IN+ 10k
+R4 IN+ 0 50k
+
+.ac dec 10 1k 1k
+.end",

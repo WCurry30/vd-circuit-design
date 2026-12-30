@@ -1,0 +1,2 @@
+task,passed,R,C,before,xml,analytic,samples,max_delta_db,matched_pins
+board_highpass_050,True,1.5k,100n,1063.5714763679146,1063.5714763679146,1061.0329539459688,1401,0.0,8

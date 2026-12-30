@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "D_LED:2": "VCC",
+    "D_LED:1": "LED_K",
+    "Q_PASS:2": "OUT",
+    "Q_PASS:1": "BASE",
+    "Q_PASS:3": "EMIT",
+    "R_SENSE:1": "EMIT",
+    "R_SENSE:2": "0",
+    "Q_FB:2": "BASE",
+    "Q_FB:1": "EMIT",
+    "Q_FB:3": "0",
+    "R_BIAS:1": "VCC",
+    "R_BIAS:2": "BASE"
+  },
+  "devices": [
+    [
+      "D_LED",
+      [
+        "D_LED:2",
+        "D_LED:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q_PASS",
+      [
+        "Q_PASS:2",
+        "Q_PASS:1",
+        "Q_PASS:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_SENSE",
+      [
+        "R_SENSE:1",
+        "R_SENSE:2"
+      ],
+      "100"
+    ],
+    [
+      "Q_FB",
+      [
+        "Q_FB:2",
+        "Q_FB:1",
+        "Q_FB:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_BIAS",
+      [
+        "R_BIAS:1",
+        "R_BIAS:2"
+      ],
+      "100K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "LED_K",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED",
+      "uid": "D_LED",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D_LED:2": "VCC",
+        "D_LED:1": "LED_K"
+      }
+    },
+    {
+      "ref": "Q_PASS",
+      "uid": "Q_PASS",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_PASS:2": "OUT",
+        "Q_PASS:1": "BASE",
+        "Q_PASS:3": "EMIT"
+      }
+    },
+    {
+      "ref": "R_SENSE",
+      "uid": "R_SENSE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_SENSE:1": "EMIT",
+        "R_SENSE:2": "0"
+      }
+    },
+    {
+      "ref": "Q_FB",
+      "uid": "Q_FB",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_FB:2": "BASE",
+        "Q_FB:1": "EMIT",
+        "Q_FB:3": "0"
+      }
+    },
+    {
+      "ref": "R_BIAS",
+      "uid": "R_BIAS",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BIAS:1": "VCC",
+        "R_BIAS:2": "BASE"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PWR_GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

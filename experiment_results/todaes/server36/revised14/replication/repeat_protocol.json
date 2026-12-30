@@ -1,0 +1,69 @@
+{
+  "source": "revised14 frozen held-out protocol",
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "repeats": [
+    "repeat2",
+    "repeat3"
+  ],
+  "tasks": [
+    "blind14_01",
+    "blind14_02",
+    "blind14_03",
+    "blind14_04",
+    "blind14_05",
+    "blind14_06",
+    "blind14_07",
+    "blind14_08",
+    "blind14_09",
+    "blind14_10"
+  ],
+  "limits": {
+    "full": [
+      3,
+      3
+    ],
+    "pure": [
+      4,
+      3
+    ],
+    "feedback": [
+      0,
+      3
+    ],
+    "reuse": [
+      1,
+      3
+    ],
+    "equal_call": [
+      0,
+      3
+    ]
+  },
+  "seeds": {
+    "repeat2": {
+      "blind14_01": 34150000,
+      "blind14_02": 34150010,
+      "blind14_03": 34150020,
+      "blind14_04": 34150030,
+      "blind14_05": 34150040,
+      "blind14_06": 34150050,
+      "blind14_07": 34150060,
+      "blind14_08": 34150070,
+      "blind14_09": 34150080,
+      "blind14_10": 34150090
+    },
+    "repeat3": {
+      "blind14_01": 34160000,
+      "blind14_02": 34160010,
+      "blind14_03": 34160020,
+      "blind14_04": 34160030,
+      "blind14_05": 34160040,
+      "blind14_06": 34160050,
+      "blind14_07": 34160060,
+      "blind14_08": 34160070,
+      "blind14_09": 34160080,
+      "blind14_10": 34160090
+    }
+  },
+  "design": "Fresh V4 Flash repetitions. Same R14 solver, evaluator, task definitions, arm limits, three-call cap, and independent stopping. No historical response reuse or post-run changes."
+}

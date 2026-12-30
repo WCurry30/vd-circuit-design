@@ -1,0 +1,11 @@
+* Offline qualification
+VIN IN 0 DC 0 AC 1
+VCC VCC 0 DC 12
+C1 IN B 10u
+R1 VCC B 22k
+R2 B 0 22k
+Q1 VCC B E 2N2222
+RE E 0 1k
+C2 E OUT 10p
+RLOAD OUT 0 4700
+.end

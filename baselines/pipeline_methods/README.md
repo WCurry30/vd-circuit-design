@@ -1,0 +1,1 @@
+The study adapters are in `revision/r14/r4_paired.py` (feedback and passive reuse), `revision/r16/baselines16.py` (direct and SPICEPilot), and `revision/r21/patch.py` (interface handling). The active-cell adapter under `revision/r22/` has a separate data set.

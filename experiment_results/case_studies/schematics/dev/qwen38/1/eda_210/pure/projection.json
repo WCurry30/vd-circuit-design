@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "LED_LOAD:2": "VCC",
+    "LED_LOAD:1": "VLOAD",
+    "Q_PASS:3": "OUT",
+    "Q_PASS:2": "R_BASE_NODE",
+    "Q_PASS:1": "R_SENSE_NODE",
+    "R_SENSE:1": "R_SENSE_NODE",
+    "R_SENSE:2": "0",
+    "Q_FEEDBACK:3": "R_BASE_NODE",
+    "Q_FEEDBACK:2": "R_SENSE_NODE",
+    "Q_FEEDBACK:1": "0",
+    "R_BASE:1": "VCC",
+    "R_BASE:2": "R_BASE_NODE"
+  },
+  "devices": [
+    [
+      "D_LED_LOAD",
+      [
+        "LED_LOAD:2",
+        "LED_LOAD:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q_PASS",
+      [
+        "Q_PASS:3",
+        "Q_PASS:2",
+        "Q_PASS:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_SENSE",
+      [
+        "R_SENSE:1",
+        "R_SENSE:2"
+      ],
+      "100"
+    ],
+    [
+      "Q_FEEDBACK",
+      [
+        "Q_FEEDBACK:3",
+        "Q_FEEDBACK:2",
+        "Q_FEEDBACK:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_BASE",
+      [
+        "R_BASE:1",
+        "R_BASE:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "VLOAD",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED_LOAD",
+      "uid": "LED_LOAD",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "LED_LOAD:2": "VCC",
+        "LED_LOAD:1": "VLOAD"
+      }
+    },
+    {
+      "ref": "Q_PASS",
+      "uid": "Q_PASS",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_PASS:3": "OUT",
+        "Q_PASS:2": "R_BASE_NODE",
+        "Q_PASS:1": "R_SENSE_NODE"
+      }
+    },
+    {
+      "ref": "R_SENSE",
+      "uid": "R_SENSE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_SENSE:1": "R_SENSE_NODE",
+        "R_SENSE:2": "0"
+      }
+    },
+    {
+      "ref": "Q_FEEDBACK",
+      "uid": "Q_FEEDBACK",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_FEEDBACK:3": "R_BASE_NODE",
+        "Q_FEEDBACK:2": "R_SENSE_NODE",
+        "Q_FEEDBACK:1": "0"
+      }
+    },
+    {
+      "ref": "R_BASE",
+      "uid": "R_BASE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BASE:1": "VCC",
+        "R_BASE:2": "R_BASE_NODE"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

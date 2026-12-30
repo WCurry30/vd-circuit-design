@@ -1,0 +1,78 @@
+{
+  "nets": {
+    "RFEED:1": "VCC",
+    "RFEED:2": "OUT",
+    "DZ1:2": "0",
+    "DZ1:1": "OUT"
+  },
+  "devices": [
+    [
+      "RFEED",
+      [
+        "RFEED:1",
+        "RFEED:2"
+      ],
+      "330"
+    ],
+    [
+      "DZ1",
+      [
+        "DZ1:2",
+        "DZ1:1"
+      ],
+      "1N4733A"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "1000"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "RFEED",
+      "uid": "RFEED",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RFEED:1": "VCC",
+        "RFEED:2": "OUT"
+      }
+    },
+    {
+      "ref": "DZ1",
+      "uid": "DZ1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "DZ1:2": "0",
+        "DZ1:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND1"
+    ],
+    "VCC": [
+      "VIN"
+    ]
+  }
+}

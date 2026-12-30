@@ -1,0 +1,7 @@
+{
+  "summer": "Two independent voltage inputs VIP at INP and VIN at INN to ground feed separate resistors to one inverting summing node. Ground the positive input and use resistive feedback from OUT.",
+  "instrumentation": "Use two non-inverting input stages driven by INP and INN with local resistor feedback, one gain resistor bridging the negative inputs, then a four-resistor subtractor at OUT with positive weight on the INP path. VIP drives INP, VIN drives INN.",
+  "differentiator": "Ground the positive input. Use one capacitor and one limiting resistor in series from IN to the inverting input in either order, with resistive feedback from OUT.",
+  "common_collector": "One common-collector NPN stage with collector at VCC, resistive base divider across VCC and ground, DC emitter resistor to ground and input and output coupling capacitors. All NPN devices must have Vc > Vb > Ve at the operating point.",
+  "series_resonance": "Use a single series LC branch from IN to OUT in either order, terminated only by RLOAD to ground. Use no extra components or supplies."
+}

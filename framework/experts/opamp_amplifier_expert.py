@@ -1,8 +1,8 @@
 """
-\u8fd0\u7b97\u653e\u5927\u5668\u653e\u5927\u7535\u8def\u4e13\u5bb6
+运算放大器放大电路专家
 
-\u4e13\u95e8\u5904\u7406 Op-Amp Amplifier \u7535\u8def（\u540c\u76f8\u653e\u5927\u5668、\u53cd\u76f8\u653e\u5927\u5668）。
-\u652f\u6301 AC \u5206\u6790\u6d4b\u91cf\u589e\u76ca\u548c\u5e26\u5bbd。
+专门处理 Op-Amp Amplifier 电路（同相放大器、反相放大器）。
+支持 AC 分析测量增益和带宽。
 """
 
 import re
@@ -11,7 +11,7 @@ from .base_expert import CircuitExpert
 
 
 class OpAmpAmplifierExpert(CircuitExpert):
-    """\u8fd0\u7b97\u653e\u5927\u5668\u653e\u5927\u7535\u8def\u4e13\u5bb6"""
+    """运算放大器放大电路专家"""
 
     def __init__(self):
         super().__init__()
@@ -25,7 +25,7 @@ class OpAmpAmplifierExpert(CircuitExpert):
         return "opamp_amplifier"
 
     def get_circuit_description(self) -> str:
-        return "\u8fd0\u7b97\u653e\u5927\u5668\u653e\u5927\u7535\u8def"
+        return "运算放大器放大电路"
 
     def set_targets(self, targets: Optional[Dict] = None):
         super().set_targets(targets)
@@ -33,7 +33,7 @@ class OpAmpAmplifierExpert(CircuitExpert):
             self._target_gain_db = targets.get("value")
 
     def _parse_uid_model_map(self, uid_hint: str) -> Dict[str, str]:
-        """\u89e3\u6790 UID \u5230\u578b\u53f7\u7684\u6620\u5c04"""
+        """解析 UID 到型号的映射"""
         uid_model_map = {}
         if not uid_hint:
             return uid_model_map
@@ -50,7 +50,7 @@ class OpAmpAmplifierExpert(CircuitExpert):
         return uid_model_map
 
     def _detect_amplifier_type(self, elaborated_req: str) -> str:
-        """\u4ece\u9700\u6c42\u6587\u672c\u4e2d\u68c0\u6d4b\u653e\u5927\u5668\u7c7b\u578b"""
+        """从需求文本中检测放大器类型"""
         original = elaborated_req.split('Planner elaboration:', 1)[0]
         topology = re.search(
             r'\b(non[\s_-]+)?inverting(?:\s+op[- ]?amp)?(?:\s+audio)?\s+(?:amplifier|preamplifier)\b',
@@ -58,43 +58,43 @@ class OpAmpAmplifierExpert(CircuitExpert):
         )
         if topology:
             return "non_inverting" if topology.group(1) else "inverting"
-        if re.search(r'\bnon[\s_-]+inverting\b', original, re.IGNORECASE) or '\u540c\u76f8' in original:
+        if re.search(r'\bnon[\s_-]+inverting\b', original, re.IGNORECASE) or '同相' in original:
             return "non_inverting"
-        if '\u53cd\u76f8' in original or re.search(r'\binverting\b', original, re.IGNORECASE):
+        if '反相' in original or re.search(r'\binverting\b', original, re.IGNORECASE):
             return "inverting"
         return "non_inverting"
 
     def _extract_target_gain(self, elaborated_req: str) -> float:
-        """\u4ece\u9700\u6c42\u6587\u672c\u4e2d\u63d0\u53d6\u76ee\u6807\u589e\u76ca"""
+        """从需求文本中提取目标增益"""
         patterns = [
-            # \u589e\u76ca\u4e3a40dB / \u589e\u76ca:40dB / \u589e\u76ca 40dB / \u589e\u76ca：40dB
-            r'\u589e\u76ca\s*[\u4e3a：:]\s*(\d+(?:\.\d+)?)\s*dB?',
-            r'\u589e\u76ca\s+(\d+(?:\.\d+)?)\s*dB?',
-            # 40dB\u589e\u76ca / 40dB\u7684\u589e\u76ca
-            r'(\d+(?:\.\d+)?)\s*dB\s*\u589e\u76ca',
+            # 增益为40dB / 增益:40dB / 增益 40dB / 增益：40dB
+            r'增益\s*[为：:]\s*(\d+(?:\.\d+)?)\s*dB?',
+            r'增益\s+(\d+(?:\.\d+)?)\s*dB?',
+            # 40dB增益 / 40dB的增益
+            r'(\d+(?:\.\d+)?)\s*dB\s*增益',
             # gain: 40dB / gain of 40dB
-            r'gain\s*[\u4e3a：:of\s]+\s*(\d+(?:\.\d+)?)\s*dB?',
-            # \u653e\u5927100\u500d (\u8f6c\u6362\u4e3adB)
-            r'\u653e\u5927\s*(\d+(?:\.\d+)?)\s*\u500d',
+            r'gain\s*[为：:of\s]+\s*(\d+(?:\.\d+)?)\s*dB?',
+            # 放大100倍 (转换为dB)
+            r'放大\s*(\d+(?:\.\d+)?)\s*倍',
         ]
 
         for pattern in patterns:
             match = re.search(pattern, elaborated_req, re.IGNORECASE)
             if match:
                 value = float(match.group(1))
-                if '\u500d' in pattern:
-                    # \u500d\u6570\u8f6cdB: 20*log10(\u500d\u6570)
+                if '倍' in pattern:
+                    # 倍数转dB: 20*log10(倍数)
                     import math
                     return 20 * math.log10(value if value > 0 else 1)
                 return value
         return 20.0
 
     def _calculate_resistors(self, target_gain_db: float, amp_type: str) -> Tuple[float, float]:
-        """\u6839\u636e\u76ee\u6807\u589e\u76ca\u8ba1\u7b97\u7535\u963b\u503c，\u8fd4\u56de (Rf, Rg) \u6216 (Rf, Ri)"""
-        # dB \u8f6c\u7ebf\u6027\u589e\u76ca
+        """根据目标增益计算电阻值，返回 (Rf, Rg) 或 (Rf, Ri)"""
+        # dB 转线性增益
         gain_linear = 10 ** (target_gain_db / 20)
 
-        rg = 1000  # \u57fa\u51c6\u7535\u963b 1kΩ
+        rg = 1000  # 基准电阻 1kΩ
 
         if amp_type == "inverting":
             # Gain = -Rf/Ri
@@ -159,13 +159,13 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
         return spice_code.strip() + '\n'
 
     def get_simulation_config(self) -> Dict[str, Any]:
-        """\u8fd4\u56de\u4eff\u771f\u914d\u7f6e - AC \u5206\u6790"""
+        """返回仿真配置 - AC 分析"""
         return {
             'analysis_type': 'ac',
             'frequency_range': (1, 1e6),
             'points_per_decade': 50,
             'output_node': 'OUT',
-            'description': '\u8fd0\u653e\u653e\u5927\u7535\u8def AC \u5206\u6790'
+            'description': '运放放大电路 AC 分析'
         }
 
     def parse_simulation_data(
@@ -176,12 +176,12 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
     ) -> Dict[str, Any]:
 
         if not x_data or not y_data:
-            return {'status': 'no_data', 'error': '\u4eff\u771f\u6570\u636e\u4e3a\u7a7a'}
+            return {'status': 'no_data', 'error': '仿真数据为空'}
 
         results = {}
 
-        # \u627e\u6700\u5927\u589e\u76ca（\u4e2d\u9891\u589e\u76ca）- \u5728 1kHz \u9644\u8fd1
-        # \u641c\u7d22 100Hz ~ 10kHz \u8303\u56f4\u5185\u7684\u6700\u5927\u503c\u4f5c\u4e3a\u4e2d\u9891\u589e\u76ca
+        # 找最大增益（中频增益）- 在 1kHz 附近
+        # 搜索 100Hz ~ 10kHz 范围内的最大值作为中频增益
         midband_start = 100
         midband_end = 10000
         midband_gains = [(x, y) for x, y in zip(x_data, y_data) if midband_start <= x <= midband_end]
@@ -193,10 +193,10 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
             max_gain = max(y_data)
             results['midband_gain_db'] = max_gain
 
-        # \u627e -3dB \u5e26\u5bbd
+        # 找 -3dB 带宽
         threshold = max_gain - 3.0
 
-        # \u9ad8\u9891\u622a\u6b62\u70b9
+        # 高频截止点
         high_cutoff = None
         for i in range(len(x_data) - 1, -1, -1):
             if y_data[i] >= threshold:
@@ -213,14 +213,14 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
         if high_cutoff:
             results['bandwidth_hz'] = high_cutoff
 
-        # \u8ba1\u7b97\u589e\u76ca\u8bef\u5dee
+        # 计算增益误差
         gain_error = abs(max_gain - self._target_gain_db)
         results['gain_error_db'] = gain_error
 
         results['status'] = 'ok'
 
-        bw_str = f", \u5e26\u5bbd: {high_cutoff:.0f}Hz" if high_cutoff else ""
-        print(f"   [\u589e\u76ca\u5206\u6790] \u4e2d\u9891\u589e\u76ca: {max_gain:.2f}dB{bw_str}")
+        bw_str = f", 带宽: {high_cutoff:.0f}Hz" if high_cutoff else ""
+        print(f"   [增益分析] 中频增益: {max_gain:.2f}dB{bw_str}")
 
         return results
 
@@ -231,48 +231,48 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
     ) -> Tuple[str, str]:
 
         target = self._target_gain_db
-        # \u653e\u5bbd\u5bb9\u5dee\u5230 ±3dB（\u8003\u8651\u5b9e\u9645\u7535\u8def\u7684\u590d\u6742\u6027\u548c\u6d4b\u91cf\u7cbe\u5ea6）
-        # \u6ce8\u610f：39.99dB \u4e0e 40dB \u7684\u5dee\u5f02\u53ea\u6709 0.01dB，\u5c5e\u4e8e\u6d6e\u70b9\u7cbe\u5ea6\u8bef\u5dee
+        # 放宽容差到 ±3dB（考虑实际电路的复杂性和测量精度）
+        # 注意：39.99dB 与 40dB 的差异只有 0.01dB，属于浮点精度误差
         acceptable_min = target - 3
         acceptable_max = target + 3
 
-        # \u6839\u636e\u589e\u76ca\u52a8\u6001\u8ba1\u7b97\u6700\u5c0f\u5e26\u5bbd\u8981\u6c42
-        # LM2904 GBW ≈ 1MHz，\u5e26\u5bbd ≈ GBW / \u589e\u76ca\u500d\u6570
+        # 根据增益动态计算最小带宽要求
+        # LM2904 GBW ≈ 1MHz，带宽 ≈ GBW / 增益倍数
         gain_linear = 10 ** (target / 20)
-        min_bandwidth = max(1000, 1000000 / gain_linear * 0.5)  # \u81f3\u5c11 50% \u7406\u8bba\u5e26\u5bbd
+        min_bandwidth = max(1000, 1000000 / gain_linear * 0.5)  # 至少 50% 理论带宽
 
-        system_prompt = f"""\u4f60\u662f\u4e00\u4e2aSPICE\u4eff\u771f\u88c1\u5224\u5b98。
+        system_prompt = f"""你是一个SPICE仿真裁判官。
 
-【\u5224\u51b3\u51c6\u5219】
-1. \u589e\u76ca\u5e94\u5728\u76ee\u6807\u503c\u9644\u8fd1（\u76ee\u6807 = {target:.1f}dB）
-   - \u5408\u683c\u8303\u56f4：{acceptable_min:.1f}dB ~ {acceptable_max:.1f}dB
-   - \u5224\u5b9a\u89c4\u5219：\u53ea\u8981 midband_gain_db \u5728 {acceptable_min:.1f}~{acceptable_max:.1f} dB \u8303\u56f4\u5185\u5c31\u901a\u8fc7，\u65e0\u8bba\u9ad8\u4e8e\u8fd8\u662f\u4f4e\u4e8e\u76ee\u6807\u503c！
-   - \u589e\u76ca\u8bef\u5dee < 1dB \u4e3a\u4f18\u79c0，< 3dB \u4e3a\u5408\u683c
+【判决准则】
+1. 增益应在目标值附近（目标 = {target:.1f}dB）
+   - 合格范围：{acceptable_min:.1f}dB ~ {acceptable_max:.1f}dB
+   - 判定规则：只要 midband_gain_db 在 {acceptable_min:.1f}~{acceptable_max:.1f} dB 范围内就通过，无论高于还是低于目标值！
+   - 增益误差 < 1dB 为优秀，< 3dB 为合格
 
-2. \u5e26\u5bbd\u8981\u6c42（\u6839\u636e\u8fd0\u653e LM2904 \u7684\u589e\u76ca\u5e26\u5bbd\u79ef\u52a8\u6001\u8c03\u6574）
-   - \u5f53\u524d\u589e\u76ca {target:.0f}dB (\u7ea6 {gain_linear:.0f} \u500d)
-   - LM2904 GBW ≈ 1MHz，\u7406\u8bba\u5e26\u5bbd ≈ {1000000/gain_linear:.0f}Hz
-   - \u5408\u683c\u5e26\u5bbd：> {min_bandwidth:.0f}Hz
+2. 带宽要求（根据运放 LM2904 的增益带宽积动态调整）
+   - 当前增益 {target:.0f}dB (约 {gain_linear:.0f} 倍)
+   - LM2904 GBW ≈ 1MHz，理论带宽 ≈ {1000000/gain_linear:.0f}Hz
+   - 合格带宽：> {min_bandwidth:.0f}Hz
 
-【\u95ee\u9898\u8bca\u65ad】
-- \u589e\u76ca ≈ 0dB → \u8fd0\u653e\u672a\u6b63\u786e\u8fde\u63a5\u6216\u53cd\u9988\u65ad\u5f00
-- \u589e\u76ca\u504f\u4f4e → Rf \u592a\u5c0f\u6216 Rg \u592a\u5927，\u6216\u8fd0\u653e\u5f15\u811a\u63a5\u9519
-- \u589e\u76ca\u504f\u9ad8 → Rf \u592a\u5927\u6216 Rg \u592a\u5c0f
-- \u5e26\u5bbd\u592a\u7a84 → \u6709\u4e0d\u5fc5\u8981\u7684\u5927\u7535\u5bb9，\u6216 GBW \u9650\u5236
+【问题诊断】
+- 增益 ≈ 0dB → 运放未正确连接或反馈断开
+- 增益偏低 → Rf 太小或 Rg 太大，或运放引脚接错
+- 增益偏高 → Rf 太大或 Rg 太小
+- 带宽太窄 → 有不必要的大电容，或 GBW 限制
 
-【\u8f93\u51fa\u683c\u5f0f】
+【输出格式】
 {{
-  "passed": true\u6216false,
-  "reason": "\u5224\u51b3\u539f\u56e0",
-  "feedback": "\u5177\u4f53\u4fee\u590d\u5efa\u8bae（\u6307\u51fa\u7535\u963b\u503c\u5982\u4f55\u8c03\u6574）"
+  "passed": true或false,
+  "reason": "判决原因",
+  "feedback": "具体修复建议（指出电阻值如何调整）"
 }}"""
 
-        user_prompt = f"""【\u8bbe\u8ba1\u9700\u6c42】: {requirement}
-【\u76ee\u6807\u589e\u76ca】: {target:.1f} dB
-【\u4eff\u771f\u6570\u636e】:
+        user_prompt = f"""【设计需求】: {requirement}
+【目标增益】: {target:.1f} dB
+【仿真数据】:
 {metrics_str}
 
-\u8bf7\u5224\u51b3："""
+请判决："""
 
         return system_prompt, user_prompt
 
@@ -282,29 +282,29 @@ before tuning gain. Revise incorrect connections; return the complete deck."""
         metrics: Dict[str, Any]
     ) -> Tuple[bool, str]:
         """
-        \u786c\u9608\u503c\u5224\u51b3（\u4e0d\u4f7f\u7528 LLM）
+        硬阈值判决（不使用 LLM）
 
-        \u7528\u4e8e G3 (No_Metric) \u6d88\u878d\u5b9e\u9a8c。
-        \u589e\u76ca\u5224\u65ad\u89c4\u5219：\u76ee\u6807\u503c\u7684 ±3dB \u4e3a\u901a\u8fc7
+        用于 G3 (No_Metric) 消融实验。
+        增益判断规则：目标值的 ±3dB 为通过
         """
         target = self._target_gain_db
         if not target:
-            return True, "\u65e0\u6cd5\u786e\u5b9a\u76ee\u6807\u589e\u76ca，\u9ed8\u8ba4\u901a\u8fc7"
+            return True, "无法确定目标增益，默认通过"
 
-        # \u4ece metrics \u4e2d\u63d0\u53d6\u5b9e\u9645\u589e\u76ca
+        # 从 metrics 中提取实际增益
         actual_gain = metrics.get('midband_gain_db') or metrics.get('max_gain_db')
         if actual_gain is None:
-            return False, "\u65e0\u6cd5\u4ece\u4eff\u771f\u6570\u636e\u4e2d\u63d0\u53d6\u589e\u76ca"
+            return False, "无法从仿真数据中提取增益"
 
-        # \u786c\u9608\u503c\u5224\u65ad：±2dB (G3: \u6bd4 LLM judge \u7684 ±3dB \u66f4\u4e25\u683c)
+        # 硬阈值判断：±2dB (G3: 比 LLM judge 的 ±3dB 更严格)
         min_gain = target - 2
         max_gain = target + 2
 
         if min_gain <= actual_gain <= max_gain:
-            return True, f"\u589e\u76ca {actual_gain:.1f}dB \u5728\u76ee\u6807\u8303\u56f4 {min_gain:.1f}-{max_gain:.1f}dB \u5185"
+            return True, f"增益 {actual_gain:.1f}dB 在目标范围 {min_gain:.1f}-{max_gain:.1f}dB 内"
         else:
             if actual_gain < min_gain:
-                feedback = f"\u589e\u76ca {actual_gain:.1f}dB \u592a\u4f4e（\u76ee\u6807 {target:.1f}dB），\u9700\u8981\u51cf\u5c0f Rg \u6216\u589e\u5927 Rf"
+                feedback = f"增益 {actual_gain:.1f}dB 太低（目标 {target:.1f}dB），需要减小 Rg 或增大 Rf"
             else:
-                feedback = f"\u589e\u76ca {actual_gain:.1f}dB \u592a\u9ad8（\u76ee\u6807 {target:.1f}dB），\u9700\u8981\u589e\u5927 Rg \u6216\u51cf\u5c0f Rf"
+                feedback = f"增益 {actual_gain:.1f}dB 太高（目标 {target:.1f}dB），需要增大 Rg 或减小 Rf"
             return False, feedback

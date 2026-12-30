@@ -26,6 +26,7 @@ MODEL_CONTRACT = (
 
 def fixed_model_deck(text):
     sanitized = _sanitize_deck(text)
+    refs = set()
     for line in sanitized.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith(('*', '+')):
@@ -35,6 +36,10 @@ def fixed_model_deck(text):
             raise ValueError('use the fixed model catalog without local model/subcircuit definitions')
         if not name.startswith('.') and name[0].upper() not in 'RCLDQMXVI':
             raise ValueError(f'unsupported top-level circuit element: {name}')
+        if not name.startswith('.'):
+            if name.upper() in refs:
+                raise ValueError(f'duplicate instance reference: {name}. Assign unique names to distinct devices.')
+            refs.add(name.upper())
     models = '\n'.join((ROOT / 'models' / name).read_text() for name in ('LM2904.lib', 'discrete.lib'))
     return '* unified fixed-model evaluation\n' + sanitized + models + '\n.end\n'
 
@@ -76,7 +81,7 @@ def evaluate_candidate(deck, case, output, *, ngspice='ngspice'):
         if bias_required not in {None, 'npn_forward_active_v1'}:
             raise ValueError('unsupported operating-point acceptance requirement')
         bias_results = []
-        if (not passed or bias_required) and case['topology'] in {'ce', 'degenerated_ce', 'two_ce'}:
+        if (not passed or bias_required) and case['topology'] in {'ce', 'degenerated_ce', 'two_ce', 'common_collector'}:
             for index, row in enumerate(numerical['checks'], 1):
                 if row['result']['passed'] and not bias_required:
                     continue

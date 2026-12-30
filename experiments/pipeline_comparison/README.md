@@ -1,0 +1,1 @@
+The six-backbone comparison uses the fixed inputs in `../configs/` and the evaluation code under `../../revision/`. Run `python3 experiments/scripts/check_pairs.py` from the repository root to reconstruct paired outcomes from the recorded responses. For the held-out repetitions use `python3 experiments/scripts/heldout_table.py`.

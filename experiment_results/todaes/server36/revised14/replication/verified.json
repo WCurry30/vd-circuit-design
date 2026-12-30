@@ -1,0 +1,1202 @@
+[
+  {
+    "repeat": 1,
+    "task": "blind14_01",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_01",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_01",
+    "arm": "reuse",
+    "requests": 3,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_01",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_01",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_02",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_02",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_02",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_02",
+    "arm": "equal_call",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_02",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_03",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_03",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_03",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_03",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_03",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_04",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_04",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_04",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_04",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_04",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_05",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_05",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_05",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_05",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_05",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_06",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_06",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_06",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_06",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_06",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_07",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_07",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_07",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_07",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_07",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_08",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_08",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_08",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_08",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_08",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_09",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_09",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_09",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_09",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_09",
+    "arm": "reuse",
+    "requests": 3,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_10",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_10",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_10",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_10",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 1,
+    "task": "blind14_10",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_01",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_01",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_01",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_01",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_01",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_02",
+    "arm": "pure",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_02",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_02",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_02",
+    "arm": "equal_call",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_02",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_03",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_03",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_03",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_03",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_03",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_04",
+    "arm": "full",
+    "requests": 3,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_04",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_04",
+    "arm": "equal_call",
+    "requests": 0,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_04",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_04",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_05",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_05",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_05",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_05",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_05",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_06",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_06",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_06",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_06",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_06",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_07",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_07",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_07",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_07",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_07",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_08",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_08",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_08",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_08",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_08",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_09",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_09",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_09",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_09",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_09",
+    "arm": "reuse",
+    "requests": 3,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_10",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_10",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_10",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_10",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 2,
+    "task": "blind14_10",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_01",
+    "arm": "equal_call",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_01",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_01",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_01",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_01",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_02",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_02",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_02",
+    "arm": "reuse",
+    "requests": 2,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_02",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_02",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_03",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_03",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_03",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_03",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_03",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_04",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_04",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_04",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_04",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_04",
+    "arm": "feedback",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_05",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_05",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_05",
+    "arm": "full",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_05",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_05",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_06",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_06",
+    "arm": "pure",
+    "requests": 4,
+    "attempts": 0,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_06",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_06",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_06",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_07",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_07",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_07",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_07",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_07",
+    "arm": "pure",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_08",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_08",
+    "arm": "full",
+    "requests": 6,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_08",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_08",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_08",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_09",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_09",
+    "arm": "equal_call",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_09",
+    "arm": "feedback",
+    "requests": 1,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_09",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_09",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_10",
+    "arm": "pure",
+    "requests": 5,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_10",
+    "arm": "full",
+    "requests": 4,
+    "attempts": 1,
+    "effective": true
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_10",
+    "arm": "reuse",
+    "requests": 4,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_10",
+    "arm": "equal_call",
+    "requests": 3,
+    "attempts": 3,
+    "effective": false
+  },
+  {
+    "repeat": 3,
+    "task": "blind14_10",
+    "arm": "feedback",
+    "requests": 2,
+    "attempts": 2,
+    "effective": true
+  }
+]

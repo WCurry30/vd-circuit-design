@@ -1,0 +1,144 @@
+{
+  "nets": {
+    "R1:1": "VCC",
+    "R1:2": "BREF",
+    "D1:2": "0",
+    "D1:1": "BREF",
+    "Q1:3": "VCC",
+    "Q1:2": "BREF",
+    "Q1:1": "OUT",
+    "RL1:1": "OUT",
+    "RL1:2": "0",
+    "RL2:1": "OUT",
+    "RL2:2": "0"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "680"
+    ],
+    [
+      "D1",
+      [
+        "D1:2",
+        "D1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:3",
+        "Q1:2",
+        "Q1:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "RL1",
+      [
+        "RL1:1",
+        "RL1:2"
+      ],
+      "470"
+    ],
+    [
+      "RL2",
+      [
+        "RL2:1",
+        "RL2:2"
+      ],
+      "1000"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "VCC",
+        "R1:2": "BREF"
+      }
+    },
+    {
+      "ref": "D1",
+      "uid": "D1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D1:2": "0",
+        "D1:1": "BREF"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:3": "VCC",
+        "Q1:2": "BREF",
+        "Q1:1": "OUT"
+      }
+    },
+    {
+      "ref": "RL1",
+      "uid": "RL1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RL1:1": "OUT",
+        "RL1:2": "0"
+      }
+    },
+    {
+      "ref": "RL2",
+      "uid": "RL2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RL2:1": "OUT",
+        "RL2:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

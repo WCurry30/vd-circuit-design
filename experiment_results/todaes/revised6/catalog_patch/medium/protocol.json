@@ -1,0 +1,139 @@
+{
+  "tasks": [
+    "eda_006",
+    "eda_010",
+    "eda_016",
+    "eda_024",
+    "eda_202",
+    "eda_203",
+    "eda_205",
+    "eda_210"
+  ],
+  "arms": [
+    "full",
+    "pure",
+    "feedback",
+    "reuse",
+    "equal_call"
+  ],
+  "orders": {
+    "eda_006": [
+      "feedback",
+      "full",
+      "equal_call",
+      "pure",
+      "reuse"
+    ],
+    "eda_010": [
+      "full",
+      "feedback",
+      "equal_call",
+      "reuse",
+      "pure"
+    ],
+    "eda_016": [
+      "feedback",
+      "equal_call",
+      "pure",
+      "full",
+      "reuse"
+    ],
+    "eda_024": [
+      "full",
+      "equal_call",
+      "pure",
+      "feedback",
+      "reuse"
+    ],
+    "eda_202": [
+      "equal_call",
+      "reuse",
+      "pure",
+      "full",
+      "feedback"
+    ],
+    "eda_203": [
+      "feedback",
+      "pure",
+      "full",
+      "equal_call",
+      "reuse"
+    ],
+    "eda_205": [
+      "feedback",
+      "equal_call",
+      "full",
+      "reuse",
+      "pure"
+    ],
+    "eda_210": [
+      "feedback",
+      "full",
+      "reuse",
+      "equal_call",
+      "pure"
+    ]
+  },
+  "seeds": {
+    "eda_006": 261220001,
+    "eda_010": 261220011,
+    "eda_016": 261220021,
+    "eda_024": 261220031,
+    "eda_202": 261220041,
+    "eda_203": 261220051,
+    "eda_205": 261220061,
+    "eda_210": 261220071
+  },
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "limits": {
+    "full": [
+      3,
+      3
+    ],
+    "pure": [
+      4,
+      3
+    ],
+    "feedback": [
+      0,
+      3
+    ],
+    "reuse": [
+      1,
+      3
+    ],
+    "equal_call": [
+      0,
+      3
+    ]
+  },
+  "cap": 184,
+  "cells": {
+    "resistor_pair": "def resistor_pair(circuit, ref1, ref2, a, b, c, r1, r2):\n    if len({str(x).upper() for x in (a,b,c)}) != 3 or str(ref1).upper()==str(ref2).upper():\n        raise ValueError(\"resistor_pair needs three distinct nodes and two distinct references\")\n    circuit.R(ref1, a, b, r1)\n    circuit.R(ref2, c, b, r2)\n",
+    "rc_branch": "def rc_branch(circuit, ref_r, ref_c, a, b, c, resistance, capacitance):\n    if len({str(x).upper() for x in (a,b,c)}) != 3:\n        raise ValueError('rc_branch requires three distinct ports')\n    circuit.R(ref_r, a, b, resistance)\n    circuit.C(ref_c, b, c, capacitance)\n",
+    "parallel_rc": "def parallel_rc(circuit, ref_r, ref_c, a, b, resistance, capacitance):\n    if str(a).upper()==str(b).upper():\n        raise ValueError('parallel_rc requires two distinct ports')\n    circuit.R(ref_r, a, b, resistance)\n    circuit.C(ref_c, a, b, capacitance)\n"
+  },
+  "scope": {
+    "medium": [
+      "eda_006",
+      "eda_010",
+      "eda_016",
+      "eda_024",
+      "eda_202",
+      "eda_203",
+      "eda_205",
+      "eda_210"
+    ],
+    "arms": [
+      "full",
+      "pure",
+      "feedback",
+      "reuse",
+      "equal_call"
+    ],
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "version": "6b",
+    "comparison": "Development only. Same R5 tasks, order, seeds and generation caps. One draw per arm. No held-out access. Stop per arm at first joint electrical pass. Separate export audit. Shared full preparation for no-feedback independent draws. Same diagnostics and calculator eligibility in feedback arms. No netlist rewrite. Compare effective successes and all-in price per success against Pure. No auto-scaling.",
+    "added": "Post hoc common catalog alias and detailed polarity conflict message. Replay every arm. Reuse only byte-equivalent JSON requests. New calls limited to prior binding failures, up to 18, no added opportunities. Preserve original trial separately."
+  }
+}

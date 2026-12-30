@@ -1,93 +1,41 @@
-# EDA Last
-
-A verification-driven framework that converts natural-language analog-circuit requirements into SPICE-validated netlists and editable KiCad 8 schematics.
-
-Given a requirement such as *"design a 1 kHz second-order Sallen-Key low-pass filter"*, EDA Last plans the required components, retrieves KiCad library symbols, generates and repairs a SPICE netlist with Ngspice feedback, then exports a `.kicad_sch` schematic.
-
-## Pipeline
-
-```
-Requirement -> LLM planning -> component retrieval -> SPICE generation
-            -> Ngspice verification and repair -> KiCad schematic
-```
+# Analog-LLM-Harness
 
 ![EDA Last pipeline overview](docs/figure1.png)
 
-## Features
+This repository contains the analog and board-level circuit generation framework, SPICE evaluation tasks, baseline adapters, KiCad export checks and anonymized records.
 
-- OpenAI-compatible LLM planning and SPICE generation.
-- Hybrid exact-match and semantic component retrieval with ChromaDB.
-- Circuit experts for filters, BJT amplifiers, Zener regulators, op-amp amplifiers, and LED drivers.
-- Ngspice-based verification and iterative repair.
-- Direct generation of editable KiCad 8 schematic files.
+| Location | Contents |
+|---|---|
+| `framework/` | Planner, generation engine, family experts, retrieval catalog and schematic support |
+| `revision/benchmark/` | Frozen requirements, device models, reference circuits and held-out controls |
+| `revision/development/` | Shared evaluator, generation and repair components |
+| `revision/r14/` through `revision/r22/` | Versioned experiment source and implementation changes |
+| `experiments/` | Configurations, component data and offline analysis scripts |
+| `experiment_results/final/` | Six-backbone comparison (2,520 trials), six ablations (360 trials), component and delivery records |
+| `experiment_results/todaes/server36/revised14/replication/` | Original 50 new-topology trials and 100 additional trials with new seeds |
+| `experiment_results/todaes/server36/revised22/` | Separate post-hoc active-subcircuit sensitivity check (60 trials) |
+| `experiment_results/case_studies/` | KiCad/XML round trips and the board-level high-pass filter |
 
-## Structure
+## Offline verification
 
-```
-.
-├── framework/          # Main design pipeline
-│   ├── core/           # SPICE generation and simulation
-│   ├── experts/        # Circuit-specific expert modules
-│   ├── chroma_db/      # Component vector database
-│   └── spice_models/   # Local SPICE models
-├── experiments/        # Datasets and comparison scripts
-├── baselines/          # Baseline integrations
-├── revision/           # Benchmark and evaluator code
-├── experiment_results/ # Machine-readable experiment artifacts
-├── requirements.txt
-└── .env.example
-```
+Run from the project root with Python 3.10 or newer. The first three commands use the standard library. The remaining commands require Ngspice on PATH. Use a new output directory for the development controls.
 
-## Setup
-
-Requirements: Python 3.10+, Ngspice, and optionally KiCad 8 for viewing generated schematics.
-
-```bash
-python -m venv .venv
-
-# Linux/macOS/WSL
-source .venv/bin/activate
-
-# Windows PowerShell
-# .\.venv\Scripts\Activate.ps1
-
-python -m pip install -r requirements.txt
+```sh
+python3 experiments/scripts/verify_package.py
+python3 experiments/scripts/check_pairs.py
+python3 experiments/scripts/heldout_table.py
+python3 experiments/scripts/verify_transfer.py
+python3 revision/development/verify_unified_gate.py --output /tmp/eda-gate-check
 ```
 
-Configure an OpenAI-compatible provider in your shell:
+See [experiment documentation](experiments/README.md) for the study populations and regeneration commands. These checks use no model API. The versioned scripts preserve the research workflow, including host-specific dependencies and intermediate inputs. See [implementation notes](revision/README.md) before using them.
 
-```bash
-export EDA_API_KEY="replace-with-your-key"
-export EDA_BASE_URL="https://api.example.com/v1"
-export EDA_MODEL_NAME="your-model"
-export NGSPICE_PATH="ngspice"
+## Component catalog
+
+Reassemble the database for retrieval with the following command. Use a separate writable copy for each process.
+
+```sh
+cat framework/chroma_db/chroma.sqlite3.gz.* | gzip -dc > framework/chroma_db/chroma.sqlite3
 ```
 
-On Windows PowerShell, use `$env:EDA_API_KEY = "..."` syntax. Do not commit API keys or private provider files.
-
-## Usage
-
-Run the end-to-end interactive workflow:
-
-```bash
-python framework/orchestrator.py
-```
-
-Enter a circuit requirement when prompted. Generated files are written under `experiment_results/new_runs/workspaces/`, including the SPICE artifacts and `Schematic_Final.kicad_sch`.
-
-Run a single pipeline-comparison case:
-
-```bash
-python experiments/pipeline_comparison/run_pipeline_comparison.py \
-  --case-id test_1 --runs 1
-```
-
-## Notes
-
-- The bundled ChromaDB component catalog is used locally; Sentence Transformer models may download on first use.
-- Generated circuits still require engineering review before hardware implementation.
-- Markdown experiment-result reports have been removed from the published tree; raw machine-readable artifacts remain.
-
-## License
-
-MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+The generation framework uses the Python dependencies in `requirements.txt`. Use private environment settings for live provider access. The public sample contains placeholders. See `NOTICE`, `third_party/` and `baselines/` for provenance.

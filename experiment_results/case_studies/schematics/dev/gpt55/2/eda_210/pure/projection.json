@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "DLED:2": "VCC",
+    "DLED:1": "NLED",
+    "QPASS:2": "OUT",
+    "QPASS:1": "BDRV",
+    "QPASS:3": "ESENSE",
+    "RSENSE:1": "ESENSE",
+    "RSENSE:2": "0",
+    "QFB:2": "BDRV",
+    "QFB:1": "ESENSE",
+    "QFB:3": "0",
+    "RBASE:1": "VCC",
+    "RBASE:2": "BDRV"
+  },
+  "devices": [
+    [
+      "DLED",
+      [
+        "DLED:2",
+        "DLED:1"
+      ],
+      "LED"
+    ],
+    [
+      "QPASS",
+      [
+        "QPASS:2",
+        "QPASS:1",
+        "QPASS:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "RSENSE",
+      [
+        "RSENSE:1",
+        "RSENSE:2"
+      ],
+      "110"
+    ],
+    [
+      "QFB",
+      [
+        "QFB:2",
+        "QFB:1",
+        "QFB:3"
+      ],
+      "2N2222"
+    ],
+    [
+      "RBASE",
+      [
+        "RBASE:1",
+        "RBASE:2"
+      ],
+      "10000"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "NLED",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "DLED",
+      "uid": "DLED",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "DLED:2": "VCC",
+        "DLED:1": "NLED"
+      }
+    },
+    {
+      "ref": "QPASS",
+      "uid": "QPASS",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "QPASS:2": "OUT",
+        "QPASS:1": "BDRV",
+        "QPASS:3": "ESENSE"
+      }
+    },
+    {
+      "ref": "RSENSE",
+      "uid": "RSENSE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RSENSE:1": "ESENSE",
+        "RSENSE:2": "0"
+      }
+    },
+    {
+      "ref": "QFB",
+      "uid": "QFB",
+      "lib": "Q_NPN_BCE",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "QFB:2": "BDRV",
+        "QFB:1": "ESENSE",
+        "QFB:3": "0"
+      }
+    },
+    {
+      "ref": "RBASE",
+      "uid": "RBASE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "RBASE:1": "VCC",
+        "RBASE:2": "BDRV"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

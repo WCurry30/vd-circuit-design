@@ -1,0 +1,102 @@
+{
+  "nets": {
+    "PART3:1": "VCC",
+    "PART3:2": "NODE_Z",
+    "PART1:2": "0",
+    "PART1:1": "NODE_Z",
+    "PART2:3": "VCC",
+    "PART2:2": "NODE_Z",
+    "PART2:1": "OUT"
+  },
+  "devices": [
+    [
+      "R_PART3",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "100"
+    ],
+    [
+      "D_PART1",
+      [
+        "PART1:2",
+        "PART1:1"
+      ],
+      "1N4733A"
+    ],
+    [
+      "Q_PART2",
+      [
+        "PART2:3",
+        "PART2:2",
+        "PART2:1"
+      ],
+      "2N2222"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "12"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "470"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_PART3",
+      "uid": "PART3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "VCC",
+        "PART3:2": "NODE_Z"
+      }
+    },
+    {
+      "ref": "D_PART1",
+      "uid": "PART1",
+      "lib": "1N4733A",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "PART1:2": "0",
+        "PART1:1": "NODE_Z"
+      }
+    },
+    {
+      "ref": "Q_PART2",
+      "uid": "PART2",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "PART2:3": "VCC",
+        "PART2:2": "NODE_Z",
+        "PART2:1": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PART6"
+    ],
+    "VCC": [
+      "PART5"
+    ]
+  }
+}

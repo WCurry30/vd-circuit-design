@@ -1,0 +1,133 @@
+{
+  "nets": {
+    "PART2:1": "IN",
+    "PART2:2": "N1",
+    "PART3:1": "N1",
+    "PART3:2": "0",
+    "PART1:3": "N1",
+    "PART1:2": "OUT",
+    "PART1:8": "VCC",
+    "PART1:4": "0",
+    "PART1:1": "OUT",
+    "AUX4:1": "VCC",
+    "AUX4:2": "0"
+  },
+  "devices": [
+    [
+      "R1",
+      [
+        "PART2:1",
+        "PART2:2"
+      ],
+      "15.9K"
+    ],
+    [
+      "C1",
+      [
+        "PART3:1",
+        "PART3:2"
+      ],
+      "10N"
+    ],
+    [
+      "X1",
+      [
+        "PART1:3",
+        "PART1:2",
+        "PART1:8",
+        "PART1:4",
+        "PART1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "CDEC",
+      [
+        "AUX4:1",
+        "AUX4:2"
+      ],
+      "100N"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "5"
+    ],
+    [
+      "V1",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R1",
+      "uid": "PART2",
+      "lib": "R",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "PART2:1": "IN",
+        "PART2:2": "N1"
+      }
+    },
+    {
+      "ref": "C1",
+      "uid": "PART3",
+      "lib": "C",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "PART3:1": "N1",
+        "PART3:2": "0"
+      }
+    },
+    {
+      "ref": "X1",
+      "uid": "PART1",
+      "lib": "LM2904",
+      "source": "unique_unused",
+      "symbol_only": false,
+      "connections": {
+        "PART1:3": "N1",
+        "PART1:2": "OUT",
+        "PART1:8": "VCC",
+        "PART1:4": "0",
+        "PART1:1": "OUT"
+      }
+    },
+    {
+      "ref": "CDEC",
+      "uid": "AUX4",
+      "lib": "C",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX4:1": "VCC",
+        "AUX4:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PART5",
+      "PART5_2"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "measurement_checks": 159,
+  "selection_failure": 0,
+  "selected_active": 35,
+  "expanded_active": 13,
+  "accepted_active": 3,
+  "instances": 98,
+  "active_instances": 41,
+  "generation": 149,
+  "first": 11,
+  "raw": 23,
+  "effective": 23,
+  "execution_feedback": 31,
+  "circuit_feedback": 58,
+  "prep_tokens": 38089,
+  "tokens": 529741,
+  "positions": 60,
+  "http": 210,
+  "responses": 209,
+  "selection_calls": 60,
+  "selected_any": 39,
+  "expanded_any": 15,
+  "accepted_any": 3,
+  "replayed": 60,
+  "finish_reasons": {
+    "stop": 209
+  }
+}

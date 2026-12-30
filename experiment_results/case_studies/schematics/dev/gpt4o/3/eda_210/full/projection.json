@@ -1,0 +1,169 @@
+{
+  "nets": {
+    "LED1:2": "VCC",
+    "LED1:1": "LED_CATHODE",
+    "Q1:3": "OUT",
+    "Q1:2": "Q1_BASE",
+    "Q1:1": "Q1_EMITTER",
+    "Q2:3": "Q1_BASE",
+    "Q2:2": "Q1_EMITTER",
+    "Q2:1": "0",
+    "R1:1": "Q1_EMITTER",
+    "R1:2": "0",
+    "R2:1": "Q1_BASE",
+    "R2:2": "Q1_EMITTER",
+    "R3:1": "Q1_BASE",
+    "R3:2": "VCC"
+  },
+  "devices": [
+    [
+      "D_LED1",
+      [
+        "LED1:2",
+        "LED1:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q1",
+      [
+        "Q1:3",
+        "Q1:2",
+        "Q1:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "Q2",
+      [
+        "Q2:3",
+        "Q2:2",
+        "Q2:1"
+      ],
+      "2N2222"
+    ],
+    [
+      "R1",
+      [
+        "R1:1",
+        "R1:2"
+      ],
+      "100"
+    ],
+    [
+      "R2",
+      [
+        "R2:1",
+        "R2:2"
+      ],
+      "10K"
+    ],
+    [
+      "R3",
+      [
+        "R3:1",
+        "R3:2"
+      ],
+      "10K"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "LED_CATHODE",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED1",
+      "uid": "LED1",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "LED1:2": "VCC",
+        "LED1:1": "LED_CATHODE"
+      }
+    },
+    {
+      "ref": "Q1",
+      "uid": "Q1",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q1:3": "OUT",
+        "Q1:2": "Q1_BASE",
+        "Q1:1": "Q1_EMITTER"
+      }
+    },
+    {
+      "ref": "Q2",
+      "uid": "Q2",
+      "lib": "Q_NPN_EBC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q2:3": "Q1_BASE",
+        "Q2:2": "Q1_EMITTER",
+        "Q2:1": "0"
+      }
+    },
+    {
+      "ref": "R1",
+      "uid": "R1",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R1:1": "Q1_EMITTER",
+        "R1:2": "0"
+      }
+    },
+    {
+      "ref": "R2",
+      "uid": "R2",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R2:1": "Q1_BASE",
+        "R2:2": "Q1_EMITTER"
+      }
+    },
+    {
+      "ref": "R3",
+      "uid": "R3",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R3:1": "Q1_BASE",
+        "R3:2": "VCC"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "fixture"
+    ],
+    "VCC": [
+      "VCC"
+    ]
+  }
+}

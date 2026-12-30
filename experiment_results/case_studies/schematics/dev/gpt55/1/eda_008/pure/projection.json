@@ -1,0 +1,264 @@
+{
+  "nets": {
+    "R_BIAS_MIC:1": "VCC",
+    "R_BIAS_MIC:2": "IN",
+    "C_IN:1": "IN",
+    "C_IN:2": "NPLUS",
+    "R_VREF_TOP:1": "VCC",
+    "R_VREF_TOP:2": "VREF",
+    "R_VREF_BOT:1": "VREF",
+    "R_VREF_BOT:2": "0",
+    "C_VREF:1": "VREF",
+    "C_VREF:2": "0",
+    "AUX6:1": "NPLUS",
+    "AUX6:2": "VREF",
+    "U1:3": "NPLUS",
+    "U1:2": "NMINUS",
+    "U1:8": "VCC",
+    "U1:4": "0",
+    "U1:1": "OUT_INT",
+    "R_GAIN_FB:1": "OUT_INT",
+    "R_GAIN_FB:2": "NMINUS",
+    "R_GAIN_GND:1": "NMINUS",
+    "R_GAIN_GND:2": "VREF",
+    "C_OUT:1": "OUT_INT",
+    "C_OUT:2": "OUT"
+  },
+  "devices": [
+    [
+      "R_BIAS_MIC",
+      [
+        "R_BIAS_MIC:1",
+        "R_BIAS_MIC:2"
+      ],
+      "2.2K"
+    ],
+    [
+      "C_IN",
+      [
+        "C_IN:1",
+        "C_IN:2"
+      ],
+      "10U"
+    ],
+    [
+      "R_VREF_TOP",
+      [
+        "R_VREF_TOP:1",
+        "R_VREF_TOP:2"
+      ],
+      "10K"
+    ],
+    [
+      "R_VREF_BOT",
+      [
+        "R_VREF_BOT:1",
+        "R_VREF_BOT:2"
+      ],
+      "10K"
+    ],
+    [
+      "C_VREF",
+      [
+        "C_VREF:1",
+        "C_VREF:2"
+      ],
+      "100U"
+    ],
+    [
+      "R_IN_BIAS",
+      [
+        "AUX6:1",
+        "AUX6:2"
+      ],
+      "100K"
+    ],
+    [
+      "X_U1",
+      [
+        "U1:3",
+        "U1:2",
+        "U1:8",
+        "U1:4",
+        "U1:1"
+      ],
+      "LM2904"
+    ],
+    [
+      "R_GAIN_FB",
+      [
+        "R_GAIN_FB:1",
+        "R_GAIN_FB:2"
+      ],
+      "99K"
+    ],
+    [
+      "R_GAIN_GND",
+      [
+        "R_GAIN_GND:1",
+        "R_GAIN_GND:2"
+      ],
+      "1K"
+    ],
+    [
+      "C_OUT",
+      [
+        "C_OUT:1",
+        "C_OUT:2"
+      ],
+      "100U"
+    ]
+  ],
+  "fixture": [
+    [
+      "VCC",
+      "VCC",
+      "0",
+      "DC",
+      "5"
+    ],
+    [
+      "VIN",
+      "IN",
+      "0",
+      "DC",
+      "0",
+      "AC",
+      "1"
+    ],
+    [
+      "RLOAD",
+      "OUT",
+      "0",
+      "100K"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "R_BIAS_MIC",
+      "uid": "R_BIAS_MIC",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BIAS_MIC:1": "VCC",
+        "R_BIAS_MIC:2": "IN"
+      }
+    },
+    {
+      "ref": "C_IN",
+      "uid": "C_IN",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_IN:1": "IN",
+        "C_IN:2": "NPLUS"
+      }
+    },
+    {
+      "ref": "R_VREF_TOP",
+      "uid": "R_VREF_TOP",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_VREF_TOP:1": "VCC",
+        "R_VREF_TOP:2": "VREF"
+      }
+    },
+    {
+      "ref": "R_VREF_BOT",
+      "uid": "R_VREF_BOT",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_VREF_BOT:1": "VREF",
+        "R_VREF_BOT:2": "0"
+      }
+    },
+    {
+      "ref": "C_VREF",
+      "uid": "C_VREF",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_VREF:1": "VREF",
+        "C_VREF:2": "0"
+      }
+    },
+    {
+      "ref": "R_IN_BIAS",
+      "uid": "AUX6",
+      "lib": "R",
+      "source": "generic_copy",
+      "symbol_only": false,
+      "connections": {
+        "AUX6:1": "NPLUS",
+        "AUX6:2": "VREF"
+      }
+    },
+    {
+      "ref": "X_U1",
+      "uid": "U1",
+      "lib": "LM2904",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "U1:3": "NPLUS",
+        "U1:2": "NMINUS",
+        "U1:8": "VCC",
+        "U1:4": "0",
+        "U1:1": "OUT_INT"
+      }
+    },
+    {
+      "ref": "R_GAIN_FB",
+      "uid": "R_GAIN_FB",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_GAIN_FB:1": "OUT_INT",
+        "R_GAIN_FB:2": "NMINUS"
+      }
+    },
+    {
+      "ref": "R_GAIN_GND",
+      "uid": "R_GAIN_GND",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_GAIN_GND:1": "NMINUS",
+        "R_GAIN_GND:2": "VREF"
+      }
+    },
+    {
+      "ref": "C_OUT",
+      "uid": "C_OUT",
+      "lib": "C",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "C_OUT:1": "OUT_INT",
+        "C_OUT:2": "OUT"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "PWR_GND"
+    ],
+    "VCC": [
+      "fixture"
+    ]
+  }
+}

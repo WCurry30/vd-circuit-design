@@ -1,0 +1,21 @@
+model,status,n,unselected_helper,wrong_count,extra_circuit
+v4,accepted,30,0,0,0
+v4,deck failed,27,0,0,0
+v4,helper signature,1,1,0,0
+v4,other generation failure,2,0,0,0
+v32,accepted,12,0,0,0
+v32,cell selection failed,37,0,0,0
+v32,deck failed,11,0,0,0
+qwen38,accepted,21,0,0,0
+qwen38,deck failed,33,0,0,0
+qwen38,helper signature,1,0,1,0
+qwen38,other generation failure,5,0,0,0
+gpt4o,deck failed,50,0,0,0
+gpt4o,accepted,9,0,0,0
+gpt4o,other generation failure,1,0,0,0
+gpt55,accepted,52,0,0,0
+gpt55,deck failed,8,0,0,0
+qwen36,accepted,9,0,0,0
+qwen36,deck failed,26,0,0,0
+qwen36,other generation failure,21,0,0,0
+qwen36,helper signature,4,4,4,4

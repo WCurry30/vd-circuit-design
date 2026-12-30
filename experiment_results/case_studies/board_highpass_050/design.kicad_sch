@@ -1,0 +1,528 @@
+(kicad_sch (version 20231120) (generator "r2") (uuid 8e049e26-3e1d-443e-9bea-919c667b15f3) (paper "A4") (lib_symbols
+(symbol "Project_Lib:Conn_01x02"
+		(pin_names
+			(offset 1.016) hide)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:C"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:R"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "Project_Lib:GND"
+		(power)
+		(pin_numbers hide)
+		(pin_names
+			(offset 0) hide)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	))
+(symbol (lib_id "Project_Lib:Conn_01x02") (at 40.640 63.5 0) (unit 1) (uuid 425b7783-4262-4317-8d74-2b579aeeeb09)
+          (property "Reference" "J1" (at 40.640 53.340 0) (effects (font (size 1.27 1.27))))
+          (property "Value" "Conn_01x02" (at 40.640 73.660 0) (effects (font (size 1.27 1.27))))
+          (instances (project "design" (path "/8e049e26-3e1d-443e-9bea-919c667b15f3" (reference "J1") (unit 1)))) )
+(global_label "IN" (shape bidirectional) (at 35.5600 63.5000 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid 7c75af23-c394-4fe2-a447-b1b463fb329e))
+(symbol (lib_id "Project_Lib:C") (at 91.440 63.5 0) (unit 1) (uuid a8e3f03b-476a-4f43-ba44-6f9617baff1e)
+          (property "Reference" "C1" (at 91.440 53.340 0) (effects (font (size 1.27 1.27))))
+          (property "Value" "100n" (at 91.440 73.660 0) (effects (font (size 1.27 1.27))))
+          (instances (project "design" (path "/8e049e26-3e1d-443e-9bea-919c667b15f3" (reference "C1") (unit 1)))) )
+(global_label "IN" (shape bidirectional) (at 91.4400 59.6900 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid 9446d519-f94f-4c96-899e-a0cdcfd8d7b9))
+(global_label "OUT" (shape bidirectional) (at 91.4400 67.3100 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid 11472f7a-7ca1-4801-ad71-61426556a305))
+(symbol (lib_id "Project_Lib:R") (at 142.240 63.5 0) (unit 1) (uuid d52f87f1-c9b8-4c83-94a4-aa52cbe191d8)
+          (property "Reference" "R1" (at 142.240 53.340 0) (effects (font (size 1.27 1.27))))
+          (property "Value" "1.5k" (at 142.240 73.660 0) (effects (font (size 1.27 1.27))))
+          (instances (project "design" (path "/8e049e26-3e1d-443e-9bea-919c667b15f3" (reference "R1") (unit 1)))) )
+(global_label "OUT" (shape bidirectional) (at 142.2400 59.6900 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid 348d61ec-44c1-4acf-859b-8073bf3432f8))
+(global_label "GND" (shape bidirectional) (at 142.2400 67.3100 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid cb96da0d-6f1c-49d8-b872-c9c800113e80))
+(symbol (lib_id "Project_Lib:Conn_01x02") (at 193.040 63.5 0) (unit 1) (uuid fa196e85-fd2f-4ad4-995d-490b08ece411)
+          (property "Reference" "J2" (at 193.040 53.340 0) (effects (font (size 1.27 1.27))))
+          (property "Value" "Conn_01x02" (at 193.040 73.660 0) (effects (font (size 1.27 1.27))))
+          (instances (project "design" (path "/8e049e26-3e1d-443e-9bea-919c667b15f3" (reference "J2") (unit 1)))) )
+(global_label "OUT" (shape bidirectional) (at 187.9600 63.5000 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid 3ab0a3bf-e487-4cc9-a5b0-918160bf7583))
+(global_label "GND" (shape bidirectional) (at 187.9600 66.0400 180)
+                (effects (font (size 1.27 1.27)) (justify right)) (uuid b3abfcc4-66a2-4c08-b08e-bb7bcb158709))
+(symbol (lib_id "Project_Lib:GND") (at 35.560 66.04 0) (unit 1) (uuid cb63c108-1c27-4935-a540-82ba8bc2172e)
+          (property "Reference" "#PWR01" (at 35.560 55.880 0) (effects (font (size 1.27 1.27))))
+          (property "Value" "GND" (at 35.560 76.200 0) (effects (font (size 1.27 1.27))))
+          (instances (project "design" (path "/8e049e26-3e1d-443e-9bea-919c667b15f3" (reference "#PWR01") (unit 1)))) )
+(sheet_instances (path "/" (page "1"))))

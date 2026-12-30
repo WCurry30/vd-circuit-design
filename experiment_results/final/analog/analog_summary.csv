@@ -1,0 +1,13 @@
+model,arm,n,selector_failed,selected,generated,effective,expanded_trials,execution_feedback,circuit_feedback,adjusted_attempts,decks,expanded_instances,expanded_attempts,accepted_with_cell
+gpt4o,feedback,60,0,0,167,9,0,5,102,0,161,0,0,0
+gpt4o,reuse,60,0,0,168,9,0,3,105,0,164,0,0,0
+gpt55,feedback,60,0,0,95,51,0,0,35,0,94,0,0,0
+gpt55,reuse,60,0,55,100,52,51,1,39,0,99,86,58,26
+qwen36,feedback,60,0,0,155,19,0,50,45,0,88,0,0,0
+qwen36,reuse,60,0,60,174,9,15,85,29,119,64,47,29,4
+qwen38,feedback,60,0,0,165,29,0,81,24,0,75,0,0,0
+qwen38,reuse,60,0,26,167,21,17,71,36,43,90,65,33,3
+v32,feedback,60,0,0,131,39,0,8,63,0,122,0,0,0
+v32,reuse,60,37,12,59,12,11,2,34,14,57,48,23,1
+v4,feedback,60,0,0,125,38,0,0,65,0,125,0,0,0
+v4,reuse,60,0,31,137,30,27,13,64,0,121,155,71,5

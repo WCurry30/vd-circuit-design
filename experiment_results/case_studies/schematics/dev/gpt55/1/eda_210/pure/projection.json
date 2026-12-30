@@ -1,0 +1,148 @@
+{
+  "nets": {
+    "D_LED:2": "VCC",
+    "D_LED:1": "NLED",
+    "Q_PASS:3": "OUT",
+    "Q_PASS:1": "NBASE",
+    "Q_PASS:2": "ESENSE",
+    "R_SENSE:1": "ESENSE",
+    "R_SENSE:2": "0",
+    "R_BASE:1": "VCC",
+    "R_BASE:2": "NBASE",
+    "Q_FB:3": "NBASE",
+    "Q_FB:1": "ESENSE",
+    "Q_FB:2": "0"
+  },
+  "devices": [
+    [
+      "D_LED",
+      [
+        "D_LED:2",
+        "D_LED:1"
+      ],
+      "LED"
+    ],
+    [
+      "Q_PASS",
+      [
+        "Q_PASS:3",
+        "Q_PASS:1",
+        "Q_PASS:2"
+      ],
+      "2N2222"
+    ],
+    [
+      "R_SENSE",
+      [
+        "R_SENSE:1",
+        "R_SENSE:2"
+      ],
+      "110"
+    ],
+    [
+      "R_BASE",
+      [
+        "R_BASE:1",
+        "R_BASE:2"
+      ],
+      "10000"
+    ],
+    [
+      "Q_FB",
+      [
+        "Q_FB:3",
+        "Q_FB:1",
+        "Q_FB:2"
+      ],
+      "2N2222"
+    ]
+  ],
+  "fixture": [
+    [
+      "VDD",
+      "VCC",
+      "0",
+      "DC",
+      "9"
+    ],
+    [
+      "VLOAD",
+      "NLED",
+      "OUT",
+      "DC",
+      "0"
+    ]
+  ],
+  "issues": [],
+  "mappings": [
+    {
+      "ref": "D_LED",
+      "uid": "D_LED",
+      "lib": "LED",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "D_LED:2": "VCC",
+        "D_LED:1": "NLED"
+      }
+    },
+    {
+      "ref": "Q_PASS",
+      "uid": "Q_PASS",
+      "lib": "Q_NPN_BEC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_PASS:3": "OUT",
+        "Q_PASS:1": "NBASE",
+        "Q_PASS:2": "ESENSE"
+      }
+    },
+    {
+      "ref": "R_SENSE",
+      "uid": "R_SENSE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_SENSE:1": "ESENSE",
+        "R_SENSE:2": "0"
+      }
+    },
+    {
+      "ref": "R_BASE",
+      "uid": "R_BASE",
+      "lib": "R",
+      "source": "bound",
+      "symbol_only": false,
+      "connections": {
+        "R_BASE:1": "VCC",
+        "R_BASE:2": "NBASE"
+      }
+    },
+    {
+      "ref": "Q_FB",
+      "uid": "Q_FB",
+      "lib": "Q_NPN_BEC",
+      "source": "bound",
+      "symbol_only": true,
+      "connections": {
+        "Q_FB:3": "NBASE",
+        "Q_FB:1": "ESENSE",
+        "Q_FB:2": "0"
+      }
+    }
+  ],
+  "power": {
+    "0": "GND",
+    "VCC": "VCC"
+  },
+  "rail_sources": {
+    "GND": [
+      "GND"
+    ],
+    "VCC": [
+      "VCC"
+    ]
+  }
+}
